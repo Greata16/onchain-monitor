@@ -1,12 +1,13 @@
 /**
- * OnChain Watch — UI/UX Pro Max Interactive Dashboard
- * Design System: Bitcoin DeFi (#81) + Web3 Triple Typography (#70) + Real-Time Monitoring (#31)
+ * OnChain Watch — Music Streaming Style (Dark Mode OLED + Vibrant & Block-based)
+ * Exact visual vocabulary from uupm.cc/demo/music-streaming (Melodify)
  */
 
 const state = {
   snapshot: null,
   alerts: [],
   activeTab: 'overview',
+  activeDeck: 'binance',
   alertSev: 'all',
   chainFilter: 'ALL',
   catFilter: 'ALL',
@@ -18,7 +19,16 @@ const state = {
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 
-const COPY_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+const ALBUM_GRADIENTS = [
+  'linear-gradient(135deg, #1DB954 0%, #0D3B26 100%)',
+  'linear-gradient(135deg, #9333EA 0%, #2D1154 100%)',
+  'linear-gradient(135deg, #FF1493 0%, #4A0D2E 100%)',
+  'linear-gradient(135deg, #00D4FF 0%, #0D334A 100%)',
+  'linear-gradient(135deg, #FFB800 0%, #4D3300 100%)',
+  'linear-gradient(135deg, #1ED760 0%, #143A40 100%)',
+  'linear-gradient(135deg, #A855F7 0%, #FF1493 100%)',
+  'linear-gradient(135deg, #00D4FF 0%, #9333EA 100%)',
+];
 
 function showToast(msg) {
   const el = $('#toast');
@@ -80,12 +90,12 @@ function updateClock() {
 }
 
 function catChipClass(cat) {
-  if (cat === 'Binance新冷钱包') return 'chip-gold';
-  if (cat === '政府/执法' || cat === '黑客/被盗') return 'chip-red';
-  if (cat === '早期矿工/休眠') return 'chip-amber';
-  if (cat === '巨鲸/聪明钱') return 'chip-green';
-  if (cat === '稳定币/托管') return 'chip-cyan';
-  return 'chip-muted';
+  if (cat === 'Binance新冷钱包') return 'sev-info';
+  if (cat === '政府/执法' || cat === '黑客/被盗') return 'sev-high';
+  if (cat === '早期矿工/休眠') return 'sev-med';
+  if (cat === '巨鲸/聪明钱') return 'sev-purple';
+  if (cat === '稳定币/托管') return 'sev-cyan';
+  return 'sev-dim';
 }
 
 function txUrl(chain, txid) {
@@ -113,6 +123,13 @@ function liqDistancePct(pos) {
     : ((pos.liquidationPx - spot) / spot) * 100;
 }
 
+function renderStaticWaveform() {
+  const heights = [12, 22, 16, 28, 19, 32, 24, 14, 26, 30, 18, 12, 25, 34, 22, 16, 29, 21, 13, 27, 31, 20, 15, 28, 24, 17, 29, 22, 14, 19];
+  $('#heroWaveform').innerHTML = heights
+    .map((h, i) => `<span class="waveform-bar ${i % 7 === 0 ? 'accent' : ''}" style="height:${h}px"></span>`)
+    .join('');
+}
+
 // ---------- Data Fetching ----------
 async function loadData(bustCache = false) {
   const qs = bustCache ? `?t=${Date.now()}` : '';
@@ -129,37 +146,56 @@ async function loadData(bustCache = false) {
   } catch (err) {
     console.error(err);
     $('#alertFeed').innerHTML = `
-      <div class="quiet-card">
-        <div>
-          <strong>暂未读取到快照数据（data/snapshot.json）</strong>
-          <p>请等待 GitHub Actions 完成抓取或本地运行 npm run monitor。(${escapeHtml(err.message)})</p>
-        </div>
+      <div class="quiet-banner">
+        <strong>暂未读取到快照数据（data/snapshot.json）</strong>
+        <p>${escapeHtml(err.message)}</p>
       </div>
     `;
   }
 }
 
-// ---------- Rendering ----------
+// ---------- Render All ----------
 function renderAll() {
   if (!state.snapshot) return;
-  renderHeaderAndKpis();
+  renderHeroAndPlayerBar();
+  renderHeroDeck();
+  renderVibrantBlocks();
   renderAlertFeed();
-  renderLedgerTimeline();
   renderHlRadar();
-  renderBinanceVaults();
+  renderRecentTracklist();
+  renderBinanceAlbums();
   renderEarlyMinerPanel();
   renderWatchlistTable();
   renderHyperliquidDesk();
 }
 
-function renderHeaderAndKpis() {
-  const { meta, prices, sourceHealth, highlights, addresses } = state.snapshot;
+function renderHeroAndPlayerBar() {
+  const { meta, prices, sourceHealth, highlights, addresses, earlyMinerScan } = state.snapshot;
 
-  $('#updatedAt').textContent = `更新于 ${meta.updatedAtUtc8} UTC+8`;
+  $('#heroStatusText').textContent = `${meta.healthyAddresses} / ${meta.totalAddresses} 已核验地址实时在线 · 更新于 ${meta.updatedAtUtc8}`;
+  $('#totalUsd').textContent = fmtUsd(meta.totalTrackedUsd);
+  $('#binanceNewBtc').textContent = `${fmtNum(highlights.binanceNewCold.totalBtc, 0)} BTC`;
+  $('#healthRatio').textContent = `${meta.healthyAddresses} / ${meta.totalAddresses}`;
+  $('#updatedAt').textContent = `最近同步 ${meta.updatedAtUtc8} UTC+8`;
+  $('#tipHeightBadge').textContent = earlyMinerScan?.latestTipHeight
+    ? `BTC Tip #${fmtNum(earlyMinerScan.latestTipHeight, 0)}`
+    : 'BTC Tip --';
+
+  $('#binanceNewStatus').textContent = highlights.binanceNewCold.anyOutflowDetected
+    ? '检测到转出异动！'
+    : '币安新8库 · 0 转出';
+
+  const hlWallets = addresses.filter((a) => a.isHyperliquid);
+  const effLev =
+    highlights.hyperliquidTotalEquityUsd > 0
+      ? (highlights.hyperliquidTotalNotionalUsd / highlights.hyperliquidTotalEquityUsd).toFixed(1)
+      : '0.0';
+  $('#hlLevBadge').textContent = `HL ${effLev}x · ${fmtUsd(highlights.hyperliquidTotalNotionalUsd)}`;
+
+  // Bottom player bar prices & health
   $('#priceBtc').textContent = prices?.BTC ? `$${fmtNum(prices.BTC, 0)}` : '--';
   $('#priceEth').textContent = prices?.ETH ? `$${fmtNum(prices.ETH, 0)}` : '--';
   $('#priceSol').textContent = prices?.SOL ? `$${fmtNum(prices.SOL, 2)}` : '--';
-  $('#totalUsd').textContent = fmtUsd(meta.totalTrackedUsd);
 
   const sources = [
     ['Mempool', sourceHealth.btc],
@@ -168,58 +204,98 @@ function renderHeaderAndKpis() {
     ['Solana RPC', sourceHealth.sol],
   ];
   $('#sourceHealth').innerHTML = sources
-    .map(([name, info]) => `<span class="src-chip ${info?.ok !== false ? 'ok' : 'err'}" title="${escapeHtml(info?.provider || '')}">${name}</span>`)
+    .map(([name, info]) => `<span class="pb-src ${info?.ok !== false ? 'ok' : 'err'}">${name}</span>`)
     .join('');
 
-  // Hero Card: Binance New Cold 1-8
-  const bn = highlights.binanceNewCold;
-  $('#binanceNewBtc').textContent = `${fmtNum(bn.totalBtc, 2)} BTC`;
-  $('#binanceNewUsd').textContent = `≈ ${fmtUsd(bn.totalUsd)}`;
-  const bnStatus = $('#binanceNewStatus');
-  if (bn.anyOutflowDetected) {
-    bnStatus.textContent = '检测到转出';
-    bnStatus.className = 'status-chip chip-red';
+  $('#countHigh').textContent = state.alerts.filter((a) => a.severity === 'high').length;
+  $('#countMed').textContent = state.alerts.filter((a) => a.severity === 'medium').length;
+  $('#countInfo').textContent = state.alerts.filter((a) => a.severity === 'info').length;
+  $('#baselineNotice').textContent = meta.isBaselineRun
+    ? `基线已建立 · ${(meta.durationMs / 1000).toFixed(1)}s`
+    : `自动去重中 · ${(meta.durationMs / 1000).toFixed(1)}s`;
+}
+
+function renderHeroDeck() {
+  const { highlights, addresses } = state.snapshot;
+  const cover = $('#deckCover');
+  const fill = $('#deckProgressFill');
+
+  if (state.activeDeck === 'binance') {
+    cover.className = 'album-cover';
+    fill.className = 'progress-fill';
+    fill.style.width = '100%';
+    $('#deckTag').textContent = 'BINANCE VAULTS';
+    $('#deckHeroNum').textContent = `${fmtNum(highlights.binanceNewCold.totalBtc, 0)} BTC`;
+    $('#deckHeroSub').textContent = `≈ ${fmtUsd(highlights.binanceNewCold.totalUsd)}`;
+    $('#deckEyebrow').textContent = 'FEATURED MONITOR · INFERRED';
+    $('#deckTitle').textContent = '币安新冷钱包 1–8（推断）';
+    $('#deckDesc').textContent = '8 个 12/6 新建 bc1q 冷钱包合计约 34.05 万 BTC，任意对外转出立即触发高危告警。';
+    $('#deckMetaPills').innerHTML = `<span>8 地址</span><span>0 转出</span><span>BTC SegWit</span>`;
+  } else if (state.activeDeck === 'hl') {
+    const hlWallets = addresses.filter((a) => a.isHyperliquid);
+    const totalPnl = hlWallets.reduce(
+      (s, a) => s + (a.hyperliquid?.positions || []).reduce((ps, p) => ps + Number(p.unrealizedPnl || 0), 0),
+      0
+    );
+    cover.className = 'album-cover hl-mode';
+    fill.className = 'progress-fill danger';
+    fill.style.width = '82%';
+    $('#deckTag').textContent = 'HYPERLIQUID';
+    $('#deckHeroNum').textContent = fmtUsd(highlights.hyperliquidTotalNotionalUsd);
+    $('#deckHeroSub').textContent = `PnL ${fmtUsd(totalPnl, true)}`;
+    $('#deckEyebrow').textContent = 'HYPERCORE LIVE POSITIONS';
+    $('#deckTitle').textContent = '巨鲸 & UXLINK 黑客 5 账户';
+    $('#deckDesc').textContent = 'UXLINK 黑客 4 钱包合计扛着近 $98M ETH 多单，强平价集中在 $1,115–$1,172。';
+    $('#deckMetaPills').innerHTML = `<span>5 账户</span><span>权益 ${fmtUsd(highlights.hyperliquidTotalEquityUsd)}</span><span>≥$5M 告警</span>`;
   } else {
-    bnStatus.textContent = '0 转出 · 稳态';
-    bnStatus.className = 'status-chip chip-green';
+    const highRisk = addresses.filter(
+      (a) => a.category === '政府/执法' || a.category === '黑客/被盗' || a.category === '早期矿工/休眠'
+    );
+    const riskUsd = highRisk.reduce((s, a) => s + Number(a.usdValue || 0), 0);
+    cover.className = 'album-cover risk-mode';
+    fill.className = 'progress-fill warn';
+    fill.style.width = '68%';
+    $('#deckTag').textContent = 'HIGH RISK';
+    $('#deckHeroNum').textContent = `${highRisk.length} 地址`;
+    $('#deckHeroSub').textContent = `≈ ${fmtUsd(riskUsd)}`;
+    $('#deckEyebrow').textContent = 'GOV · HACKER · 2010 DORMANT';
+    $('#deckTitle').textContent = '政府没收 · 黑客 · 2010 沉睡';
+    $('#deckDesc').textContent = '覆盖丝路 FBI、Bitfinex 回收、英国政府、Mt.Gox 1Feex、Tornado Cash 池及 2010 沉睡地址。';
+    $('#deckMetaPills').innerHTML = `<span>任意转出告警</span><span>P2PK 扫块</span><span>零容忍</span>`;
   }
+}
 
-  const bnWallets = addresses.filter((a) => a.isBinanceNewCold);
-  $('#binanceVaultSegments').innerHTML = bnWallets
-    .map((w) => {
-      const alert = Number(w.balanceDeltaFromPrev || 0) < -0.0001;
-      return `<span class="${alert ? 'alert' : ''}" title="${escapeHtml(w.label_cn)}: ${fmtNum(w.balance, 2)} BTC"></span>`;
-    })
-    .join('');
+function renderVibrantBlocks() {
+  const { highlights, addresses, earlyMinerScan } = state.snapshot;
 
-  // High-Risk
-  $('#highRiskCount').textContent = `${highlights.highRiskCount} 个地址`;
+  const govBtc = addresses
+    .filter((a) => a.category === '政府/执法')
+    .reduce((s, a) => s + Number(a.balance || 0), 0);
+  const hackUsd = addresses
+    .filter((a) => a.category === '黑客/被盗')
+    .reduce((s, a) => s + Number(a.usdValue || 0), 0);
+  const minerBtc = addresses
+    .filter((a) => a.category === '早期矿工/休眠')
+    .reduce((s, a) => s + Number(a.balance || 0), 0);
+  const whaleUsd = addresses
+    .filter((a) => a.category === '巨鲸/聪明钱')
+    .reduce((s, a) => s + Number(a.usdValue || 0), 0);
 
-  // Hyperliquid
   const hlWallets = addresses.filter((a) => a.isHyperliquid);
   const totalHlPnl = hlWallets.reduce(
     (s, a) => s + (a.hyperliquid?.positions || []).reduce((ps, p) => ps + Number(p.unrealizedPnl || 0), 0),
     0
   );
-  const effLev =
-    highlights.hyperliquidTotalEquityUsd > 0
-      ? (highlights.hyperliquidTotalNotionalUsd / highlights.hyperliquidTotalEquityUsd).toFixed(1)
-      : '0.0';
-  $('#hlNotional').textContent = fmtUsd(highlights.hyperliquidTotalNotionalUsd);
-  $('#hlEquity').textContent = `权益 ${fmtUsd(highlights.hyperliquidTotalEquityUsd)}`;
-  $('#hlLevBadge').textContent = `${effLev}x 杠杆`;
-  const pnlEl = $('#hlPnlSummary');
-  pnlEl.textContent = `盈亏 ${fmtUsd(totalHlPnl, true)}`;
-  pnlEl.className = totalHlPnl >= 0 ? 'c-green' : 'c-red';
 
-  // Alerts & Health
-  $('#healthRatio').textContent = `${meta.healthyAddresses} / ${meta.totalAddresses} 正常`;
-  $('#countHigh').textContent = state.alerts.filter((a) => a.severity === 'high').length;
-  $('#countMed').textContent = state.alerts.filter((a) => a.severity === 'medium').length;
-  $('#countInfo').textContent = state.alerts.filter((a) => a.severity === 'info').length;
-  $('#baselineNotice').textContent = meta.isBaselineRun
-    ? `首次基线已建立 · 扫描耗时 ${(meta.durationMs / 1000).toFixed(1)}s`
-    : `自动去重降噪生效中 · 耗时 ${(meta.durationMs / 1000).toFixed(1)}s`;
+  $('#blkBinanceBtc').textContent = `${fmtNum(highlights.binanceNewCold.totalBtc, 2)} BTC`;
+  $('#blkBinanceSub').textContent = `≈ ${fmtUsd(highlights.binanceNewCold.totalUsd)} · 8 个推断地址 0 转出`;
+  $('#blkHlNotional').textContent = fmtUsd(highlights.hyperliquidTotalNotionalUsd);
+  $('#blkHlSub').textContent = `权益 ${fmtUsd(highlights.hyperliquidTotalEquityUsd)} · 未实现盈亏 ${fmtUsd(totalHlPnl, true)}`;
+  $('#blkGovBtc').textContent = `${fmtNum(govBtc, 0)} BTC`;
+  $('#blkHackUsd').textContent = fmtUsd(hackUsd);
+  $('#blkMinerBtc').textContent = `${fmtNum(minerBtc, 0)} BTC`;
+  $('#blkMinerSub').textContent = `2010 沉睡 2 地址 + 已扫区块 #${earlyMinerScan?.latestTipHeight || '--'}`;
+  $('#blkWhaleUsd').textContent = fmtUsd(whaleUsd);
 }
 
 function renderAlertFeed() {
@@ -231,45 +307,37 @@ function renderAlertFeed() {
 
   if (filtered.length === 0) {
     container.innerHTML = `
-      <div class="quiet-card">
-        <div class="quiet-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
-        </div>
-        <div>
-          <strong>当前无触发告警 · 53 个已核验地址基线稳态运行中</strong>
-          <p>严格执行“少而准”过滤：仅当币安新冷钱包对外转出、政府/黑客钱包动用、2010 沉睡苏醒或 Hyperliquid 变动 ≥ $5M 等达到阈值时才会在此置顶推送。</p>
-        </div>
+      <div class="quiet-banner">
+        <strong>当前无未读异动告警 · 少而准模式运行中</strong>
+        <p>已对 53 个地址完成首轮链上基线采集。仅当触发第 3 节阈值（如币安新冷钱包转出、政府/黑客动用、2010 沉睡苏醒、Hyperliquid 变动 ≥$5M）时推送告警。</p>
       </div>
     `;
     return;
   }
 
-  container.innerHTML = `<div class="alert-stack">${filtered
-    .slice(0, 30)
+  container.innerHTML = filtered
+    .slice(0, 25)
     .map((a) => {
-      const chipCls = a.severity === 'high' ? 'chip-red' : a.severity === 'medium' ? 'chip-amber' : 'chip-green';
+      const cls = a.severity === 'high' ? 'sev-high' : a.severity === 'medium' ? 'sev-med' : 'sev-info';
       return `
         <article class="alert-card ${escapeHtml(a.severity)}">
-          <div class="alert-top">
-            <span class="alert-title">${escapeHtml(a.headline)}</span>
-            <span class="status-chip ${chipCls}">${escapeHtml(a.level)}</span>
+          <div class="panel-head" style="margin-bottom:6px">
+            <strong style="font-size:14px">${escapeHtml(a.headline)}</strong>
+            <span class="sev-chip ${cls}">${escapeHtml(a.level)}</span>
           </div>
-          <div class="alert-meta mono">
-            <span>${escapeHtml(a.timestampUtc8 || '')} UTC+8</span>
-            <span class="c-gold">${escapeHtml(a.chain)}</span>
-            <span>${fmtNum(a.amount, 4)} ${escapeHtml(a.asset)} (${fmtUsd(a.usdValue)})</span>
-            <span>对手方：${escapeHtml(a.counterparty || '未知')}</span>
+          <div class="track-sub mono" style="margin-bottom:6px">
+            ${escapeHtml(a.timestampUtc8 || '')} UTC+8 · ${escapeHtml(a.chain)} · ${fmtNum(a.amount, 4)} ${escapeHtml(a.asset)} (${fmtUsd(a.usdValue)})
           </div>
-          <p class="alert-why">${escapeHtml(a.why_watch || '')}</p>
-          <div class="action-row">
-            ${a.explorerLink ? `<a class="pill-btn pill-sm pill-ghost" href="${escapeHtml(a.explorerLink)}" target="_blank" rel="noopener">链上交易 ↗</a>` : ''}
-            ${a.arkmLink ? `<a class="pill-btn pill-sm pill-ghost" href="${escapeHtml(a.arkmLink)}" target="_blank" rel="noopener">Arkham ↗</a>` : ''}
-            <button class="pill-btn pill-sm pill-ghost copy-alert-btn" data-msg="${escapeHtml(a.message)}">复制中文告警</button>
+          <p style="margin:0 0 8px;font-size:12.5px;color:var(--color-text-muted)">${escapeHtml(a.why_watch || '')}</p>
+          <div class="pill-filters">
+            ${a.explorerLink ? `<a class="p-filter" href="${escapeHtml(a.explorerLink)}" target="_blank" rel="noopener">交易详情 ↗</a>` : ''}
+            ${a.arkmLink ? `<a class="p-filter" href="${escapeHtml(a.arkmLink)}" target="_blank" rel="noopener">Arkham ↗</a>` : ''}
+            <button class="p-filter copy-alert-btn" data-msg="${escapeHtml(a.message)}">复制中文告警</button>
           </div>
         </article>
       `;
     })
-    .join('')}</div>`;
+    .join('');
 
   container.querySelectorAll('.copy-alert-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -279,81 +347,35 @@ function renderAlertFeed() {
   });
 }
 
-function renderLedgerTimeline() {
-  const rows = state.snapshot.addresses
-    .filter((a) => a.recentTxs && a.recentTxs.length > 0)
-    .map((a) => ({ addr: a, tx: a.recentTxs[0] }))
-    .sort((x, y) => (y.tx.timestampMs || 0) - (x.tx.timestampMs || 0))
-    .slice(0, 12);
-
-  $('#activityCountTag').textContent = `最新 ${rows.length} 笔`;
-
-  $('#recentTimeline').innerHTML = rows
-    .map(({ addr, tx }) => {
-      const isOut = tx.direction === 'out';
-      const isIn = tx.direction === 'in';
-      const nodeCls = isOut ? 'out' : isIn ? 'in' : 'other';
-      const dirBadge = isOut
-        ? '<span class="status-chip chip-red">转出</span>'
-        : isIn
-        ? '<span class="status-chip chip-green">转入</span>'
-        : `<span class="status-chip chip-muted">${escapeHtml(tx.direction)}</span>`;
-
-      const amountTxt =
-        tx.amount > 0
-          ? `${isOut ? '-' : isIn ? '+' : ''}${fmtNum(tx.amount, tx.asset === 'USDT' || tx.asset === 'USDC' ? 0 : 2)} ${escapeHtml(tx.asset)}`
-          : '链上交互';
-
-      return `
-        <div class="ledger-item">
-          <span class="ledger-node ${nodeCls}"></span>
-          <div class="ledger-main">
-            <div class="ledger-title-row">
-              <span class="chain-badge chain-${addr.chain}">${addr.chain}</span>
-              ${dirBadge}
-              <span class="ledger-entity">${escapeHtml(addr.label_cn)}</span>
-            </div>
-            <div class="ledger-sub mono">
-              ${fmtTimeUtc8(tx.timestampMs)} UTC+8 · ${shortAddr(addr.address)} ·
-              <a href="${escapeHtml(txUrl(addr.chain, tx.txid))}" target="_blank" rel="noopener">查看交易 ↗</a>
-            </div>
-          </div>
-          <div class="ledger-right mono">
-            <div class="ledger-amount ${isOut ? 'c-red' : isIn ? 'c-green' : ''}">${amountTxt}</div>
-            <div class="ledger-bal">当前估值 ${fmtUsd(addr.usdValue)}</div>
-          </div>
-        </div>
-      `;
-    })
-    .join('');
-}
-
 function renderHlRadar() {
   const hlList = state.snapshot.addresses.filter((a) => a.isHyperliquid);
-  const cards = [];
+  const rows = [];
 
   for (const a of hlList) {
     for (const p of a.hyperliquid?.positions || []) {
       const dist = liqDistancePct(p);
       const fillPct = dist !== null ? Math.max(8, Math.min(100, 100 - dist * 1.8)) : 20;
-      const riskCls = dist !== null && dist < 20 ? 'danger' : dist !== null && dist < 35 ? 'warn' : 'safe';
+      const fillCls = dist !== null && dist < 20 ? 'danger' : dist !== null && dist < 35 ? 'warn' : '';
       const shortLabel = a.label_cn.replace(/（.*）/, '').replace('关联 Hyperliquid ', ' ');
-      cards.push(`
-        <div class="radar-card">
+
+      rows.push(`
+        <div class="radar-row">
           <div class="radar-top">
             <div>
-              <span class="status-chip ${p.side === 'LONG' ? 'chip-green' : 'chip-red'}">${p.side}</span>
+              <span class="sev-chip ${p.side === 'LONG' ? 'sev-info' : 'sev-high'}">${p.side}</span>
               <strong class="mono" style="margin-left:6px">${escapeHtml(p.coin)} ${escapeHtml(p.leverage)}</strong>
-              <span class="c-muted" style="margin-left:6px;font-size:12px">${escapeHtml(shortLabel)}</span>
+              <span class="c-muted" style="margin-left:6px">${escapeHtml(shortLabel)}</span>
             </div>
-            <span class="mono ${p.unrealizedPnl >= 0 ? 'c-green' : 'c-red'}">
-              ${fmtUsd(p.positionValue)} · ${fmtUsd(p.unrealizedPnl, true)}
+            <span class="mono ${p.unrealizedPnl >= 0 ? 'c-green' : 'c-pink'}">
+              ${fmtUsd(p.positionValue)} (${fmtUsd(p.unrealizedPnl, true)})
             </span>
           </div>
-          <div class="gauge-row mono">
-            <span>强平 ${p.liquidationPx ? `$${fmtNum(p.liquidationPx, 1)}` : '--'}</span>
-            <div class="gauge-track"><div class="gauge-fill ${riskCls}" style="width:${fillPct.toFixed(0)}%"></div></div>
-            <span class="${riskCls === 'danger' ? 'c-red' : riskCls === 'warn' ? 'c-amber' : 'c-green'}">
+          <div class="progress-bar">
+            <div class="progress-fill ${fillCls}" style="width:${fillPct.toFixed(0)}%"></div>
+          </div>
+          <div class="radar-foot mono">
+            <span>开仓 $${fmtNum(p.entryPx, 2)} · 强平 ${p.liquidationPx ? `$${fmtNum(p.liquidationPx, 1)}` : '--'}</span>
+            <span class="${fillCls === 'danger' ? 'c-pink' : fillCls === 'warn' ? 'c-amber' : 'c-green'}">
               ${dist !== null ? `距强平 ${dist.toFixed(1)}%` : '--'}
             </span>
           </div>
@@ -362,32 +384,64 @@ function renderHlRadar() {
     }
   }
 
-  $('#hlRadarBody').innerHTML =
-    cards.length > 0 ? cards.join('') : '<div class="c-muted">暂无未平仓合约</div>';
+  $('#hlRadarBody').innerHTML = rows.length ? rows.join('') : '<div class="c-muted">暂无持仓</div>';
 }
 
-function renderBinanceVaults() {
-  const list = state.snapshot.addresses.filter((a) => a.isBinanceNewCold);
-  const maxBtc = Math.max(...list.map((a) => Number(a.balance || 0)), 1);
+function renderRecentTracklist() {
+  const rows = state.snapshot.addresses
+    .filter((a) => a.recentTxs && a.recentTxs.length > 0)
+    .map((a) => ({ addr: a, tx: a.recentTxs[0] }))
+    .sort((x, y) => (y.tx.timestampMs || 0) - (x.tx.timestampMs || 0))
+    .slice(0, 12);
 
-  $('#binanceMiniList').innerHTML = list
-    .map((a) => {
-      const pct = Math.min(100, (Number(a.balance || 0) / maxBtc) * 100);
-      const name = a.label_cn.replace(/（推断.*）/, '');
+  $('#activityCountTag').textContent = `TOP ${rows.length}`;
+  $('#recentTracklist').innerHTML = rows
+    .map(({ addr, tx }, idx) => {
+      const isOut = tx.direction === 'out';
+      const isIn = tx.direction === 'in';
+      const amtStr =
+        tx.amount > 0
+          ? `${isOut ? '-' : isIn ? '+' : ''}${fmtNum(tx.amount, tx.asset === 'USDT' || tx.asset === 'USDC' ? 0 : 2)} ${escapeHtml(tx.asset)}`
+          : '链上交互';
+
       return `
-        <div class="vault-row">
-          <div class="vault-top">
-            <div>
-              <strong>${escapeHtml(name)}</strong>
-              <a class="mono c-muted" style="margin-left:6px;font-size:11.5px" href="${escapeHtml(a.explorerUrl)}" target="_blank" rel="noopener">${shortAddr(a.address)} ↗</a>
-            </div>
-            <div class="mono">
-              <strong class="c-gold">${fmtNum(a.balance, 2)} BTC</strong>
-              <span class="c-muted" style="font-size:11px;margin-left:6px">tx:${a.txCount ?? '--'}</span>
+        <div class="track-row">
+          <span class="track-idx mono">${String(idx + 1).padStart(2, '0')}</span>
+          <div class="track-art art-${addr.chain}">${addr.chain}</div>
+          <div class="track-meta">
+            <div class="track-title">${escapeHtml(addr.label_cn)}</div>
+            <div class="track-sub mono">
+              ${fmtTimeUtc8(tx.timestampMs)} · ${shortAddr(addr.address)} ·
+              <a href="${escapeHtml(txUrl(addr.chain, tx.txid))}" target="_blank" rel="noopener">TX ↗</a>
             </div>
           </div>
-          <div class="vault-bar"><i style="width:${pct.toFixed(1)}%"></i></div>
+          <div class="track-right mono">
+            <div class="track-amt ${isOut ? 'c-pink' : isIn ? 'c-green' : ''}">${amtStr}</div>
+            <div class="track-usd">${fmtUsd(addr.usdValue)}</div>
+          </div>
         </div>
+      `;
+    })
+    .join('');
+}
+
+function renderBinanceAlbums() {
+  const list = state.snapshot.addresses.filter((a) => a.isBinanceNewCold);
+  $('#binanceAlbumGrid').innerHTML = list
+    .map((a, i) => {
+      const name = a.label_cn.replace(/（推断.*）/, '');
+      return `
+        <article class="music-card">
+          <div class="vault-art" style="background:${ALBUM_GRADIENTS[i % ALBUM_GRADIENTS.length]}">
+            <span class="mono" style="font-size:11px;opacity:0.85">VAULT #0${i + 1} · 推断</span>
+            <div class="vault-art-num mono">${fmtNum(a.balance, 2)} BTC</div>
+          </div>
+          <div class="vault-card-title">${escapeHtml(name)}</div>
+          <div class="vault-card-sub mono">
+            ${fmtUsd(a.usdValue)} · tx:${a.txCount ?? '--'} ·
+            <a href="${escapeHtml(a.explorerUrl)}" target="_blank" rel="noopener">${shortAddr(a.address)} ↗</a>
+          </div>
+        </article>
       `;
     })
     .join('');
@@ -395,35 +449,21 @@ function renderBinanceVaults() {
 
 function renderEarlyMinerPanel() {
   const scan = state.snapshot.earlyMinerScan || {};
-  $('#tipHeightBadge').textContent = scan.latestTipHeight
-    ? `Tip #${fmtNum(scan.latestTipHeight, 0)}`
-    : '待扫块';
-
   const blocks = scan.scannedBlocks || [];
   const hits = scan.p2pkHits || [];
 
   $('#earlyMinerPanel').innerHTML = `
-    <div class="scanner-row">
+    <div class="miner-row">
       <span class="c-muted">最近扫描区块</span>
-      <span class="mono">${blocks.length ? blocks.map((b) => `#${b.height}`).join(', ') : '暂无'}</span>
+      <span class="mono">${blocks.length ? blocks.map((b) => `#${b.height}`).join(', ') : '待运行'}</span>
     </div>
-    ${
-      hits.length > 0
-        ? hits
-            .slice(0, 4)
-            .map(
-              (h) => `
-          <div class="scanner-row">
-            <span class="c-gold">区块 #${h.blockHeight} · ${h.inputCount} 笔 P2PK</span>
-            <a class="mono" href="${escapeHtml(h.explorerLink)}" target="_blank" rel="noopener">${fmtNum(h.btcAmount, 2)} BTC ↗</a>
-          </div>`
-            )
-            .join('')
-        : `<div class="scanner-row"><span class="c-muted">P2PK 命中情况</span><span class="c-green mono">0 异动</span></div>`
-    }
-    <div class="scanner-row">
-      <span class="c-muted">核验说明</span>
-      <span style="text-align:right;max-width:68%">${escapeHtml(scan.note || '')}</span>
+    <div class="miner-row">
+      <span class="c-muted">2009–2010 P2PK 命中</span>
+      <span class="mono ${hits.length ? 'c-amber' : 'c-green'}">${hits.length ? `${hits.length} 笔命中` : '0 异动'}</span>
+    </div>
+    <div class="miner-row">
+      <span class="c-muted">核验原则</span>
+      <span>${escapeHtml(scan.note || '')}</span>
     </div>
   `;
 }
@@ -437,14 +477,7 @@ function getFilteredAddresses() {
     list = list.filter((a) => a.chain === state.chainFilter);
   }
 
-  if (state.catFilter === '__HIGH_RISK__') {
-    list = list.filter(
-      (a) =>
-        a.category === '政府/执法' ||
-        a.category === '黑客/被盗' ||
-        a.category === '早期矿工/休眠'
-    );
-  } else if (state.catFilter !== 'ALL') {
+  if (state.catFilter !== 'ALL') {
     list = list.filter((a) => a.category === state.catFilter);
   }
 
@@ -473,7 +506,6 @@ function getFilteredAddresses() {
 
 function renderWatchlistTable() {
   const list = getFilteredAddresses();
-  const maxUsd = Math.max(...state.snapshot.addresses.map((a) => Number(a.usdValue || 0)), 1);
   $('#visibleCountText').textContent = `${list.length} / ${state.snapshot.addresses.length} 地址`;
 
   const tbody = $('#watchlistBody');
@@ -481,24 +513,10 @@ function renderWatchlistTable() {
     .map((a) => {
       const isOpen = state.expandedKeys.has(a.addressKey);
       const balCell = a.isStablecoinContract
-        ? '<span class="status-chip chip-muted">事件合约</span>'
+        ? '<span class="sev-chip sev-dim">事件合约</span>'
         : a.isHyperliquid
-        ? `${fmtUsd(a.hyperliquid?.accountValue)}<div class="sub-bal">仓位 ${fmtUsd(a.hyperliquid?.totalNtlPos)}</div>`
+        ? `${fmtUsd(a.hyperliquid?.accountValue)}<div class="track-sub">仓位 ${fmtUsd(a.hyperliquid?.totalNtlPos)}</div>`
         : `${fmtNum(a.balance, 2)} ${a.chain}`;
-
-      const tokenSub = [
-        a.usdtBalance && a.usdtBalance >= 1000 ? `USDT ${fmtUsd(a.usdtBalance)}` : '',
-        a.usdcBalance && a.usdcBalance >= 1000 ? `USDC ${fmtUsd(a.usdcBalance)}` : '',
-      ]
-        .filter(Boolean)
-        .join(' · ');
-
-      const deltaHtml =
-        a.balanceDeltaFromPrev && Math.abs(a.balanceDeltaFromPrev) >= 0.01
-          ? `<div class="sub-bal ${a.balanceDeltaFromPrev > 0 ? 'c-green' : 'c-red'}">${a.balanceDeltaFromPrev > 0 ? '+' : ''}${fmtNum(a.balanceDeltaFromPrev, 2)} ${a.chain}</div>`
-          : '';
-
-      const usdPct = a.usdValue ? Math.max(3, Math.min(100, (a.usdValue / maxUsd) * 100)) : 0;
 
       const txsHtml =
         (a.recentTxs || []).length > 0
@@ -507,63 +525,55 @@ function renderWatchlistTable() {
               .map(
                 (tx) => `
               <div class="tx-mini">
-                <span class="${tx.direction === 'out' ? 'c-red' : tx.direction === 'in' ? 'c-green' : ''}">
+                <span class="${tx.direction === 'out' ? 'c-pink' : tx.direction === 'in' ? 'c-green' : ''}">
                   ${tx.direction === 'out' ? '转出' : tx.direction === 'in' ? '转入' : tx.direction} ${fmtNum(tx.amount, 2)} ${escapeHtml(tx.asset)}
                 </span>
                 <a href="${escapeHtml(txUrl(a.chain, tx.txid))}" target="_blank" rel="noopener">${fmtTimeUtc8(tx.timestampMs)} ↗</a>
               </div>`
               )
               .join('')
-          : '<div class="c-muted" style="font-size:12px">暂无近期大额流水记录</div>';
+          : '<div class="c-muted" style="font-size:12px">暂无近期大额流水</div>';
 
       return `
         <tr class="main-row" data-key="${escapeHtml(a.addressKey)}">
           <td class="mono c-muted">${String(a.index).padStart(2, '0')}</td>
-          <td><span class="chain-badge chain-${a.chain}">${a.chain}</span></td>
+          <td><div class="track-art art-${a.chain}" style="width:32px;height:24px;font-size:10px">${a.chain}</div></td>
           <td>
-            <div class="entity-title">
+            <div style="font-weight:600">
               ${escapeHtml(a.label_cn)}
-              ${a.isInferred ? '<span class="status-chip chip-amber" style="margin-left:5px;font-size:10.5px">推断</span>' : ''}
-              ${a.isHyperliquid ? '<span class="status-chip chip-cyan" style="margin-left:5px;font-size:10.5px">HL</span>' : ''}
+              ${a.isInferred ? '<span class="sev-chip sev-med" style="margin-left:5px;font-size:10px">推断</span>' : ''}
             </div>
-            <div class="addr-row">
+            <div class="addr-line">
               <span>${shortAddr(a.address)}</span>
-              <button class="copy-btn" data-copy="${escapeHtml(a.address)}" title="复制完整地址" aria-label="复制地址">${COPY_SVG}</button>
+              <button class="copy-btn" data-copy="${escapeHtml(a.address)}" title="复制地址">复制</button>
               ${a.publicTag ? `<span>· ${escapeHtml(a.publicTag)}</span>` : ''}
             </div>
           </td>
-          <td><span class="status-chip ${catChipClass(a.category)}">${escapeHtml(a.category)}</span></td>
-          <td class="num">
-            ${balCell}
-            ${tokenSub ? `<div class="sub-bal">${tokenSub}</div>` : ''}
-            ${deltaHtml}
-          </td>
-          <td class="num">
-            <div>${a.isStablecoinContract ? '--' : fmtUsd(a.usdValue)}</div>
-            ${usdPct > 0 ? `<div class="usd-bar"><i style="width:${usdPct.toFixed(1)}%"></i></div>` : ''}
-          </td>
-          <td class="rule-cell">${escapeHtml(a.suggested_alert_threshold)}</td>
+          <td><span class="sev-chip ${catChipClass(a.category)}">${escapeHtml(a.category)}</span></td>
+          <td class="num">${balCell}</td>
+          <td class="num">${a.isStablecoinContract ? '--' : fmtUsd(a.usdValue)}</td>
+          <td style="max-width:220px;font-size:12px;color:var(--color-text-muted)">${escapeHtml(a.suggested_alert_threshold)}</td>
           <td class="mono c-muted" style="font-size:12px">${fmtTimeUtc8(a.lastActiveMs)}</td>
-          <td class="num"><button class="pill-btn pill-sm pill-ghost live-refresh-btn" data-key="${escapeHtml(a.addressKey)}">实时查</button></td>
+          <td class="num"><button class="p-filter live-refresh-btn" data-key="${escapeHtml(a.addressKey)}">实时查</button></td>
         </tr>
         <tr class="detail-row ${isOpen ? 'open' : ''}" data-detail-for="${escapeHtml(a.addressKey)}">
           <td colspan="9">
             <div class="detail-grid">
-              <div class="detail-col">
-                <h4>监控原因与公开核验</h4>
-                <p style="margin:0 0 8px;font-size:13px;color:var(--fg-secondary)">${escapeHtml(a.why_watch)}</p>
+              <div>
+                <div class="eyebrow-green" style="margin-bottom:6px">监控原因与公开核验</div>
+                <p style="margin:0 0 8px;color:#e5e5e5">${escapeHtml(a.why_watch)}</p>
                 <div class="mono c-muted" style="font-size:11.5px;word-break:break-all">地址：${escapeHtml(a.address)}</div>
                 <div class="c-muted" style="font-size:11.5px;margin:4px 0 10px">核验：${escapeHtml(a.verified_onchain)}</div>
-                <div class="action-row">
-                  <a class="pill-btn pill-sm pill-ghost" href="${escapeHtml(a.explorerUrl)}" target="_blank" rel="noopener">区块浏览器 ↗</a>
-                  <a class="pill-btn pill-sm pill-ghost" href="${escapeHtml(a.arkmUrl)}" target="_blank" rel="noopener">Arkham ↗</a>
+                <div class="pill-filters">
+                  <a class="p-filter" href="${escapeHtml(a.explorerUrl)}" target="_blank" rel="noopener">区块浏览器 ↗</a>
+                  <a class="p-filter" href="${escapeHtml(a.arkmUrl)}" target="_blank" rel="noopener">Arkham ↗</a>
                   ${(a.sources || [])
-                    .map((s, idx) => `<a class="pill-btn pill-sm pill-ghost" href="${escapeHtml(s)}" target="_blank" rel="noopener">来源 ${idx + 1} ↗</a>`)
+                    .map((s, idx) => `<a class="p-filter" href="${escapeHtml(s)}" target="_blank" rel="noopener">来源 ${idx + 1} ↗</a>`)
                     .join('')}
                 </div>
               </div>
-              <div class="detail-col">
-                <h4>近期链上记录</h4>
+              <div>
+                <div class="eyebrow-green" style="margin-bottom:6px">近期链上记录</div>
                 ${txsHtml}
               </div>
             </div>
@@ -624,14 +634,14 @@ function renderHyperliquidDesk() {
   const totalWithdrawable = hlList.reduce((s, a) => s + Number(a.hyperliquid?.withdrawable || 0), 0);
 
   $('#hlSummaryBar').innerHTML = `
-    <div class="hl-sum-box"><span>总账户权益</span><b>${fmtUsd(totalEq)}</b></div>
-    <div class="hl-sum-box"><span>总名义仓位</span><b class="c-gold">${fmtUsd(totalNtl)}</b></div>
-    <div class="hl-sum-box"><span>合计未实现盈亏</span><b class="${totalPnl >= 0 ? 'c-green' : 'c-red'}">${fmtUsd(totalPnl, true)}</b></div>
-    <div class="hl-sum-box"><span>可提现保证金</span><b>${fmtUsd(totalWithdrawable)}</b></div>
+    <div class="hl-sum-card"><span>总账户权益</span><b>${fmtUsd(totalEq)}</b></div>
+    <div class="hl-sum-card"><span>总名义仓位</span><b class="c-green">${fmtUsd(totalNtl)}</b></div>
+    <div class="hl-sum-card"><span>合计未实现盈亏</span><b class="${totalPnl >= 0 ? 'c-green' : 'c-pink'}">${fmtUsd(totalPnl, true)}</b></div>
+    <div class="hl-sum-card"><span>可提现保证金</span><b>${fmtUsd(totalWithdrawable)}</b></div>
   `;
 
   $('#hlCardsGrid').innerHTML = hlList
-    .map((a) => {
+    .map((a, idx) => {
       const hl = a.hyperliquid;
       const positions = hl?.positions || [];
       const acctPnl = positions.reduce((s, p) => s + Number(p.unrealizedPnl || 0), 0);
@@ -643,58 +653,60 @@ function renderHyperliquidDesk() {
               .map((p) => {
                 const dist = liqDistancePct(p);
                 const fillPct = dist !== null ? Math.max(8, Math.min(100, 100 - dist * 1.8)) : 20;
-                const riskCls = dist !== null && dist < 20 ? 'danger' : dist !== null && dist < 35 ? 'warn' : 'safe';
+                const fillCls = dist !== null && dist < 20 ? 'danger' : dist !== null && dist < 35 ? 'warn' : '';
                 return `
-                  <div class="hl-pos">
-                    <div class="hl-pos-top">
-                      <span>
-                        <span class="status-chip ${p.side === 'LONG' ? 'chip-green' : 'chip-red'}">${p.side}</span>
-                        <strong style="margin-left:6px">${escapeHtml(p.coin)}</strong>
+                  <div class="radar-row">
+                    <div class="radar-top">
+                      <div>
+                        <span class="sev-chip ${p.side === 'LONG' ? 'sev-info' : 'sev-high'}">${p.side}</span>
+                        <strong class="mono" style="margin-left:6px">${escapeHtml(p.coin)}</strong>
                         <span class="c-muted">${escapeHtml(p.leverage)}</span>
-                      </span>
-                      <span class="${p.unrealizedPnl >= 0 ? 'c-green' : 'c-red'}">
+                      </div>
+                      <span class="mono ${p.unrealizedPnl >= 0 ? 'c-green' : 'c-pink'}">
                         ${fmtUsd(p.positionValue)} · ${fmtUsd(p.unrealizedPnl, true)}
                       </span>
                     </div>
-                    <div class="gauge-row mono">
+                    <div class="progress-bar">
+                      <div class="progress-fill ${fillCls}" style="width:${fillPct.toFixed(0)}%"></div>
+                    </div>
+                    <div class="radar-foot mono">
                       <span>开仓 $${fmtNum(p.entryPx, 2)} · 强平 ${p.liquidationPx ? `$${fmtNum(p.liquidationPx, 2)}` : '--'}</span>
-                      <div class="gauge-track"><div class="gauge-fill ${riskCls}" style="width:${fillPct.toFixed(0)}%"></div></div>
-                      <span class="${riskCls === 'danger' ? 'c-red' : riskCls === 'warn' ? 'c-amber' : 'c-green'}">
-                        ${dist !== null ? `${dist.toFixed(1)}%` : '--'}
+                      <span class="${fillCls === 'danger' ? 'c-pink' : fillCls === 'warn' ? 'c-amber' : 'c-green'}">
+                        ${dist !== null ? `距强平 ${dist.toFixed(1)}%` : '--'}
                       </span>
                     </div>
                   </div>
                 `;
               })
               .join('')
-          : '<div class="c-muted" style="font-size:12.5px">当前无持仓</div>';
+          : '<div class="c-muted">当前无持仓</div>';
 
       return `
-        <article class="hl-card">
-          <div class="hl-card-top">
+        <article class="hl-card ${idx === 0 ? 'featured' : ''}">
+          <div class="panel-head" style="margin-bottom:0">
             <div>
-              <div class="entity-title">${escapeHtml(a.label_cn)}</div>
-              <div class="addr-row">
+              <strong style="font-size:15px">${escapeHtml(a.label_cn)}</strong>
+              <div class="addr-line">
                 <span>${shortAddr(a.address)}</span>
-                <button class="copy-btn" data-copy="${escapeHtml(a.address)}" title="复制地址">${COPY_SVG}</button>
+                <button class="copy-btn" data-copy="${escapeHtml(a.address)}">复制</button>
               </div>
             </div>
-            <span class="status-chip ${catChipClass(a.category)}">${escapeHtml(a.category)}</span>
+            <span class="sev-chip ${catChipClass(a.category)}">${escapeHtml(a.category)}</span>
           </div>
 
           <div class="hl-kpis">
-            <div><span>账户权益</span><b>${fmtUsd(hl?.accountValue)}</b></div>
-            <div><span>名义仓位</span><b class="c-gold">${fmtUsd(hl?.totalNtlPos)}</b></div>
+            <div><span>权益</span><b>${fmtUsd(hl?.accountValue)}</b></div>
+            <div><span>名义仓位</span><b class="c-green">${fmtUsd(hl?.totalNtlPos)}</b></div>
             <div><span>实际杠杆</span><b>${acctLev}x</b></div>
-            <div><span>未实现盈亏</span><b class="${acctPnl >= 0 ? 'c-green' : 'c-red'}">${fmtUsd(acctPnl, true)}</b></div>
+            <div><span>未实现盈亏</span><b class="${acctPnl >= 0 ? 'c-green' : 'c-pink'}">${fmtUsd(acctPnl, true)}</b></div>
           </div>
 
           ${posHtml}
 
-          <div class="action-row">
-            <a class="pill-btn pill-sm pill-ghost" href="https://hypurrscan.io/address/${escapeHtml(a.address)}" target="_blank" rel="noopener">Hypurrscan ↗</a>
-            <a class="pill-btn pill-sm pill-ghost" href="${escapeHtml(a.arkmUrl)}" target="_blank" rel="noopener">Arkham ↗</a>
-            <a class="pill-btn pill-sm pill-ghost" href="${escapeHtml(a.explorerUrl)}" target="_blank" rel="noopener">Etherscan ↗</a>
+          <div class="pill-filters">
+            <a class="p-filter" href="https://hypurrscan.io/address/${escapeHtml(a.address)}" target="_blank" rel="noopener">Hypurrscan ↗</a>
+            <a class="p-filter" href="${escapeHtml(a.arkmUrl)}" target="_blank" rel="noopener">Arkham ↗</a>
+            <a class="p-filter" href="${escapeHtml(a.explorerUrl)}" target="_blank" rel="noopener">Etherscan ↗</a>
           </div>
         </article>
       `;
@@ -709,7 +721,7 @@ function renderHyperliquidDesk() {
   });
 }
 
-// ---------- Live Single-Address Browser Ping ----------
+// ---------- Single-Address Live Browser Refresh ----------
 async function liveRefreshSingle(item) {
   const prices = state.snapshot.prices || { BTC: 0, ETH: 0, SOL: 0 };
 
@@ -775,35 +787,77 @@ async function liveRefreshSingle(item) {
 // ---------- Navigation & Shortcuts ----------
 function switchTab(tabName) {
   state.activeTab = tabName;
-  $$('.nav-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
+  $$('.nav-link').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
   $$('.view').forEach((p) => p.classList.toggle('active', p.id === `tab-${tabName}`));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function initEvents() {
-  $$('.nav-tab').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+  $$('.nav-link').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   $('#reloadDataBtn').addEventListener('click', () => loadData(true));
+  $('#heroGoWatchlist').addEventListener('click', () => switchTab('watchlist'));
+  $('#heroGoHl').addEventListener('click', () => switchTab('hyperliquid'));
   $('#jumpHlBtn').addEventListener('click', () => switchTab('hyperliquid'));
 
-  $$('#alertSevFilters .chip-tab').forEach((btn) => {
+  // Hero Player Deck switcher
+  $$('.deck-switch').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.alertSev = btn.dataset.sev;
-      $$('#alertSevFilters .chip-tab').forEach((b) => b.classList.toggle('active', b === btn));
-      renderAlertFeed();
+      state.activeDeck = btn.dataset.deck;
+      $$('.deck-switch').forEach((b) => b.classList.toggle('active', b === btn));
+      renderHeroDeck();
     });
   });
 
-  $$('#chainFilters .chip-tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.chainFilter = btn.dataset.chain;
-      $$('#chainFilters .chip-tab').forEach((b) => b.classList.toggle('active', b === btn));
+  $('#deckActionBtn').addEventListener('click', () => {
+    if (state.activeDeck === 'hl') {
+      switchTab('hyperliquid');
+    } else if (state.activeDeck === 'binance') {
+      state.chainFilter = 'ALL';
+      state.catFilter = 'Binance新冷钱包';
+      syncFilterPills();
+      switchTab('watchlist');
+      renderWatchlistTable();
+    } else {
+      switchTab('watchlist');
+    }
+  });
+
+  // Vibrant Block Cards quick filters
+  $$('.block-card.clickable').forEach((card) => {
+    card.addEventListener('click', () => {
+      const qf = card.dataset.quickFilter || '';
+      if (qf === 'chain:HYPERLIQUID') {
+        switchTab('hyperliquid');
+        return;
+      }
+      state.chainFilter = 'ALL';
+      state.catFilter = qf.startsWith('category:') ? qf.slice('category:'.length) : 'ALL';
+      syncFilterPills();
+      switchTab('watchlist');
       renderWatchlistTable();
     });
   });
 
-  $$('#categoryFilters .chip-tab').forEach((btn) => {
+  $$('#alertSevFilters .p-filter').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.alertSev = btn.dataset.sev;
+      $$('#alertSevFilters .p-filter').forEach((b) => b.classList.toggle('active', b === btn));
+      renderAlertFeed();
+    });
+  });
+
+  $$('#chainFilters .p-filter').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.chainFilter = btn.dataset.chain;
+      syncFilterPills();
+      renderWatchlistTable();
+    });
+  });
+
+  $$('#categoryFilters .p-filter').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.catFilter = btn.dataset.cat;
-      $$('#categoryFilters .chip-tab').forEach((b) => b.classList.toggle('active', b === btn));
+      syncFilterPills();
       renderWatchlistTable();
     });
   });
@@ -818,33 +872,11 @@ function initEvents() {
     renderWatchlistTable();
   });
 
-  $$('.card.clickable').forEach((card) => {
-    card.addEventListener('click', () => {
-      const qf = card.dataset.quickFilter || '';
-      if (qf === 'chain:HYPERLIQUID') {
-        switchTab('hyperliquid');
-        return;
-      }
-      switchTab('watchlist');
-      state.chainFilter = 'ALL';
-      $$('#chainFilters .chip-tab').forEach((b) => b.classList.toggle('active', b.dataset.chain === 'ALL'));
-      if (qf.startsWith('category:')) {
-        const cat = qf.slice('category:'.length);
-        state.catFilter = cat;
-        $$('#categoryFilters .chip-tab').forEach((b) => b.classList.toggle('active', b.dataset.cat === cat));
-      } else if (qf === 'risk:high') {
-        state.catFilter = '__HIGH_RISK__';
-        $$('#categoryFilters .chip-tab').forEach((b) => b.classList.remove('active'));
-      }
-      renderWatchlistTable();
-    });
-  });
-
   $('#refreshAllHlBtn').addEventListener('click', async () => {
     if (!state.snapshot) return;
     const btn = $('#refreshAllHlBtn');
     btn.disabled = true;
-    btn.querySelector('span').textContent = '刷新中…';
+    btn.textContent = '刷新中…';
     try {
       const hlItems = state.snapshot.addresses.filter((a) => a.isHyperliquid);
       await Promise.all(hlItems.map((item) => liveRefreshSingle(item)));
@@ -855,12 +887,12 @@ function initEvents() {
         hlItems.reduce((s, w) => s + Number(w.hyperliquid?.totalNtlPos || 0), 0)
       );
       renderAll();
-      showToast('已实时刷新全部 5 个 Hyperliquid 账户');
+      showToast('已实时刷新 5 个 Hyperliquid 账户');
     } catch (err) {
       showToast(`刷新失败：${err.message}`);
     } finally {
       btn.disabled = false;
-      btn.querySelector('span').textContent = '实时刷新 5 账户';
+      btn.textContent = '浏览器实时刷新 5 账户';
     }
   });
 
@@ -883,6 +915,12 @@ function initEvents() {
   });
 }
 
+function syncFilterPills() {
+  $$('#chainFilters .p-filter').forEach((b) => b.classList.toggle('active', b.dataset.chain === state.chainFilter));
+  $$('#categoryFilters .p-filter').forEach((b) => b.classList.toggle('active', b.dataset.cat === state.catFilter));
+}
+
+renderStaticWaveform();
 updateClock();
 setInterval(updateClock, 1000);
 initEvents();
