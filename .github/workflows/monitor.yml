@@ -1,0 +1,22 @@
+name: Refresh chain snapshot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: chain-snapshot
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scan.py && python3 render.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add baseline.json index.html
+          git diff --cached --quiet || git commit -m "Refresh chain observations"
+          git push
