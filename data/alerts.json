@@ -1,5 +1,73 @@
 [
   {
+    "id": "ETH:0x663aee33fc47349b85ad7893e3f2be2f8f14a319484f25e459c8210e9d1251eb:0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "ETH",
+    "address": "0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+    "addressKey": "0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+    "label_cn": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)",
+    "category": "稳定币/托管",
+    "isInferred": false,
+    "direction": "in",
+    "amount": 100000000,
+    "asset": "USDT",
+    "usdValue": 100000000,
+    "counterparty": "USDT0 OFT 适配器 (Tether)",
+    "counterpartyAddr": "0x6c96de32cea08842dcc4058c14d3aaad7fa41dee",
+    "why_watch": "约28.8亿USDT；USDT 增发/销毁的核心地址",
+    "txid": "0x663aee33fc47349b85ad7893e3f2be2f8f14a319484f25e459c8210e9d1251eb",
+    "confirmed": true,
+    "explorerLink": "https://etherscan.io/tx/0x663aee33fc47349b85ad7893e3f2be2f8f14a319484f25e459c8210e9d1251eb",
+    "arkmLink": "https://arkm.com/explorer/address/0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+    "headline": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注) 转入 1 亿 USDT",
+    "message": "【🟡 中】Tether Treasury / Bitfinex 冷钱包 (Blockscout标注) 转入 1 亿 USDT\n时间：2026-12-09 03:49（UTC+8）\n链：ETH\n地址标签：Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)（0x5754…B949）\n金额：100,000,000 USDT（≈ $100.00M）\n去向/来源：USDT0 OFT 适配器 (Tether)\n为什么重要：约28.8亿USDT；USDT 增发/销毁的核心地址\n链上查看：https://etherscan.io/tx/0x663aee33fc47349b85ad7893e3f2be2f8f14a319484f25e459c8210e9d1251eb\nArkham：https://arkm.com/explorer/address/0x5754284f345afc66a98fbB0a0Afe71e0F007B949\n（备注：标签来自 https://eth.blockscout.com/api/v2/tokens/0xdAC17F958D2ee523a2206206994597C13D831ec7/holders，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-08T19:49:23.000Z",
+    "timestampUtc8": "2026-12-09 03:49",
+    "relatedAddresses": [
+      {
+        "address": "0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+        "label_cn": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 100000000
+  },
+  {
+    "id": "BTC:0913c4a23812a635ba979b8ed50952fcce1664fda66ae942ccb207bd5e919285:34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+    "addressKey": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+    "label_cn": "币安旧冷钱包（最大已暴露公钥冷钱包，已迁移）",
+    "category": "交易所冷钱包",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 16597.18676802,
+    "asset": "BTC",
+    "usdValue": 788183802,
+    "counterparty": "币安新冷钱包8（推断，约23,017 BTC）",
+    "counterpartyAddr": "bc1qufj6y9n2l7r738n53gydte9j65qar6ja06m33m",
+    "why_watch": "Galaxy经Odaily报道：币安从此地址等转入新SegWit地址；余额应接近0，若再有入金/动用属异常",
+    "txid": "0913c4a23812a635ba979b8ed50952fcce1664fda66ae942ccb207bd5e919285",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/0913c4a23812a635ba979b8ed50952fcce1664fda66ae942ccb207bd5e919285",
+    "arkmLink": "https://arkm.com/explorer/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+    "headline": "币安旧冷钱包 34xp4v… 转出 16,597.1868 BTC",
+    "message": "【🟡 中】币安旧冷钱包 34xp4v… 转出 16,597.1868 BTC\n时间：2026-12-07 01:30（UTC+8）\n链：BTC\n地址标签：币安旧冷钱包（最大已暴露公钥冷钱包，已迁移）（34xp4v…wseo）\n金额：16,597.1868 BTC（≈ $788.18M）\n去向/来源：币安新冷钱包8（推断，约23,017 BTC）\n为什么重要：Galaxy经Odaily报道：币安从此地址等转入新SegWit地址；余额应接近0，若再有入金/动用属异常\n链上查看：https://mempool.space/tx/0913c4a23812a635ba979b8ed50952fcce1664fda66ae942ccb207bd5e919285\nArkham：https://arkm.com/explorer/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo\n（备注：标签来自 https://www.odaily.news/zh-CN/post/5214284，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-06T17:30:30.000Z",
+    "timestampUtc8": "2026-12-07 01:30",
+    "relatedAddresses": [
+      {
+        "address": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+        "label_cn": "币安旧冷钱包（最大已暴露公钥冷钱包，已迁移）"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 16597.18676802
+  },
+  {
     "id": "BTC:ff4b51ece22addbd3cbc3e35b9154bc3e3480f060246f1c90f3d966ed971462f:bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
     "level": "🟡 中",
     "severity": "medium",
