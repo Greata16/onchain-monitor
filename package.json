@@ -1,0 +1,15 @@
+{
+  "name": "onchain-monitor",
+  "version": "1.0.0",
+  "description": "Multi-chain smart-money, cold-wallet, government, hacker, Hyperliquid & early-miner on-chain monitoring dashboard and alert engine.",
+  "type": "module",
+  "scripts": {
+    "monitor": "node scripts/monitor.mjs",
+    "monitor:scan-blocks": "node scripts/monitor.mjs --scan-blocks",
+    "serve": "node scripts/serve.mjs",
+    "test:csv": "node scripts/verify-csv.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,22 +1,67 @@
-name: Refresh chain snapshot
+name: On-Chain Monitor & Dashboard Refresh
+
 on:
-  workflow_dispatch:
   schedule:
-    - cron: '*/10 * * * *'
+    # Run every 15 minutes for multi-chain monitoring & BTC block scan
+    - cron: '*/15 * * * *'
+    # Daily summary at 20:00 UTC+8 (12:00 UTC)
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+    inputs:
+      scan_blocks:
+        description: 'Scan latest BTC block for 2009-2010 P2PK inputs'
+        type: boolean
+        default: true
+      daily_summary:
+        description: 'Send daily summary push'
+        type: boolean
+        default: false
+
 permissions:
   contents: write
+
 concurrency:
-  group: chain-snapshot
+  group: onchain-monitor-run
   cancel-in-progress: false
+
 jobs:
-  refresh:
+  monitor-and-refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 scan.py && python3 render.py
-      - run: |
-          git config user.name github-actions
-          git config user.email github-actions@users.noreply.github.com
-          git add baseline.json index.html
-          git diff --cached --quiet || git commit -m "Refresh chain observations"
-          git push
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify watchlist CSV
+        run: npm run test:csv
+
+      - name: Run multi-chain monitor
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: |
+          FLAGS="--scan-blocks"
+          if [ "${{ github.event.schedule }}" = "0 12 * * *" ] || [ "${{ github.event.inputs.daily_summary }}" = "true" ]; then
+            FLAGS="$FLAGS --daily-summary"
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.scan_blocks }}" = "false" ]; then
+            FLAGS=""
+          fi
+          node scripts/monitor.mjs $FLAGS
+
+      - name: Commit updated snapshot and alert state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot.json data/alerts.json data/state.json data/seen.json
+          git diff --cached --quiet && echo "No data changes" && exit 0
+          git commit -m "chore: refresh on-chain snapshot $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git pull --rebase origin main || true
+          git push origin main
