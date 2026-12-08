@@ -7,7 +7,7 @@ const state = {
   snapshot: null,
   alerts: [],
   activeTab: 'overview',
-  activeDeck: 'binance',
+  activeDeck: 'tornado',
   alertSev: 'all',
   chainFilter: 'ALL',
   catFilter: 'ALL',
@@ -216,52 +216,75 @@ function renderHeroAndPlayerBar() {
 }
 
 function renderHeroDeck() {
-  const { highlights, addresses } = state.snapshot;
+  const { prices, addresses } = state.snapshot;
   const cover = $('#deckCover');
   const fill = $('#deckProgressFill');
+  const eyebrow = $('#deckEyebrow');
 
-  if (state.activeDeck === 'binance') {
-    cover.className = 'album-cover';
-    fill.className = 'progress-fill';
-    fill.style.width = '100%';
-    $('#deckTag').textContent = 'BINANCE VAULTS';
-    $('#deckHeroNum').textContent = `${fmtNum(highlights.binanceNewCold.totalBtc, 0)} BTC`;
-    $('#deckHeroSub').textContent = `≈ ${fmtUsd(highlights.binanceNewCold.totalUsd)}`;
-    $('#deckEyebrow').textContent = 'FEATURED MONITOR · INFERRED';
-    $('#deckTitle').textContent = '币安新冷钱包 1–8（推断）';
-    $('#deckDesc').textContent = '8 个 12/6 新建 bc1q 冷钱包合计约 34.05 万 BTC，任意对外转出立即触发高危告警。';
-    $('#deckMetaPills').innerHTML = `<span>8 地址</span><span>0 转出</span><span>BTC SegWit</span>`;
-  } else if (state.activeDeck === 'hl') {
-    const hlWallets = addresses.filter((a) => a.isHyperliquid);
-    const totalPnl = hlWallets.reduce(
-      (s, a) => s + (a.hyperliquid?.positions || []).reduce((ps, p) => ps + Number(p.unrealizedPnl || 0), 0),
-      0
-    );
+  if (state.activeDeck === 'tornado') {
+    const tc = addresses.find((a) => a.addressKey === '0xa160cdab225685da1d56aa342ad8841c3b53f291');
+    const baseMatch = (tc?.verified_onchain || '').match(/余额\s*([\d,\.]+)\s*ETH/);
+    const baseEth = baseMatch ? Number(baseMatch[1].replace(/,/g, '')) : 259700;
+    const currEth = Number(tc?.balance ?? 251000);
+    const outEth = Math.max(0, Math.round(baseEth - currEth));
+    const outUsd = outEth * Number(prices?.ETH || 0);
+    const notesCount = Math.round(outEth / 100);
+
+    cover.className = 'album-cover risk-mode';
+    fill.className = 'progress-fill danger';
+    fill.style.width = `${Math.min(100, Math.max(25, Math.round((outEth / 10000) * 100)))}%`;
+    eyebrow.className = 'eyebrow-accent';
+    eyebrow.textContent = 'TOP SIGNAL #1 · HIGH ALERT';
+    $('#deckTag').textContent = 'TORNADO 100 ETH';
+    $('#deckHeroNum').textContent = outEth > 0 ? `-${fmtNum(outEth, 0)} ETH` : `${fmtNum(currEth, 0)} ETH`;
+    $('#deckHeroSub').textContent = outEth > 0 ? `≈ ${fmtUsd(outUsd)}` : `余 ${fmtUsd(tc?.usdValue)}`;
+    $('#deckTitle').textContent = 'Tornado Cash 100 ETH 池持续失血';
+    $('#deckDesc').textContent =
+      outEth > 0
+        ? `余额由 ${fmtNum(baseEth, 0)} 降至 ${fmtNum(currEth, 0)} ETH（净流出 ${fmtNum(outEth, 0)} ETH / 约 ${notesCount} 笔），已超 ≥5,000 ETH 高危线，BN254 警告后撤出潮持续。`
+        : `当前池内余额 ${fmtNum(currEth, 0)} ETH，持续监控 24h 流出 ≥5,000 ETH 高危线。`;
+    $('#deckMetaPills').innerHTML = `<span>余 ${fmtNum(currEth, 0)} ETH</span><span>超 5,000 ETH 阈值</span><span>0xA160…f291</span>`;
+  } else if (state.activeDeck === 'uxlink') {
+    const uxWallets = addresses.filter((a) => a.isHyperliquid && a.label_cn.includes('UXLINK'));
+    const eq = uxWallets.reduce((s, a) => s + Number(a.hyperliquid?.accountValue || 0), 0);
+    const ntl = uxWallets.reduce((s, a) => s + Number(a.hyperliquid?.totalNtlPos || 0), 0);
+    const allPos = uxWallets.flatMap((a) => a.hyperliquid?.positions || []);
+    const pnl = allPos.reduce((s, p) => s + Number(p.unrealizedPnl || 0), 0);
+    const liqs = allPos.map((p) => p.liquidationPx).filter(Boolean);
+    const minLiq = liqs.length ? Math.min(...liqs) : null;
+    const maxLiq = liqs.length ? Math.max(...liqs) : null;
+    const dists = allPos.map((p) => liqDistancePct(p)).filter((d) => d !== null);
+    const minDist = dists.length ? Math.min(...dists) : null;
+
     cover.className = 'album-cover hl-mode';
     fill.className = 'progress-fill danger';
-    fill.style.width = '82%';
-    $('#deckTag').textContent = 'HYPERLIQUID';
-    $('#deckHeroNum').textContent = fmtUsd(highlights.hyperliquidTotalNotionalUsd);
-    $('#deckHeroSub').textContent = `PnL ${fmtUsd(totalPnl, true)}`;
-    $('#deckEyebrow').textContent = 'HYPERCORE LIVE POSITIONS';
-    $('#deckTitle').textContent = '巨鲸 & UXLINK 黑客 5 账户';
-    $('#deckDesc').textContent = 'UXLINK 黑客 4 钱包合计扛着近 $98M ETH 多单，强平价集中在 $1,115–$1,172。';
-    $('#deckMetaPills').innerHTML = `<span>5 账户</span><span>权益 ${fmtUsd(highlights.hyperliquidTotalEquityUsd)}</span><span>≥$5M 告警</span>`;
+    fill.style.width = `${minDist !== null ? Math.max(20, Math.min(96, Math.round(100 - minDist * 1.5))) : 82}%`;
+    eyebrow.className = 'eyebrow-accent';
+    eyebrow.textContent = 'TOP SIGNAL #2 · LIQUIDATION RISK';
+    $('#deckTag').textContent = 'UXLINK 4 WALLETS';
+    $('#deckHeroNum').textContent = fmtUsd(ntl);
+    $('#deckHeroSub').textContent = `PnL ${fmtUsd(pnl, true)}`;
+    $('#deckTitle').textContent = 'UXLINK 黑客 4 钱包逼近强平带';
+    $('#deckDesc').textContent = `4 个同源账户扛着 ${fmtUsd(ntl)}（15x–20x）ETH 多单，合计浮亏 ${fmtUsd(pnl, true)}；强平集中在 $${fmtNum(minLiq, 1)}–$${fmtNum(maxLiq, 1)}，最近距强平仅 ${minDist !== null ? `${minDist.toFixed(1)}%` : '--'}。`;
+    $('#deckMetaPills').innerHTML = `<span>权益 ${fmtUsd(eq)}</span><span>距强平 ${minDist !== null ? `${minDist.toFixed(1)}%` : '--'}</span><span>强平 $${fmtNum(minLiq, 0)}–$${fmtNum(maxLiq, 0)}</span>`;
   } else {
-    const highRisk = addresses.filter(
-      (a) => a.category === '政府/执法' || a.category === '黑客/被盗' || a.category === '早期矿工/休眠'
-    );
-    const riskUsd = highRisk.reduce((s, a) => s + Number(a.usdValue || 0), 0);
-    cover.className = 'album-cover risk-mode';
+    const tether = addresses.find((a) => a.addressKey === '0x5754284f345afc66a98fbb0a0afe71e0f007b949');
+    const outTxs = (tether?.recentTxs || []).filter((t) => t.direction === 'out' && t.asset === 'USDT');
+    const totalOut = outTxs.reduce((s, t) => s + Number(t.amount || 0), 0);
+    const latestTx = outTxs[0];
+    const bigHits = outTxs.filter((t) => Number(t.amount || 0) >= 100_000_000).length;
+
+    cover.className = 'album-cover';
     fill.className = 'progress-fill warn';
-    fill.style.width = '68%';
-    $('#deckTag').textContent = 'HIGH RISK';
-    $('#deckHeroNum').textContent = `${highRisk.length} 地址`;
-    $('#deckHeroSub').textContent = `≈ ${fmtUsd(riskUsd)}`;
-    $('#deckEyebrow').textContent = 'GOV · HACKER · 2010 DORMANT';
-    $('#deckTitle').textContent = '政府没收 · 黑客 · 2010 沉睡';
-    $('#deckDesc').textContent = '覆盖丝路 FBI、Bitfinex 回收、英国政府、Mt.Gox 1Feex、Tornado Cash 池及 2010 沉睡地址。';
-    $('#deckMetaPills').innerHTML = `<span>任意转出告警</span><span>P2PK 扫块</span><span>零容忍</span>`;
+    fill.style.width = `${Math.min(100, Math.max(30, Math.round((totalOut / 400_000_000) * 100)))}%`;
+    eyebrow.className = 'eyebrow-green';
+    eyebrow.textContent = 'TOP SIGNAL #3 · LIQUIDITY FLOW';
+    $('#deckTag').textContent = 'TETHER TREASURY';
+    $('#deckHeroNum').textContent = `${(totalOut / 1e8).toFixed(2)} 亿 USDT`;
+    $('#deckHeroSub').textContent = latestTx ? `最新 ${(latestTx.amount / 1e8).toFixed(1)} 亿` : 'Bitfinex 冷库';
+    $('#deckTitle').textContent = `Tether Treasury 连续转出 ${(totalOut / 1e8).toFixed(1)} 亿 USDT`;
+    $('#deckDesc').textContent = `12 小时内分批转出 2 亿、2,000 万与 1 亿 USDT（最新 ${latestTx ? fmtTimeUtc8(latestTx.timestampMs) : '--'} 转向 0x7713…35ec），${bigHits} 次命中 ≥1 亿阈值，流动性持续释放。`;
+    $('#deckMetaPills').innerHTML = `<span>${bigHits} 次 ≥1 亿</span><span>最新 ${latestTx ? fmtTimeUtc8(latestTx.timestampMs) : '--'}</span><span>0x5754…B949</span>`;
   }
 }
 
@@ -809,16 +832,22 @@ function initEvents() {
   });
 
   $('#deckActionBtn').addEventListener('click', () => {
-    if (state.activeDeck === 'hl') {
+    if (state.activeDeck === 'uxlink') {
       switchTab('hyperliquid');
-    } else if (state.activeDeck === 'binance') {
-      state.chainFilter = 'ALL';
-      state.catFilter = 'Binance新冷钱包';
+    } else if (state.activeDeck === 'tornado') {
+      state.chainFilter = 'ETH';
+      state.catFilter = '黑客/被盗';
+      state.expandedKeys.add('0xa160cdab225685da1d56aa342ad8841c3b53f291');
       syncFilterPills();
       switchTab('watchlist');
       renderWatchlistTable();
     } else {
+      state.chainFilter = 'ETH';
+      state.catFilter = '稳定币/托管';
+      state.expandedKeys.add('0x5754284f345afc66a98fbb0a0afe71e0f007b949');
+      syncFilterPills();
       switchTab('watchlist');
+      renderWatchlistTable();
     }
   });
 
