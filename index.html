@@ -3,217 +3,259 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>链上异动监控台 · OnChain Watch</title>
+  <title>ONCHAIN // TERMINAL · 链上异动量化监控终端</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand-group">
-        <div class="brand-title">
-          <span class="pulse-dot" id="liveDot"></span>
-          <h1>链上异动监控台</h1>
-          <span class="badge badge-subtle">53 已核验地址</span>
-        </div>
-        <p class="brand-sub">
-          少而准 · 聚焦币安新冷钱包（推断）、政府/执法、黑客、2010休眠大户与 Hyperliquid 巨鲸
-        </p>
+  <div class="term-shell">
+    <!-- Top Bloomberg Command Bar -->
+    <header class="cmd-bar">
+      <div class="cmd-left">
+        <span class="cmd-logo">ONCHAIN<span class="cmd-go">&lt;GO&gt;</span></span>
+        <span class="cmd-title">链上异动监控终端</span>
+        <span class="cmd-tag">53 VERIFIED</span>
+        <span class="cmd-tag cmd-tag-live"><i class="led led-green"></i>LIVE FEED</span>
       </div>
 
-      <div class="topbar-right">
-        <div class="price-ticker" id="priceTicker">
-          <span class="ticker-item"><b class="c-btc">BTC</b> <span id="priceBtc">--</span></span>
-          <span class="ticker-item"><b class="c-eth">ETH</b> <span id="priceEth">--</span></span>
-          <span class="ticker-item"><b class="c-sol">SOL</b> <span id="priceSol">--</span></span>
-        </div>
-        <div class="topbar-links">
-          <a class="btn btn-ghost" href="https://greata16.github.io/crypto-news/" target="_blank" rel="noopener">早期矿工看板 ↗</a>
-          <a class="btn btn-ghost" href="https://github.com/greata16/onchain-monitor" target="_blank" rel="noopener">GitHub ↗</a>
-          <button class="btn btn-primary" id="reloadDataBtn" title="重新加载最新快照">刷新快照</button>
-        </div>
+      <div class="cmd-right">
+        <span class="cmd-clock mono" id="liveClock">--:--:-- UTC+8</span>
+        <span class="cmd-sep">|</span>
+        <a class="cmd-link" href="https://greata16.github.io/crypto-news/" target="_blank" rel="noopener">EARLY-MINER ↗</a>
+        <a class="cmd-link" href="https://github.com/Greata16/onchain-monitor" target="_blank" rel="noopener">REPO ↗</a>
+        <button class="cmd-btn" id="reloadDataBtn" title="快捷键: R">[R] 刷新快照</button>
       </div>
     </header>
 
-    <!-- Meta & Source Health Strip -->
-    <section class="status-strip">
-      <div class="status-meta">
-        <span>最近更新：<strong id="updatedAt">--</strong></span>
-        <span class="sep">|</span>
-        <span>监控规模：<strong id="chainCounts">BTC 30 · ETH 22 · SOL 1</strong></span>
-        <span class="sep">|</span>
-        <span>追踪总估值：<strong id="totalUsd">--</strong></span>
+    <!-- Market & Telemetry Tape -->
+    <section class="ticker-tape mono">
+      <div class="tape-group">
+        <span class="tape-cell"><em class="k-amber">BTC/USD</em> <b id="priceBtc">--</b></span>
+        <span class="tape-cell"><em class="k-cyan">ETH/USD</em> <b id="priceEth">--</b></span>
+        <span class="tape-cell"><em class="k-green">SOL/USD</em> <b id="priceSol">--</b></span>
+        <span class="tape-cell"><em class="k-dim">TRACKED AUM</em> <b id="totalUsd">--</b></span>
+        <span class="tape-cell"><em class="k-dim">UPDATED</em> <b id="updatedAt">--</b></span>
       </div>
-      <div class="source-health" id="sourceHealth"></div>
+      <div class="tape-health" id="sourceHealth"></div>
     </section>
 
-    <!-- KPI Highlight Cards -->
-    <section class="kpi-grid">
-      <article class="kpi-card kpi-clickable" data-quick-filter="category:Binance新冷钱包">
-        <div class="kpi-head">
-          <span class="kpi-label">币安新冷钱包 1–8（推断）</span>
-          <span class="pill pill-green" id="binanceNewStatus">监测中</span>
+    <!-- Quant KPI Matrix Strip -->
+    <section class="kpi-strip">
+      <article class="kpi-box clickable" data-quick-filter="category:Binance新冷钱包">
+        <div class="kpi-top">
+          <span class="kpi-code">01 // BINANCE NEW COLD 1–8 [推断]</span>
+          <span class="tag tag-green" id="binanceNewStatus">UNTOUCHED</span>
         </div>
-        <div class="kpi-value mono" id="binanceNewBtc">-- BTC</div>
-        <div class="kpi-foot">
+        <div class="kpi-main mono" id="binanceNewBtc">-- BTC</div>
+        <div class="kpi-sub mono">
           <span id="binanceNewUsd">≈ $--</span>
-          <span class="kpi-action">点击查看 8 地址 →</span>
+          <div class="led-strip" id="binanceLedStrip" title="8个币安新冷钱包状态灯"></div>
         </div>
       </article>
 
-      <article class="kpi-card kpi-clickable" data-quick-filter="risk:high">
-        <div class="kpi-head">
-          <span class="kpi-label">政府 / 黑客 / 2010休眠高危</span>
-          <span class="pill pill-amber" id="highRiskBadge">重点盯防</span>
+      <article class="kpi-box clickable" data-quick-filter="risk:high">
+        <div class="kpi-top">
+          <span class="kpi-code">02 // HIGH-RISK [GOV · HACK · 2010]</span>
+          <span class="tag tag-amber">ARMED</span>
         </div>
-        <div class="kpi-value mono" id="highRiskCount">-- 地址</div>
-        <div class="kpi-foot">
-          <span>丝路FBI · 英国政府 · Mt.Gox · Tornado · UXLINK</span>
-          <span class="kpi-action">点击筛选 →</span>
-        </div>
-      </article>
-
-      <article class="kpi-card kpi-clickable" data-quick-filter="chain:HYPERLIQUID">
-        <div class="kpi-head">
-          <span class="kpi-label">Hyperliquid 5 重点账户</span>
-          <span class="pill pill-cyan">实时仓位</span>
-        </div>
-        <div class="kpi-value mono" id="hlNotional">$--</div>
-        <div class="kpi-foot">
-          <span id="hlEquity">账户权益 $--</span>
-          <span class="kpi-action">查看仓位 →</span>
+        <div class="kpi-main mono" id="highRiskCount">-- ADDR</div>
+        <div class="kpi-sub">
+          <span class="truncate">丝路FBI · 英国政府 · Mt.Gox · Tornado · UXLINK</span>
+          <span class="k-amber mono">FILTER →</span>
         </div>
       </article>
 
-      <article class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">异动告警 & 清单健康</span>
-          <span class="pill pill-subtle" id="healthRatio">-- / 53</span>
+      <article class="kpi-box clickable" data-quick-filter="chain:HYPERLIQUID">
+        <div class="kpi-top">
+          <span class="kpi-code">03 // HYPERLIQUID DESK [5 ACCTS]</span>
+          <span class="tag tag-cyan" id="hlLevBadge">--x LEV</span>
         </div>
-        <div class="kpi-alerts-row">
-          <span class="sev-stat sev-high">🔴 高 <b id="countHigh">0</b></span>
-          <span class="sev-stat sev-med">🟡 中 <b id="countMed">0</b></span>
-          <span class="sev-stat sev-info">🟢 信息 <b id="countInfo">0</b></span>
+        <div class="kpi-main mono" id="hlNotional">$--</div>
+        <div class="kpi-sub mono">
+          <span id="hlEquity">EQ $--</span>
+          <span id="hlPnlSummary">PNL --</span>
         </div>
-        <div class="kpi-foot">
-          <span id="baselineNotice">基线状态加载中…</span>
+      </article>
+
+      <article class="kpi-box">
+        <div class="kpi-top">
+          <span class="kpi-code">04 // ALERT TELEMETRY &amp; HEALTH</span>
+          <span class="tag tag-dim mono" id="healthRatio">-- / 53</span>
+        </div>
+        <div class="kpi-sev-grid mono">
+          <div class="sev-cell sev-h"><span>HIGH</span><b id="countHigh">0</b></div>
+          <div class="sev-cell sev-m"><span>MED</span><b id="countMed">0</b></div>
+          <div class="sev-cell sev-i"><span>INFO</span><b id="countInfo">0</b></div>
+        </div>
+        <div class="kpi-sub">
+          <span id="baselineNotice" class="truncate">LOADING BASELINE...</span>
         </div>
       </article>
     </section>
 
-    <!-- Main Tabs -->
-    <nav class="tab-nav" role="tablist">
-      <button class="tab-btn active" data-tab="overview">监控总览 & 异动</button>
-      <button class="tab-btn" data-tab="watchlist">53 地址监控清单</button>
-      <button class="tab-btn" data-tab="hyperliquid">Hyperliquid 仓位</button>
-      <button class="tab-btn" data-tab="rules">告警规则 & X 交叉验证</button>
+    <!-- Function Key Navigation Bar -->
+    <nav class="fn-nav" role="tablist">
+      <div class="fn-tabs">
+        <button class="fn-tab active" data-tab="overview"><kbd>1</kbd> 监控总览 &amp; 异动流</button>
+        <button class="fn-tab" data-tab="watchlist"><kbd>2</kbd> 53 地址监控矩阵</button>
+        <button class="fn-tab" data-tab="hyperliquid"><kbd>3</kbd> HYPERLIQUID 风险台</button>
+        <button class="fn-tab" data-tab="rules"><kbd>4</kbd> 告警规则 &amp; X 情报源</button>
+      </div>
+      <div class="fn-hints mono">
+        <span><kbd>1-4</kbd> 切屏</span>
+        <span><kbd>/</kbd> 搜索地址</span>
+        <span><kbd>R</kbd> 刷新</span>
+      </div>
     </nav>
 
-    <!-- TAB 1: Overview & Alerts -->
-    <main class="tab-panel active" id="tab-overview">
-      <div class="overview-grid">
-        <!-- Left: Alert Feed -->
-        <section class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>异动告警流</h2>
-              <p class="panel-sub">严格按第 3/6/8 节规则降噪、合并与去重，首次运行仅建立基线不误报</p>
-            </div>
-            <div class="filter-pills" id="alertSevFilters">
-              <button class="f-pill active" data-sev="all">全部</button>
-              <button class="f-pill" data-sev="high">🔴 高</button>
-              <button class="f-pill" data-sev="medium">🟡 中</button>
-              <button class="f-pill" data-sev="info">🟢 信息</button>
-            </div>
-          </div>
-          <div id="alertFeed" class="alert-feed"></div>
-        </section>
-
-        <!-- Right: Early Miner Scan & Key Watch Snapshot -->
-        <aside class="side-stack">
-          <section class="panel">
-            <div class="panel-header compact">
-              <div>
-                <h2>2009–2010 早期矿工 / P2PK 扫块</h2>
-                <p class="panel-sub">只标注“2009–2010 年区块奖励”，不直接归因中本聪</p>
+    <!-- TAB 1: OVERVIEW WORKSPACE -->
+    <main class="view active" id="tab-overview">
+      <div class="desk-grid">
+        <!-- Left Primary Column -->
+        <div class="desk-col">
+          <!-- Alert Tape -->
+          <section class="term-panel">
+            <div class="panel-bar">
+              <div class="panel-title-wrap">
+                <h2>LIVE ALERT TAPE // 触发告警流</h2>
+                <span class="panel-note">少而准 · 首次运行仅建基线，超阈值自动去重合并推送</span>
               </div>
-              <span class="pill pill-subtle mono" id="tipHeightBadge">Tip #--</span>
+              <div class="seg-group" id="alertSevFilters">
+                <button class="seg active" data-sev="all">ALL</button>
+                <button class="seg" data-sev="high">HIGH</button>
+                <button class="seg" data-sev="medium">MED</button>
+                <button class="seg" data-sev="info">INFO</button>
+              </div>
             </div>
-            <div id="earlyMinerPanel" class="miner-panel"></div>
+            <div id="alertFeed" class="panel-body"></div>
           </section>
 
-          <section class="panel">
-            <div class="panel-header compact">
-              <div>
-                <h2>币安新冷钱包 1–8（推断）明细</h2>
-                <p class="panel-sub">无官方逐地址声明；任何对外转出即触发 🔴 高级别告警</p>
+          <!-- Recent Chain Activity Tape (High-density live intelligence even during quiet alert periods) -->
+          <section class="term-panel">
+            <div class="panel-bar">
+              <div class="panel-title-wrap">
+                <h2>RECENT ON-CHAIN TAPE // 近期大额与最新动态</h2>
+                <span class="panel-note">按链上最近活跃时间排序，快速扫视机构、交易所与巨鲸最新一笔动向</span>
               </div>
+              <span class="tag tag-dim mono" id="activityCountTag">TOP 12</span>
             </div>
-            <div id="binanceMiniList" class="mini-list"></div>
+            <div class="table-scroll">
+              <table class="grid-table compact">
+                <thead>
+                  <tr>
+                    <th>TIME (UTC+8)</th>
+                    <th>CHAIN</th>
+                    <th>WALLET</th>
+                    <th>DIR</th>
+                    <th class="num">LAST TX</th>
+                    <th class="num">BALANCE / USD</th>
+                    <th>TX</th>
+                  </tr>
+                </thead>
+                <tbody id="recentActivityBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Intelligence Column -->
+        <aside class="desk-col">
+          <!-- Hyperliquid Risk Radar -->
+          <section class="term-panel">
+            <div class="panel-bar">
+              <div class="panel-title-wrap">
+                <h2>HYPERLIQUID RISK RADAR // 仓位与强平距</h2>
+                <span class="panel-note">现价 ETH 相对强平价安全边际监控</span>
+              </div>
+              <button class="cmd-btn-xs" id="jumpHlBtn">展开全部 →</button>
+            </div>
+            <div id="hlRadarBody" class="panel-body"></div>
+          </section>
+
+          <!-- Binance New Cold 1-8 Matrix -->
+          <section class="term-panel">
+            <div class="panel-bar">
+              <div class="panel-title-wrap">
+                <h2>BINANCE NEW COLD 1–8 // 推断冷钱包分布</h2>
+                <span class="panel-note">12/6 迁移新地址 · 任意对外转出即触发 HIGH 告警</span>
+              </div>
+              <span class="tag tag-amber mono">INFERRED</span>
+            </div>
+            <div id="binanceMiniList" class="panel-body tight"></div>
+          </section>
+
+          <!-- BTC Early Miner / P2PK Scanner -->
+          <section class="term-panel">
+            <div class="panel-bar">
+              <div class="panel-title-wrap">
+                <h2>BTC P2PK SCANNER // 2009–2010 早期矿工扫块</h2>
+                <span class="panel-note">仅标注早期区块奖励，绝不直接归因中本聪</span>
+              </div>
+              <span class="tag tag-amber mono" id="tipHeightBadge">TIP #--</span>
+            </div>
+            <div id="earlyMinerPanel" class="panel-body"></div>
           </section>
         </aside>
       </div>
     </main>
 
-    <!-- TAB 2: Full Watchlist (53 Addresses) -->
-    <section class="tab-panel" id="tab-watchlist">
-      <div class="panel">
-        <div class="toolbar">
-          <div class="toolbar-row">
-            <div class="filter-pills" id="chainFilters">
-              <button class="f-pill active" data-chain="ALL">全部 (53)</button>
-              <button class="f-pill" data-chain="BTC">BTC (30)</button>
-              <button class="f-pill" data-chain="ETH">ETH (22)</button>
-              <button class="f-pill" data-chain="SOL">SOL (1)</button>
-              <button class="f-pill" data-chain="HYPERLIQUID">Hyperliquid (5)</button>
-            </div>
+    <!-- TAB 2: FULL 53-ADDRESS WATCHLIST MATRIX -->
+    <section class="view" id="tab-watchlist">
+      <div class="term-panel">
+        <div class="panel-bar wrap">
+          <div class="seg-group" id="chainFilters">
+            <button class="seg active" data-chain="ALL">ALL (53)</button>
+            <button class="seg" data-chain="BTC">BTC (30)</button>
+            <button class="seg" data-chain="ETH">ETH (22)</button>
+            <button class="seg" data-chain="SOL">SOL (1)</button>
+            <button class="seg" data-chain="HYPERLIQUID">HL (5)</button>
+          </div>
 
-            <div class="search-sort">
+          <div class="query-controls">
+            <div class="search-wrap">
+              <span class="search-prefix mono">/</span>
               <input
                 type="search"
                 id="searchInput"
-                class="input"
-                placeholder="搜索地址、标签、类别或监控原因…"
+                class="term-input"
+                placeholder="筛选地址、标签、类别或阈值..."
               />
-              <select id="sortSelect" class="select">
-                <option value="index">按清单序号</option>
-                <option value="usd_desc">按估值从高到低</option>
-                <option value="active_desc">按最近活跃时间</option>
-                <option value="category">按类别分组</option>
-              </select>
             </div>
-          </div>
-
-          <div class="filter-pills secondary" id="categoryFilters">
-            <button class="f-pill active" data-cat="ALL">全部类别</button>
-            <button class="f-pill" data-cat="Binance新冷钱包">Binance新冷钱包</button>
-            <button class="f-pill" data-cat="交易所冷钱包">交易所冷钱包</button>
-            <button class="f-pill" data-cat="政府/执法">政府/执法</button>
-            <button class="f-pill" data-cat="黑客/被盗">黑客/被盗</button>
-            <button class="f-pill" data-cat="早期矿工/休眠">早期矿工/休眠</button>
-            <button class="f-pill" data-cat="巨鲸/聪明钱">巨鲸/聪明钱</button>
-            <button class="f-pill" data-cat="稳定币/托管">稳定币/托管</button>
+            <select id="sortSelect" class="term-select mono">
+              <option value="index">SORT: INDEX #</option>
+              <option value="usd_desc">SORT: USD DESC</option>
+              <option value="active_desc">SORT: ACTIVE TIME</option>
+              <option value="category">SORT: CATEGORY</option>
+            </select>
           </div>
         </div>
 
-        <div class="table-meta">
-          <span id="visibleCountText">显示 53 / 53 个地址</span>
-          <span class="hint">点击任意行可展开完整原因与近期交易；点击「实时查」可直连公开 API 单点刷新</span>
+        <div class="cat-bar">
+          <div class="seg-group" id="categoryFilters">
+            <button class="seg active" data-cat="ALL">全部类别</button>
+            <button class="seg" data-cat="Binance新冷钱包">Binance新冷钱包</button>
+            <button class="seg" data-cat="交易所冷钱包">交易所冷钱包</button>
+            <button class="seg" data-cat="政府/执法">政府/执法</button>
+            <button class="seg" data-cat="黑客/被盗">黑客/被盗</button>
+            <button class="seg" data-cat="早期矿工/休眠">早期矿工/休眠</button>
+            <button class="seg" data-cat="巨鲸/聪明钱">巨鲸/聪明钱</button>
+            <button class="seg" data-cat="稳定币/托管">稳定币/托管</button>
+          </div>
+          <span class="mono k-dim" id="visibleCountText">53 / 53 ROWS</span>
         </div>
 
-        <div class="table-wrap">
-          <table class="data-table">
+        <div class="table-scroll">
+          <table class="grid-table">
             <thead>
               <tr>
                 <th>#</th>
-                <th>链</th>
-                <th>地址与标签</th>
-                <th>类别</th>
-                <th class="num">实时余额</th>
-                <th class="num">USD 估值</th>
-                <th>告警阈值</th>
-                <th>最近活跃</th>
-                <th>操作</th>
+                <th>CHAIN</th>
+                <th>ENTITY &amp; ADDRESS</th>
+                <th>CATEGORY</th>
+                <th class="num">BALANCE</th>
+                <th class="num">EST. USD</th>
+                <th>ALERT RULE</th>
+                <th>LAST ACTIVE</th>
+                <th>PING</th>
               </tr>
             </thead>
             <tbody id="watchlistBody"></tbody>
@@ -222,121 +264,132 @@
       </div>
     </section>
 
-    <!-- TAB 3: Hyperliquid Dedicated View -->
-    <section class="tab-panel" id="tab-hyperliquid">
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h2>Hyperliquid 巨鲸 & UXLINK 黑客关联账户</h2>
-            <p class="panel-sub">数据源：api.hyperliquid.xyz/info（clearinghouseState + userFills），仓位变动 ≥ $5M 或提现触发告警</p>
+    <!-- TAB 3: HYPERLIQUID RISK DESK -->
+    <section class="view" id="tab-hyperliquid">
+      <div class="term-panel">
+        <div class="panel-bar">
+          <div class="panel-title-wrap">
+            <h2>HYPERLIQUID RISK DESK // 巨鲸 &amp; UXLINK 黑客 5 账户实时仓位</h2>
+            <span class="panel-note">ENDPOINT: api.hyperliquid.xyz/info · 仓位变动 ≥ $5M 或任意提现触发告警</span>
           </div>
-          <button class="btn btn-primary" id="refreshAllHlBtn">浏览器实时刷新 5 账户</button>
+          <button class="cmd-btn" id="refreshAllHlBtn">LIVE PING ALL 5</button>
         </div>
+        <div id="hlSummaryBar" class="hl-summary-strip mono"></div>
         <div id="hlCardsGrid" class="hl-grid"></div>
       </div>
     </section>
 
-    <!-- TAB 4: Rules & X Cross-Validation -->
-    <section class="tab-panel" id="tab-rules">
-      <div class="rules-grid">
-        <section class="panel">
-          <div class="panel-header compact">
-            <div>
-              <h2>告警规则总表（第 3 节）</h2>
-              <p class="panel-sub">铁律：绝不编造或猜测地址，只监控 smart-money-watchlist.csv 中有公开来源的地址</p>
+    <!-- TAB 4: RULES & X INTEL -->
+    <section class="view" id="tab-rules">
+      <div class="desk-grid rules-split">
+        <section class="term-panel">
+          <div class="panel-bar">
+            <div class="panel-title-wrap">
+              <h2>ALERT MATRIX // 监控阈值与降噪规则（第 3 / 6 节）</h2>
+              <span class="panel-note">铁律：绝不编造地址，所有地址均来自 smart-money-watchlist.csv</span>
             </div>
           </div>
-          <div class="table-wrap">
-            <table class="data-table compact-table">
+          <div class="table-scroll">
+            <table class="grid-table compact">
               <thead>
                 <tr>
-                  <th>类别</th>
-                  <th>触发条件</th>
-                  <th>级别</th>
+                  <th>CATEGORY</th>
+                  <th>TRIGGER CONDITION</th>
+                  <th>LEVEL</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>币安新冷钱包（8个 BTC）</td><td>任意对外转出；或非币安来源入金（内部调仓降为 🟢 信息）</td><td><span class="pill pill-red">🔴 高</span></td></tr>
-                <tr><td>币安旧冷钱包 34xp4v…</td><td>任意入金或转出</td><td><span class="pill pill-amber">🟡 中</span></td></tr>
-                <tr><td>交易所冷钱包（BTC）</td><td>单笔 ≥100~500 BTC 转入/转出交易所；24h净变动 ≥2,000 BTC（≥5,000 为 🔴）</td><td><span class="pill pill-amber">🟡 中 / 🔴 高</span></td></tr>
-                <tr><td>交易所冷钱包（ETH/稳定币）</td><td>单笔 ≥5,000 ETH 或 ≥1,000万~5,000万美元稳定币</td><td><span class="pill pill-amber">🟡 中</span></td></tr>
-                <tr><td>政府/执法（丝路FBI、Bitfinex回收、英国政府）</td><td><strong>任意</strong>转出不设下限；入金记录为 🟢 信息</td><td><span class="pill pill-red">🔴 高</span></td></tr>
-                <tr><td>Mt.Gox 被盗币 1Feex…</td><td><strong>任意</strong>转出</td><td><span class="pill pill-red">🔴 高</span></td></tr>
-                <tr><td>稳定币增发/销毁</td><td>USDT/USDC 合约单笔 Mint/Burn ≥1亿；Tether Treasury 单笔 ≥1亿</td><td><span class="pill pill-amber">🟡 中</span></td></tr>
-                <tr><td>休眠地址（&gt;5年未动）</td><td><strong>任意金额</strong>转出即告警</td><td><span class="pill pill-red">🔴 高</span></td></tr>
-                <tr><td>2009–2010 矿工区块奖励（P2PK）</td><td>单批合计 ≥100 BTC 汇总推送，进交易所升 🔴（不直接判为中本聪）</td><td><span class="pill pill-amber">🟡 中 / 🔴 高</span></td></tr>
-                <tr><td>黑客/被盗（UXLINK 4钱包、Tornado Cash）</td><td>任意提现/转出；仓位变动 ≥$5M；Tornado 池 24h流出 ≥5,000 ETH</td><td><span class="pill pill-red">🔴 高</span></td></tr>
-                <tr><td>巨鲸/聪明钱</td><td>≥1,000 ETH / ≥50 BTC / ≥50,000 SOL 进交易所或做市商；Hyperliquid 变动 ≥$5M</td><td><span class="pill pill-amber">🟡 中</span></td></tr>
+                <tr><td>币安新冷钱包（8个 BTC）</td><td>任意对外转出；或非币安来源入金（内部调仓降为 INFO）</td><td><span class="tag tag-red">HIGH</span></td></tr>
+                <tr><td>币安旧冷钱包 34xp4v…</td><td>任意入金或转出</td><td><span class="tag tag-amber">MED</span></td></tr>
+                <tr><td>交易所冷钱包（BTC）</td><td>单笔 ≥100~500 BTC 进出交易所；24h净变动 ≥2,000 BTC（≥5,000 升 HIGH）</td><td><span class="tag tag-amber">MED / HIGH</span></td></tr>
+                <tr><td>交易所冷钱包（ETH/稳定币）</td><td>单笔 ≥5,000 ETH 或 ≥1,000万~5,000万美元稳定币</td><td><span class="tag tag-amber">MED</span></td></tr>
+                <tr><td>政府/执法（丝路FBI · Bitfinex · UK）</td><td><strong>任意</strong>转出不设下限；入金记为 INFO</td><td><span class="tag tag-red">HIGH</span></td></tr>
+                <tr><td>Mt.Gox 被盗币 1Feex…</td><td><strong>任意</strong>转出</td><td><span class="tag tag-red">HIGH</span></td></tr>
+                <tr><td>稳定币增发/销毁</td><td>USDT/USDC 合约 Mint/Burn ≥1亿；Tether Treasury 单笔 ≥1亿</td><td><span class="tag tag-amber">MED</span></td></tr>
+                <tr><td>休眠地址（&gt;5年未动）</td><td><strong>任意金额</strong>转出即告警</td><td><span class="tag tag-red">HIGH</span></td></tr>
+                <tr><td>2009–2010 矿工奖励（P2PK）</td><td>单批合计 ≥100 BTC 汇总，进交易所升 HIGH（不直接判中本聪）</td><td><span class="tag tag-amber">MED / HIGH</span></td></tr>
+                <tr><td>黑客/被盗（UXLINK · Tornado）</td><td>任意提现/转出；HL仓位变动 ≥$5M；Tornado 24h流出 ≥5,000 ETH</td><td><span class="tag tag-red">HIGH</span></td></tr>
+                <tr><td>巨鲸/聪明钱</td><td>≥1,000 ETH / ≥50 BTC / ≥50,000 SOL 进交易所或做市商；HL变动 ≥$5M</td><td><span class="tag tag-amber">MED</span></td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <section class="panel">
-          <div class="panel-header compact">
-            <div>
-              <h2>X 交叉验证账号 & 关键词（第 10 节）</h2>
-              <p class="panel-sub">发现链上异动后，可一键对照以下账号确认市场是否同步报道，降低误报</p>
+        <section class="term-panel">
+          <div class="panel-bar">
+            <div class="panel-title-wrap">
+              <h2>X CROSS-CHECK // 交叉验证情报源（第 10 节）</h2>
+              <span class="panel-note">发现链上异动后一键核对市场播报，降低误判</span>
             </div>
           </div>
-          <div class="x-section">
-            <h3>链上播报</h3>
-            <div class="x-links">
-              <a href="https://x.com/lookonchain" target="_blank" rel="noopener">@lookonchain ↗</a>
-              <a href="https://x.com/OnchainLens" target="_blank" rel="noopener">@OnchainLens ↗</a>
-              <a href="https://x.com/whale_alert" target="_blank" rel="noopener">@whale_alert ↗</a>
-              <a href="https://x.com/ArkhamIntel" target="_blank" rel="noopener">@ArkhamIntel ↗</a>
+          <div class="panel-body intel-body">
+            <div class="intel-group">
+              <div class="intel-label">ON-CHAIN ALERTS</div>
+              <div class="intel-links mono">
+                <a href="https://x.com/lookonchain" target="_blank" rel="noopener">@lookonchain ↗</a>
+                <a href="https://x.com/OnchainLens" target="_blank" rel="noopener">@OnchainLens ↗</a>
+                <a href="https://x.com/whale_alert" target="_blank" rel="noopener">@whale_alert ↗</a>
+                <a href="https://x.com/ArkhamIntel" target="_blank" rel="noopener">@ArkhamIntel ↗</a>
+              </div>
             </div>
 
-            <h3>数据 / 研究</h3>
-            <div class="x-links">
-              <a href="https://x.com/KairoResearch" target="_blank" rel="noopener">@KairoResearch ↗</a>
-              <a href="https://x.com/intangiblecoins" target="_blank" rel="noopener">Alex Thorn / Galaxy ↗</a>
-              <a href="https://x.com/coinbureau" target="_blank" rel="noopener">@coinbureau ↗</a>
-              <a href="https://x.com/glassnode" target="_blank" rel="noopener">@glassnode ↗</a>
+            <div class="intel-group">
+              <div class="intel-label">RESEARCH &amp; FLOWS</div>
+              <div class="intel-links mono">
+                <a href="https://x.com/KairoResearch" target="_blank" rel="noopener">@KairoResearch ↗</a>
+                <a href="https://x.com/intangiblecoins" target="_blank" rel="noopener">Alex Thorn ↗</a>
+                <a href="https://x.com/coinbureau" target="_blank" rel="noopener">@coinbureau ↗</a>
+                <a href="https://x.com/glassnode" target="_blank" rel="noopener">@glassnode ↗</a>
+              </div>
             </div>
 
-            <h3>官方 / 中文快讯</h3>
-            <div class="x-links">
-              <a href="https://x.com/binance" target="_blank" rel="noopener">@binance ↗</a>
-              <a href="https://x.com/cz_binance" target="_blank" rel="noopener">@cz_binance ↗</a>
-              <a href="https://x.com/saylor" target="_blank" rel="noopener">@saylor ↗</a>
-              <a href="https://x.com/PANewsCN" target="_blank" rel="noopener">@PANewsCN ↗</a>
-              <a href="https://x.com/OdailyChina" target="_blank" rel="noopener">@OdailyChina ↗</a>
+            <div class="intel-group">
+              <div class="intel-label">OFFICIAL &amp; CN NEWS</div>
+              <div class="intel-links mono">
+                <a href="https://x.com/binance" target="_blank" rel="noopener">@binance ↗</a>
+                <a href="https://x.com/cz_binance" target="_blank" rel="noopener">@cz_binance ↗</a>
+                <a href="https://x.com/saylor" target="_blank" rel="noopener">@saylor ↗</a>
+                <a href="https://x.com/PANewsCN" target="_blank" rel="noopener">@PANewsCN ↗</a>
+                <a href="https://x.com/OdailyChina" target="_blank" rel="noopener">@OdailyChina ↗</a>
+              </div>
             </div>
 
-            <h3>重点抓取关键词</h3>
-            <div class="keyword-tags">
-              <code>34xp4v</code>
-              <code>Binance cold wallet</code>
-              <code>dormant / 休眠</code>
-              <code>2009 / 2010 mining reward</code>
-              <code>Tornado Cash</code>
-              <code>UXLINK hacker</code>
-              <code>Mt. Gox</code>
-              <code>USDT mint / burn</code>
+            <div class="intel-group">
+              <div class="intel-label">WATCH KEYWORDS</div>
+              <div class="kw-list mono">
+                <span>34xp4v</span>
+                <span>Binance cold wallet</span>
+                <span>dormant / 休眠</span>
+                <span>2009-2010 P2PK</span>
+                <span>Tornado Cash</span>
+                <span>UXLINK hacker</span>
+                <span>Mt. Gox</span>
+                <span>USDT mint / burn</span>
+              </div>
             </div>
 
-            <h3>降噪 & 防误报铁律</h3>
-            <ul class="rule-bullets">
-              <li>精度校验：BTC <code>1e8</code> · ETH <code>1e18</code> · USDT/USDC <code>1e6</code> · SOL <code>1e9</code>。</li>
-              <li>去重主键：<code>链 + txid + 地址</code> 写入 <code>seen.json</code>，永不重复推。</li>
-              <li>同一交易涉及多个监控地址合并一条；同一地址 30 分钟内多笔合并汇总。</li>
-              <li>BTC 等 ≥1 确认再发高级别告警；0 确认仅 ≥1,000 BTC 推“待确认”。</li>
-              <li>数据源连续失败 3 次发一次故障告警，6 小时内不重复。</li>
-            </ul>
+            <div class="intel-group">
+              <div class="intel-label">GUARDRAILS // 精度与去重</div>
+              <ul class="guard-list mono">
+                <li>DECIMALS: BTC 1e8 · ETH 1e18 · USDT/USDC 1e6 · SOL 1e9</li>
+                <li>DEDUP KEY: chain + txid + address → data/seen.json</li>
+                <li>MERGE: 同 txid 多地址合并；同地址 30min 内多笔汇总</li>
+                <li>BTC CONF: ≥1 确认发 HIGH；0-conf 仅 ≥1,000 BTC 报待确认</li>
+                <li>SOURCE FAULT: 连续失败 3 次告警一次，6 小时静默</li>
+              </ul>
+            </div>
           </div>
         </section>
       </div>
     </section>
 
-    <footer class="footer">
-      <span>OnChain Watch · 数据源：mempool.space / Blockscout / Hyperliquid / Solana RPC（免费公开接口）</span>
-      <span>声明：部分地址标签来自 BitInfoCharts / Blockscout 第三方公共标注，“币安新冷钱包 1–8”属链上推断，仅供参考。</span>
+    <footer class="term-footer mono">
+      <span>ONCHAIN // TERMINAL · FREE PUBLIC FEEDS: MEMPOOL.SPACE · BLOCKSCOUT · HYPERLIQUID · SOLANA RPC</span>
+      <span>DISCLAIMER: 标签来自第三方公共标注，币安新冷钱包 1–8 属链上推断，仅供参考。</span>
     </footer>
   </div>
 
-  <div id="toast" class="toast" aria-live="polite"></div>
+  <div id="toast" class="toast mono" aria-live="polite"></div>
   <script type="module" src="./app.js"></script>
 </body>
 </html>
