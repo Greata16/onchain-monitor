@@ -120,9 +120,29 @@ export function buildWatchlistLookup(watchlist) {
   return { byKey, exchangeKeys, binanceKeys };
 }
 
+// Solana destination attribution only. Source: https://raw.githubusercontent.com/DefiLlama/DefiLlama-Adapters/c46f7136800f88ae18590806680865ee4c93563d/projects/kucoin/index.js
+const kucoinSolOwners = new Set([
+  "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+  "EkUy8BB574iEVAQE9dywEiMhp9f2mFBuFu6TBKAkQxFY",
+  "HVh6wHNBAsG3pq1Bj5oCzRjoWKVogEDHwUHkRz3ekFgt",
+  "3VRJ7acLUS9RYLLgRMenM6BqBVVQpY7xFXa7jKDdYw6M",
+  "EEnu7YoRDnZ1EHHggnnQoFk7fUjNQrXQw33vgFWwMJn",
+  "57vSaRTqN9iXaemgh4AoDsZ63mcaoshfMK8NP3Z5QNbs",
+  "EfwJn8cXCYhcGrsavxWSDbUFHPrCK9gvdCr6AVywFBPg",
+  "DBmae92YTQKLsNzXcPscxiwPqMcz9stQr2prB5ZCAHPd",
+  "FZ1t8TZtx7VSCQdBsxvFJiezj9paUBF6Ub7RKA2eTGyE",
+  "GL8T72PKygWaYrLKtSteN9UUvYYnuC8azNDunk4eaqqQ",
+  "6BhBoBB47wSGjK5uzcGWNcTf2oNRPQNuv6GVdkNyj9PB",
+  "7gQ1CfjdysJkSEVSDXNjJHnzrqvP2zQYQDJHJP67o1bb",
+  "AGVhmrhDi3RKLu9nxnRqp3CUpaG3SVeYXWkWcygHAk8N",
+  "CAxKWUpSbsNsWu2gEFjed64jrNxiNYfRMVEMahshHotb",
+  "FPRFLszBJFHCThF2yWvkGkfvtwyFPRGX9MFHnDGP6UYp"
+]);
+
 export function classifyCounterparty(chain, addr, labelFromApi, lookup) {
   if (!addr) return { label: '未知新地址', isExchange: false, isBinance: false };
   const key = chain === 'ETH' ? addr.toLowerCase() : addr;
+  if (chain === 'SOL' && kucoinSolOwners.has(addr)) return { label: 'KuCoin（DefiLlama 标注）', isExchange: true, isBinance: false };
   const known = lookup.byKey.get(key);
   if (known) {
     return {
@@ -324,7 +344,7 @@ export function evaluateEvent(item, event, prices, lookup) {
     } else if (item.chain === 'ETH' && (asset === 'USDT' || asset === 'USDC') && amount >= 2_000_000) {
       level = '🟡 中';
       headline = `${item.label_cn} ${direction === 'out' ? '转出' : '转入'} $${formatUsd(amount)} ${asset}`;
-    } else if (item.chain === 'SOL' && amount >= 50_000) {
+    } else if (item.chain === 'SOL' && direction === 'out' && cp.isExchange && amount >= 50_000) {
       level = '🟡 中';
       headline = `${item.label_cn} ${direction === 'out' ? '转出' : '转入'} ${formatNumber(amount, 0)} SOL`;
     }
@@ -431,16 +451,22 @@ export function consolidateAlerts(alerts) {
         Math.abs(new Date(m.timestamp).getTime() - t) <= 30 * 60 * 1000
     );
     if (!match) {
-      merged.push({ ...item, mergedCount: 1 });
+      merged.push({ ...item, mergedCount: 1, largestAmount: item.amount });
     } else {
       match.mergedCount = (match.mergedCount || 1) + 1;
       match.amount += item.amount;
       match.usdValue += item.usdValue;
-      if (item.amount > match.amount - item.amount) {
+      if (item.amount > match.largestAmount) {
+        match.largestAmount = item.amount;
         match.txid = item.txid;
         match.explorerLink = item.explorerLink;
       }
       match.headline = `${match.label_cn} 30分钟内共 ${match.mergedCount} 笔${match.direction === 'out' ? '转出' : '转入'}合计 ${formatNumber(match.amount, 2)} ${match.asset}`;
+      match.message = [`【${match.level}】${match.headline}`,
+        `金额：${formatNumber(match.amount, 4)} ${match.asset}（≈ $${formatUsd(match.usdValue)}）`,
+        `最大单笔：${formatNumber(match.largestAmount, 4)} ${match.asset}`,
+        `链上查看：${match.explorerLink}`].join('\n') + '\n' +
+        (match.message || '').split('\n').filter(line => /^(时间|链|地址标签|为什么重要|Arkham|（备注)/.test(line)).join('\n');
     }
   }
 

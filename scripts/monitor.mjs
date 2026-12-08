@@ -11,6 +11,7 @@
  *   node scripts/monitor.mjs --daily-summary # Emit daily 20:00 UTC+8 summary push
  */
 
+import { collectSince, solTransfers, scanBlockPages, poolWindow } from './coverage.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -228,7 +229,7 @@ function summarizeBtcTx(tx, address) {
   };
 }
 
-async function fetchBtcAddress(item) {
+async function fetchBtcAddress(item, previous) {
   const { data: info, provider } = await btcGet(`/address/${item.address}`);
   await sleep(550); // Rule 5: mempool.space interval >= 0.5s
 
@@ -240,24 +241,23 @@ async function fetchBtcAddress(item) {
   const mempoolDeltaBtc = (mempoolFunded - mempoolSpent) / 1e8;
   const txCount = Number(info?.chain_stats?.tx_count || 0);
 
-  let recentTxs = [];
-  try {
-    const { data: txs } = await btcGet(`/address/${item.address}/txs`, { retries: 1, timeoutMs: 8000 });
+  const checkpoint = previous?.btcConfirmedCursor ?? previous?.recentTxs?.find(tx => tx.confirmed)?.txid ?? previous?.lastTxid;
+  const pending = (await btcGet(`/address/${item.address}/txs/mempool`)).data;
+  await sleep(550);
+  const confirmed = await collectSince(async before => {
+    const suffix = before ? '/' + before : '';
+    const { data } = await btcGet(`/address/${item.address}/txs/chain${suffix}`);
     await sleep(550);
-    if (Array.isArray(txs)) {
-      recentTxs = txs.slice(0, 5).map((tx) => summarizeBtcTx(tx, item.address));
-    }
-  } catch (err) {
-    console.warn(`[BTC] txs fetch failed for ${shortAddr(item.address)}:`, err.message);
-  }
-
+    return data;
+  }, tx => tx.txid, checkpoint, !previous, 25);
+  const recentTxs = [...pending, ...confirmed].map(tx => summarizeBtcTx(tx, item.address));
   return {
     provider,
     balance: balanceBtc,
     balanceAsset: 'BTC',
     mempoolDelta: mempoolDeltaBtc,
     txCount,
-    lastTxid: recentTxs[0]?.txid || null,
+    lastTxid: confirmed[0]?.txid ?? checkpoint ?? null,
     lastActiveMs: recentTxs[0]?.timestampMs || null,
     recentTxs,
   };
@@ -278,27 +278,19 @@ async function scanLatestBtcBlocks(prevScannedHeight, prices) {
   result.latestTipHeight = tipHeight;
   await sleep(550);
 
-  const startHeight = prevScannedHeight ? Math.max(prevScannedHeight + 1, tipHeight - 1) : tipHeight;
-  const maxPagesPerBlock = 6; // polite limit: first 150 txs per block on free public API
-
-  for (let h = startHeight; h <= tipHeight; h += 1) {
+  const startHeight = prevScannedHeight == null ? tipHeight : prevScannedHeight + 1;
+  // Bound work by complete blocks and resume from the last completed height.
+  for (let h = startHeight; h <= Math.min(tipHeight, startHeight + 2); h += 1) {
     const { data: blockHash } = await btcGet(`/block-height/${h}`);
     await sleep(550);
     let blockP2pkSats = 0;
     let blockP2pkTxs = 0;
 
-    for (let page = 0; page < maxPagesPerBlock; page += 1) {
-      let txs;
-      try {
-        const resp = await btcGet(`/block/${blockHash}/txs/${page * 25}`);
-        txs = resp.data;
-        await sleep(550);
-      } catch {
-        break;
-      }
-      if (!Array.isArray(txs) || txs.length === 0) break;
-
-      for (const tx of txs) {
+    const { data: header } = await btcGet(`/block/${blockHash}`);
+    await scanBlockPages(header.tx_count, async offset => {
+      await sleep(550);
+      return (await btcGet(`/block/${blockHash}/txs/${offset}`)).data;
+    }, tx => {
         const p2pkInputs = (tx.vin || []).filter(
           (v) => v.prevout && v.prevout.scriptpubkey_type === 'p2pk'
         );
@@ -330,10 +322,7 @@ async function scanLatestBtcBlocks(prevScannedHeight, prices) {
             });
           }
         }
-      }
-
-      if (txs.length < 25) break;
-    }
+    });
 
     result.scannedBlocks.push({
       height: h,
@@ -644,39 +633,25 @@ async function solRpc(method, params) {
   throw lastErr;
 }
 
-async function fetchSolAddress(item) {
-  const { data: balData, provider } = await solRpc('getBalance', [item.address]);
-  await sleep(300);
-  const balanceSol = Number(balData?.value || 0) / 1e9;
-
-  let recentTxs = [];
-  try {
-    const { data: sigs } = await solRpc('getSignaturesForAddress', [item.address, { limit: 10 }]);
-    if (Array.isArray(sigs)) {
-      recentTxs = sigs.slice(0, 5).map((s) => ({
-        txid: s.signature,
-        direction: 'activity',
-        amount: 0,
-        asset: 'SOL',
-        confirmed: s.confirmationStatus === 'finalized' || s.confirmationStatus === 'confirmed',
-        timestampMs: s.blockTime ? s.blockTime * 1000 : Date.now(),
-        slot: s.slot,
-        err: s.err,
-      }));
+async function fetchSolAddress(item, previous) {
+  const {data: balance, provider} = await solRpc('getBalance', [item.address, {commitment: 'finalized'}]);
+  const signatures = await collectSince(async before => {
+    const options = {limit: 100, commitment: 'finalized'};
+    if (before) options.before = before;
+    return (await solRpc('getSignaturesForAddress', [item.address, options])).data;
+  }, sig => sig.signature, previous?.lastTxid, !previous, 100);
+  const recentTxs = [];
+  if (previous) {
+    for (const sig of signatures) {
+      if (sig.err) continue;
+      const {data: tx} = await solRpc('getTransaction', [sig.signature,
+        {encoding: 'jsonParsed', maxSupportedTransactionVersion: 0, commitment: 'finalized'}]);
+      recentTxs.push(...solTransfers(tx, item.address, sig.signature));
     }
-  } catch (err) {
-    console.warn(`[SOL] signatures failed for ${shortAddr(item.address)}:`, err.message);
   }
-
-  return {
-    provider,
-    balance: balanceSol,
-    balanceAsset: 'SOL',
-    txCount: recentTxs.length,
-    lastTxid: recentTxs[0]?.txid || null,
-    lastActiveMs: recentTxs[0]?.timestampMs || null,
-    recentTxs,
-  };
+  return {provider, balance: balance.value / 1e9, balanceAsset: 'SOL', recentTxs,
+    lastTxid: signatures[0]?.signature ?? previous?.lastTxid,
+    lastActiveMs: signatures[0]?.blockTime * 1000 || previous?.lastActiveMs};
 }
 
 // ---------- Main Execution ----------
@@ -721,7 +696,7 @@ async function main() {
     let fetchError = null;
     try {
       if (item.chain === 'BTC') {
-        chainData = await fetchBtcAddress(item);
+        chainData = await fetchBtcAddress(item, prevState.addresses?.[item.addressKey]);
         sourceHealth.btc.success += 1;
         sourceHealth.btc.provider = chainData.provider;
       } else if (item.chain === 'ETH') {
@@ -737,7 +712,7 @@ async function main() {
           }
         }
       } else if (item.chain === 'SOL') {
-        chainData = await fetchSolAddress(item);
+        chainData = await fetchSolAddress(item, prevState.addresses?.[item.addressKey]);
         sourceHealth.sol.success += 1;
         sourceHealth.sol.provider = chainData.provider;
       }
@@ -835,7 +810,7 @@ async function main() {
       // 1) Check new transactions
       const prevTxid = prevAddr.lastTxid;
       for (const tx of chainData.recentTxs || []) {
-        if (tx.txid === prevTxid) break;
+        if (item.chain === 'ETH' && tx.txid === prevTxid) break;
         const dedupKey = `${item.chain}:${tx.txid}:${item.addressKey}`;
         if (seen[dedupKey]) continue;
 
@@ -843,33 +818,6 @@ async function main() {
         if (candidate) {
           rawNewAlerts.push(candidate);
           seen[dedupKey] = new Date().toISOString();
-        }
-      }
-
-      // 2) Check balance-drop fallback for SOL (where signature alone lacks amount)
-      if (item.chain === 'SOL' && prevAddr.balance !== null && balance !== null) {
-        const diffSol = balance - prevAddr.balance;
-        if (Math.abs(diffSol) >= 50_000) {
-          const synthTxid = chainData.lastTxid || `bal-${Date.now()}`;
-          const dedupKey = `SOL:${synthTxid}:${item.addressKey}`;
-          if (!seen[dedupKey]) {
-            const candidate = evaluateEvent(
-              item,
-              {
-                direction: diffSol < 0 ? 'out' : 'in',
-                amount: Math.abs(diffSol),
-                asset: 'SOL',
-                txid: synthTxid,
-                timestampMs: chainData.lastActiveMs || Date.now(),
-              },
-              prices,
-              lookup
-            );
-            if (candidate) {
-              rawNewAlerts.push(candidate);
-              seen[dedupKey] = new Date().toISOString();
-            }
-          }
         }
       }
 
@@ -946,12 +894,24 @@ async function main() {
       txCount: chainData?.txCount ?? prevAddr?.txCount ?? null,
       lastTxid: chainData?.lastTxid ?? prevAddr?.lastTxid ?? null,
       lastActiveMs: chainData?.lastActiveMs ?? prevAddr?.lastActiveMs ?? null,
-      recentTxs: chainData?.recentTxs ?? prevAddr?.recentTxs ?? [],
+      recentTxs: (chainData?.recentTxs?.length ? chainData.recentTxs : prevAddr?.recentTxs ?? []).slice(0, 6),
       hyperliquid: hlData || prevAddr?.hyperliquid || null,
       explorerUrl: addressExplorerUrl(item.chain, item.address),
       arkmUrl: arkmAddressUrl(item.address),
     };
 
+    if (item.addressKey === '0xa160cdab225685da1d56aa342ad8841c3b53f291') {
+      try {
+        record.poolWindow = await poolWindow(item.address, async (method, params) => {
+          const res = await fetchJsonWithRetry('https://ethereum-rpc.publicnode.com', {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({jsonrpc: '2.0', id: 1, method, params})
+          });
+          if (res.result == null) throw new Error(res.error?.message || 'Missing RPC result');
+          return res.result;
+        });
+      } catch (error) { console.warn('[ETH] Pool window unavailable:', error.message); }
+    }
     results.push(record);
     nextAddressesState[item.addressKey] = {
       balance: record.balance,
@@ -960,6 +920,7 @@ async function main() {
       usdValue: record.usdValue,
       txCount: record.txCount,
       lastTxid: record.lastTxid,
+      ...(item.chain === 'BTC' && {btcConfirmedCursor: record.lastTxid}),
       lastActiveMs: record.lastActiveMs,
       provider: record.provider,
       publicTag: record.publicTag,
@@ -971,6 +932,8 @@ async function main() {
   }
 
   // Optional: Scan latest BTC blocks for 2009-2010 P2PK early miner rewards
+  let completeBlockScan = prevState.completeBlockScan ?? false;
+  let completedHeight = prevState.lastScannedBlockHeight;
   let earlyMinerScan = readJsonSafe(SNAPSHOT_PATH, {})?.earlyMinerScan || {
     scannedBlocks: [],
     latestTipHeight: null,
@@ -982,7 +945,11 @@ async function main() {
   if (SCAN_BLOCKS && ENABLED_CHAINS.has('BTC')) {
     try {
       console.log('[BTC Scan] Scanning latest block(s) for P2PK / early miner inputs...');
-      earlyMinerScan = await scanLatestBtcBlocks(prevState.lastScannedBlockHeight, prices);
+      const previousHeight = prevState.completeBlockScan || completedHeight == null
+        ? completedHeight : completedHeight - 1;
+      earlyMinerScan = await scanLatestBtcBlocks(previousHeight, prices);
+      completedHeight = earlyMinerScan.scannedBlocks.at(-1)?.height ?? previousHeight;
+      completeBlockScan = true;
       const totalP2pkBtc = earlyMinerScan.p2pkHits.reduce((s, h) => s + h.btcAmount, 0);
       if (!isBaselineRun && totalP2pkBtc >= 100) {
         const topHit = earlyMinerScan.p2pkHits[0];
@@ -1120,7 +1087,8 @@ async function main() {
   writeJson(STATE_PATH, {
     initialized: true,
     lastRunAt: new Date().toISOString(),
-    lastScannedBlockHeight: earlyMinerScan.latestTipHeight || prevState.lastScannedBlockHeight,
+    lastScannedBlockHeight: completedHeight,
+    completeBlockScan,
     sourceFailures: nextSourceFailures,
     sourceAlertedAt: nextSourceAlertedAt,
     addresses: nextAddressesState,

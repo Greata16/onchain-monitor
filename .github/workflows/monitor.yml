@@ -36,6 +36,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Check monitoring regressions
+        run: node --test
+
       - name: Verify watchlist CSV
         run: npm run test:csv
 

@@ -223,27 +223,18 @@ function renderHeroDeck() {
 
   if (state.activeDeck === 'tornado') {
     const tc = addresses.find((a) => a.addressKey === '0xa160cdab225685da1d56aa342ad8841c3b53f291');
-    const baseMatch = (tc?.verified_onchain || '').match(/余额\s*([\d,\.]+)\s*ETH/);
-    const baseEth = baseMatch ? Number(baseMatch[1].replace(/,/g, '')) : 259700;
-    const currEth = Number(tc?.balance ?? 251000);
-    const outEth = Math.max(0, Math.round(baseEth - currEth));
-    const outUsd = outEth * Number(prices?.ETH || 0);
-    const notesCount = Math.round(outEth / 100);
-
-    cover.className = 'album-cover risk-mode';
-    fill.className = 'progress-fill danger';
-    fill.style.width = `${Math.min(100, Math.max(25, Math.round((outEth / 10000) * 100)))}%`;
-    eyebrow.className = 'eyebrow-accent';
-    eyebrow.textContent = 'TOP SIGNAL #1 · HIGH ALERT';
+    const window = tc?.poolWindow;
+    const high = window?.high === true;
+    cover.className = high ? 'album-cover risk-mode' : 'album-cover';
+    fill.className = high ? 'progress-fill danger' : 'progress-fill';
+    fill.style.width = window ? Math.min(100, Math.max(0, window.netOutEth / 50)) + '%' : '0%';
+    eyebrow.textContent = high ? 'HIGH ALERT' : '24H NET FLOW';
     $('#deckTag').textContent = 'TORNADO 100 ETH';
-    $('#deckHeroNum').textContent = outEth > 0 ? `-${fmtNum(outEth, 0)} ETH` : `${fmtNum(currEth, 0)} ETH`;
-    $('#deckHeroSub').textContent = outEth > 0 ? `≈ ${fmtUsd(outUsd)}` : `余 ${fmtUsd(tc?.usdValue)}`;
-    $('#deckTitle').textContent = 'Tornado Cash 100 ETH 池持续失血';
-    $('#deckDesc').textContent =
-      outEth > 0
-        ? `余额由 ${fmtNum(baseEth, 0)} 降至 ${fmtNum(currEth, 0)} ETH（净流出 ${fmtNum(outEth, 0)} ETH / 约 ${notesCount} 笔），已超 ≥5,000 ETH 高危线，BN254 警告后撤出潮持续。`
-        : `当前池内余额 ${fmtNum(currEth, 0)} ETH，持续监控 24h 流出 ≥5,000 ETH 高危线。`;
-    $('#deckMetaPills').innerHTML = `<span>余 ${fmtNum(currEth, 0)} ETH</span><span>超 5,000 ETH 阈值</span><span>0xA160…f291</span>`;
+    $('#deckHeroNum').textContent = window ? fmtNum(window.netOutEth, 2) + ' ETH' : '—';
+    $('#deckHeroSub').textContent = window ? '24 小时净流出（负值为净流入）' : '等待完整区块数据';
+    $('#deckTitle').textContent = high ? 'Tornado Cash 池净流出达到高危线' : 'Tornado Cash 池净流量';
+    $('#deckDesc').textContent = window ? '观测截至 ' + new Date(window.endTime).toLocaleString('zh-CN', {timeZone:'Asia/Shanghai'}) + '（北京时间）' : '暂无可核验的 24 小时净流量';
+    $('#deckMetaPills').textContent = '高危阈值 ≥ 5,000 ETH';
   } else if (state.activeDeck === 'uxlink') {
     const uxWallets = addresses.filter((a) => a.isHyperliquid && a.label_cn.includes('UXLINK'));
     const eq = uxWallets.reduce((s, a) => s + Number(a.hyperliquid?.accountValue || 0), 0);
