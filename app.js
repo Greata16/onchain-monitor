@@ -231,7 +231,7 @@ function renderHeroDeck() {
     $('#deckHeroNum').textContent = window ? fmtNum(window.netOutEth, 2) + ' ETH' : '—';
     $('#deckHeroSub').textContent = window ? '24 小时净流出（负值为净流入）' : '等待完整区块数据';
     $('#deckTitle').textContent = high ? 'Tornado Cash 池净流出达到高危线' : 'Tornado Cash 池净流量';
-    $('#deckDesc').textContent = window ? '观测截至 ' + new Date(window.endTime).toLocaleString('zh-CN', {timeZone:'Asia/Shanghai'}) + '（北京时间）' : '暂无可核验的 24 小时净流量';
+    $('#deckDesc').textContent = window ? (window.basis === 'contract-events' ? '按合约存取款日志核算，截至 ' : '按区块余额核算，截至 ') + new Date(window.endTime).toLocaleString('zh-CN', {timeZone:'Asia/Shanghai'}) + '（北京时间）' : '暂无可核验的 24 小时净流量';
     $('#deckMetaPills').textContent = '高危阈值 ≥ 5,000 ETH';
   } else if (state.activeDeck === 'uxlink') {
     const uxWallets = addresses.filter((a) => a.isHyperliquid && a.label_cn.includes('UXLINK'));
@@ -253,8 +253,8 @@ function renderHeroDeck() {
     $('#deckTag').textContent = 'UXLINK 4 WALLETS';
     $('#deckHeroNum').textContent = fmtUsd(ntl);
     $('#deckHeroSub').textContent = `PnL ${fmtUsd(pnl, true)}`;
-    $('#deckTitle').textContent = 'UXLINK 黑客 4 钱包逼近强平带';
-    $('#deckDesc').textContent = `4 个同源账户扛着 ${fmtUsd(ntl)}（15x–20x）ETH 多单，合计浮亏 ${fmtUsd(pnl, true)}；强平集中在 $${fmtNum(minLiq, 1)}–$${fmtNum(maxLiq, 1)}，最近距强平仅 ${minDist !== null ? `${minDist.toFixed(1)}%` : '--'}。`;
+    $('#deckTitle').textContent = 'UXLINK 关联账户仓位观察';
+    $('#deckDesc').textContent = '名义仓位 ' + fmtUsd(ntl) + '，合计未实现盈亏 ' + fmtUsd(pnl, true) + '。强平价和安全边际随仓位及市场价格变化。';
     $('#deckMetaPills').innerHTML = `<span>权益 ${fmtUsd(eq)}</span><span>距强平 ${minDist !== null ? `${minDist.toFixed(1)}%` : '--'}</span><span>强平 $${fmtNum(minLiq, 0)}–$${fmtNum(maxLiq, 0)}</span>`;
   } else {
     const tether = addresses.find((a) => a.addressKey === '0x5754284f345afc66a98fbb0a0afe71e0f007b949');
@@ -271,8 +271,8 @@ function renderHeroDeck() {
     $('#deckTag').textContent = 'TETHER TREASURY';
     $('#deckHeroNum').textContent = `${(totalOut / 1e8).toFixed(2)} 亿 USDT`;
     $('#deckHeroSub').textContent = latestTx ? `最新 ${(latestTx.amount / 1e8).toFixed(1)} 亿` : 'Bitfinex 冷库';
-    $('#deckTitle').textContent = `Tether Treasury 连续转出 ${(totalOut / 1e8).toFixed(1)} 亿 USDT`;
-    $('#deckDesc').textContent = `12 小时内分批转出 2 亿、2,000 万与 1 亿 USDT（最新 ${latestTx ? fmtTimeUtc8(latestTx.timestampMs) : '--'} 转向 0x7713…35ec），${bigHits} 次命中 ≥1 亿阈值，流动性持续释放。`;
+    $('#deckTitle').textContent = `Tether 最近样本转出 ${(totalOut / 1e8).toFixed(1)} 亿 USDT`;
+    $('#deckDesc').textContent = '最近交易样本中有 ' + outTxs.length + ' 笔 USDT 转出，其中 ' + bigHits + ' 笔达到 1 亿 USDT。今日核验结果见首页检测记录。';
     $('#deckMetaPills').innerHTML = `<span>${bigHits} 次 ≥1 亿</span><span>最新 ${latestTx ? fmtTimeUtc8(latestTx.timestampMs) : '--'}</span><span>0x5754…B949</span>`;
   }
 }
