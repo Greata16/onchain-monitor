@@ -6,7 +6,6 @@
 const state = {
   snapshot: null,
   alerts: [],
-  activeTab: 'overview',
   activeDeck: 'tornado',
   alertSev: 'all',
   chainFilter: 'ALL',
@@ -170,7 +169,7 @@ function renderAll() {
 }
 
 function renderHeroAndPlayerBar() {
-  const { meta, prices, sourceHealth, highlights, addresses, earlyMinerScan } = state.snapshot;
+  const { meta, prices, sourceHealth, highlights, earlyMinerScan } = state.snapshot;
 
   $('#heroStatusText').textContent = `${meta.healthyAddresses} / ${meta.totalAddresses} 已核验地址实时在线 · 更新于 ${meta.updatedAtUtc8}`;
   $('#totalUsd').textContent = fmtUsd(meta.totalTrackedUsd);
@@ -185,7 +184,6 @@ function renderHeroAndPlayerBar() {
     ? '检测到转出异动！'
     : '币安新8库 · 0 转出';
 
-  const hlWallets = addresses.filter((a) => a.isHyperliquid);
   const effLev =
     highlights.hyperliquidTotalEquityUsd > 0
       ? (highlights.hyperliquidTotalNotionalUsd / highlights.hyperliquidTotalEquityUsd).toFixed(1)
@@ -216,7 +214,7 @@ function renderHeroAndPlayerBar() {
 }
 
 function renderHeroDeck() {
-  const { prices, addresses } = state.snapshot;
+  const { addresses } = state.snapshot;
   const cover = $('#deckCover');
   const fill = $('#deckProgressFill');
   const eyebrow = $('#deckEyebrow');
@@ -800,7 +798,6 @@ async function liveRefreshSingle(item) {
 
 // ---------- Navigation & Shortcuts ----------
 function switchTab(tabName) {
-  state.activeTab = tabName;
   $$('.nav-link').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
   $$('.view').forEach((p) => p.classList.toggle('active', p.id === `tab-${tabName}`));
   window.scrollTo({ top: 0, behavior: 'smooth' });

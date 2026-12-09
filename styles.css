@@ -22,10 +22,8 @@
   --color-primary: #1db954;
   --color-primary-bright: #1ed760;
   --color-secondary: #ff1493;
-  --color-accent: #9333ea;
   --color-cyan: #00d4ff;
   --color-amber: #ffb800;
-  --color-red: #ff4d6d;
 
   --gradient-primary: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
   --gradient-accent: linear-gradient(135deg, #9333ea 0%, #ff1493 100%);
@@ -82,10 +80,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .c-green { color: var(--color-primary-bright); }
-.c-red { color: var(--color-red); }
 .c-pink { color: var(--color-secondary); }
 .c-amber { color: var(--color-amber); }
-.c-cyan { color: var(--color-cyan); }
 .c-muted { color: var(--color-text-muted); }
 
 .container {
