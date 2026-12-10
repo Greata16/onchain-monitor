@@ -1,5 +1,73 @@
 [
   {
+    "id": "BTC:8315e9480d02f7c6e591d659513d16768a012a8a625f9887a5b831d619855864:1Ay8vMC7R1UbyCCZRVULMV7iQpHSAbguJP",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "1Ay8vMC7R1UbyCCZRVULMV7iQpHSAbguJP",
+    "addressKey": "1Ay8vMC7R1UbyCCZRVULMV7iQpHSAbguJP",
+    "label_cn": "Mr.100 (BitInfoCharts标注)",
+    "category": "巨鲸/聪明钱",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 86000.03551155,
+    "asset": "BTC",
+    "usdValue": 4197661732,
+    "counterparty": "未知地址（bc1qda…mq58）",
+    "counterpartyAddr": "bc1qdajf0dxcrph4x969qds39dw6k3es4vtdecmq58",
+    "why_watch": "约8.7万BTC，7天净增6,780，持续大额囤币的神秘大户",
+    "txid": "e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468",
+    "confirmed": false,
+    "explorerLink": "https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468",
+    "arkmLink": "https://arkm.com/explorer/address/1Ay8vMC7R1UbyCCZRVULMV7iQpHSAbguJP",
+    "headline": "Mr.100 (BitInfoCharts标注) 30分钟内共 15 笔转出合计 86,000.04 BTC",
+    "message": "【🟡 中】Mr.100 (BitInfoCharts标注) 30分钟内共 15 笔转出合计 86,000.04 BTC\n金额：86,000.0355 BTC（≈ $4.20B）\n最大单笔：8,000.004 BTC\n链上查看：https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468\n链上查看：https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468\n链上查看：https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468\n链上查看：https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468\n链上查看：https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468\n链上查看：https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468\n链上查看：https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468\n链上查看：https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468\n链上查看：https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468\n链上查看：https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468\n链上查看：https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468\n链上查看：https://mempool.space/tx/e98f56b69e573251956a016b84afa30422d39b0c2bdc05a71e4fee565fa2c468\n链上查看：https://mempool.space/tx/350347cba5750276ceec6c8472dc298f951a1497065238153d4c3c753fa8e1ec\n链上查看：https://mempool.space/tx/3b5d3b0b7117b3afde1c46f28d740b49bf5c71979c9de944fd65283dd29c46c8\n时间：2026-12-10 15:03（UTC+8）\n链：BTC\n地址标签：Mr.100 (BitInfoCharts标注)（1Ay8vM…guJP）\n为什么重要：约8.7万BTC，7天净增6,780，持续大额囤币的神秘大户\n链上查看：https://mempool.space/tx/8315e9480d02f7c6e591d659513d16768a012a8a625f9887a5b831d619855864\nArkham：https://arkm.com/explorer/address/1Ay8vMC7R1UbyCCZRVULMV7iQpHSAbguJP\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-10T07:03:41.987Z",
+    "timestampUtc8": "2026-12-10 15:03",
+    "relatedAddresses": [
+      {
+        "address": "1Ay8vMC7R1UbyCCZRVULMV7iQpHSAbguJP",
+        "label_cn": "Mr.100 (BitInfoCharts标注)"
+      }
+    ],
+    "mergedCount": 15,
+    "largestAmount": 8000.0040149
+  },
+  {
+    "id": "BTC:691f00239a910ef6a9b036b297e5002c9b105e383dc5382b8a14ed612ead93ce:162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+    "addressKey": "162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+    "label_cn": "Gate.io 冷钱包",
+    "category": "交易所冷钱包",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 425.00910119,
+    "asset": "BTC",
+    "usdValue": 20744694,
+    "counterparty": "未知地址（1G47mS…o3r9）",
+    "counterpartyAddr": "1G47mSr3oANXMafVrR8UC4pzV7FEAzo3r9",
+    "why_watch": "约1.23万BTC，本周净流入",
+    "txid": "691f00239a910ef6a9b036b297e5002c9b105e383dc5382b8a14ed612ead93ce",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/691f00239a910ef6a9b036b297e5002c9b105e383dc5382b8a14ed612ead93ce",
+    "arkmLink": "https://arkm.com/explorer/address/162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+    "headline": "Gate.io 冷钱包 转出 425.01 BTC",
+    "message": "【🟡 中】Gate.io 冷钱包 转出 425.01 BTC\n时间：2026-12-10 14:18（UTC+8）\n链：BTC\n地址标签：Gate.io 冷钱包（162bzZ…rHhw）\n金额：425.0091 BTC（≈ $20.74M）\n去向/来源：未知地址（1G47mS…o3r9）\n为什么重要：约1.23万BTC，本周净流入\n链上查看：https://mempool.space/tx/691f00239a910ef6a9b036b297e5002c9b105e383dc5382b8a14ed612ead93ce\nArkham：https://arkm.com/explorer/address/162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-10T06:18:08.000Z",
+    "timestampUtc8": "2026-12-10 14:18",
+    "relatedAddresses": [
+      {
+        "address": "162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+        "label_cn": "Gate.io 冷钱包"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 425.00910119
+  },
+  {
     "id": "BTC:aeb9c7ba4d59cc7da3ca0a4b90751ffdb5d1549b4b45bb49b3e1bce78a9ac7e2:1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
     "level": "🟡 中",
     "severity": "medium",
