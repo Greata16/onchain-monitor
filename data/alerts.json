@@ -1,5 +1,39 @@
 [
   {
+    "id": "BTC:8bde871881b43bc59dcd0a1d86e22f18206f5e70248ace93aa16a5b813b65874:162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+    "addressKey": "162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+    "label_cn": "Gate.io 冷钱包",
+    "category": "交易所冷钱包",
+    "isInferred": false,
+    "direction": "in",
+    "amount": 1685.7350586,
+    "asset": "BTC",
+    "usdValue": 78728884,
+    "counterparty": "未知地址（1G47mS…o3r9）",
+    "counterpartyAddr": "1G47mSr3oANXMafVrR8UC4pzV7FEAzo3r9",
+    "why_watch": "约1.23万BTC，本周净流入",
+    "txid": "8bde871881b43bc59dcd0a1d86e22f18206f5e70248ace93aa16a5b813b65874",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/8bde871881b43bc59dcd0a1d86e22f18206f5e70248ace93aa16a5b813b65874",
+    "arkmLink": "https://arkm.com/explorer/address/162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+    "headline": "Gate.io 冷钱包 转入 1,685.74 BTC",
+    "message": "【🟡 中】Gate.io 冷钱包 转入 1,685.74 BTC\n时间：2026-12-11 12:47（UTC+8）\n链：BTC\n地址标签：Gate.io 冷钱包（162bzZ…rHhw）\n金额：1,685.7351 BTC（≈ $78.73M）\n去向/来源：未知地址（1G47mS…o3r9）\n为什么重要：约1.23万BTC，本周净流入\n链上查看：https://mempool.space/tx/8bde871881b43bc59dcd0a1d86e22f18206f5e70248ace93aa16a5b813b65874\nArkham：https://arkm.com/explorer/address/162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-11T04:47:09.000Z",
+    "timestampUtc8": "2026-12-11 12:47",
+    "relatedAddresses": [
+      {
+        "address": "162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+        "label_cn": "Gate.io 冷钱包"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 1685.7350586
+  },
+  {
     "id": "BTC:644e4d8c7634a24dea083924042bb930eee8ae899bd2b5bc894a8658d88abebd:1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
     "level": "🟡 中",
     "severity": "medium",
