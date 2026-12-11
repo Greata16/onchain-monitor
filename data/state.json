@@ -1,7 +1,7 @@
 {
   "initialized": true,
-  "lastRunAt": "2026-12-11T05:28:01.049Z",
-  "lastScannedBlockHeight": 979260,
+  "lastRunAt": "2026-12-11T15:03:29.713Z",
+  "lastScannedBlockHeight": 979263,
   "completeBlockScan": true,
   "sourceFailures": {
     "prices": 0,
@@ -16,7 +16,7 @@
       "balance": 65999.99998482,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 3082397999,
+      "usdValue": 3024119999,
       "txCount": 1,
       "lastTxid": "6d40173f2afdd9c4589b98056d03b0d745383a88e93dea34f949ed76316d102b",
       "btcConfirmedCursor": "6d40173f2afdd9c4589b98056d03b0d745383a88e93dea34f949ed76316d102b",
@@ -37,13 +37,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.081Z"
     },
     "bc1qa48crqszqflx93ytzhwwr5lnkkjzaq9qg37mdd": {
       "balance": 47581.89187335,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 2222217096,
+      "usdValue": 2180202286,
       "txCount": 1,
       "lastTxid": "0744b6fd35f09ce9f5c883522de5a531ec35f5d1bcadf64559c5896b19cd8003",
       "btcConfirmedCursor": "0744b6fd35f09ce9f5c883522de5a531ec35f5d1bcadf64559c5896b19cd8003",
@@ -64,13 +64,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.081Z"
     },
     "bc1qthemhrvrfjprg8jgnph2pxvxl2phkznf3t77ph": {
       "balance": 43999.99998317,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 2054931999,
+      "usdValue": 2016079999,
       "txCount": 1,
       "lastTxid": "23885b8052e36b5cec7f54641fb3db86e46b49a4097b520d9c76d0967c937f19",
       "btcConfirmedCursor": "23885b8052e36b5cec7f54641fb3db86e46b49a4097b520d9c76d0967c937f19",
@@ -91,13 +91,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.081Z"
     },
     "bc1q70wy90qqr4vh5js7mkull8t27uagvdhxvmaejh": {
       "balance": 43999.99997015,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 2054931999,
+      "usdValue": 2016079999,
       "txCount": 1,
       "lastTxid": "8de34e2737484f51ea4fbf1ecb6fd32b9688d06adb3c998e106f2c4583cbb664",
       "btcConfirmedCursor": "8de34e2737484f51ea4fbf1ecb6fd32b9688d06adb3c998e106f2c4583cbb664",
@@ -118,13 +118,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.081Z"
     },
     "bc1qhauqjz4wae4tr4f52pjze5fwsfvq44lm4ajr8y": {
       "balance": 39999.99998952,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 1868120000,
+      "usdValue": 1832800000,
       "txCount": 1,
       "lastTxid": "a6f8475266f798d0ed7bcf8d8c2045c2a9e53c47c35ac03a188a05f0cc8bb70c",
       "btcConfirmedCursor": "a6f8475266f798d0ed7bcf8d8c2045c2a9e53c47c35ac03a188a05f0cc8bb70c",
@@ -145,13 +145,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.081Z"
     },
     "bc1qjvwl8s36vpd22m7sxjfg7pencmfatspst4tpe5": {
       "balance": 37999.9999765,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 1774713999,
+      "usdValue": 1741159999,
       "txCount": 1,
       "lastTxid": "d08aad8d7aec8d6d5535fdd79e3c5f7dc77f95635b23a0e63abd6b217be8dda2",
       "btcConfirmedCursor": "d08aad8d7aec8d6d5535fdd79e3c5f7dc77f95635b23a0e63abd6b217be8dda2",
@@ -172,13 +172,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.081Z"
     },
     "bc1q3rmpl50ppalxsd7szg6w3wyu00s6e0c0wme6mz": {
       "balance": 37927.07744513,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 1771308298,
+      "usdValue": 1737818689,
       "txCount": 2,
       "lastTxid": "e63aefb195240d0581143181f3c54ec7f580b96c7b77985b88ca640fa7515132",
       "btcConfirmedCursor": "e63aefb195240d0581143181f3c54ec7f580b96c7b77985b88ca640fa7515132",
@@ -209,13 +209,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.081Z"
     },
     "bc1qufj6y9n2l7r738n53gydte9j65qar6ja06m33m": {
       "balance": 23017.35078807,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 1074979334,
+      "usdValue": 1054655013,
       "txCount": 6,
       "lastTxid": "0913c4a23812a635ba979b8ed50952fcce1664fda66ae942ccb207bd5e919285",
       "btcConfirmedCursor": "0913c4a23812a635ba979b8ed50952fcce1664fda66ae942ccb207bd5e919285",
@@ -276,13 +276,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.081Z"
     },
     "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo": {
       "balance": 0.03960242,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 1850,
+      "usdValue": 1815,
       "txCount": 5613,
       "lastTxid": "c492e292ea6d9e06d431bb1af0d5c3eee58a7eaa0b0e757490ef803e0d472c51",
       "btcConfirmedCursor": "c492e292ea6d9e06d431bb1af0d5c3eee58a7eaa0b0e757490ef803e0d472c51",
@@ -303,55 +303,75 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.081Z"
     },
     "3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6": {
-      "balance": 164069.39605532,
+      "balance": 0,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 7662533004,
-      "txCount": 734,
-      "lastTxid": "81adafb4260a3b2c044dad3fe76e6106a1893023ad658a2f9988c71c2d25e494",
-      "btcConfirmedCursor": "81adafb4260a3b2c044dad3fe76e6106a1893023ad658a2f9988c71c2d25e494",
-      "lastActiveMs": 1796961551000,
+      "usdValue": 0,
+      "txCount": 738,
+      "lastTxid": "c8d1a187683eb772c859fdcd5831a138b6dd63db0b30c684ff8c0e973d6e0290",
+      "btcConfirmedCursor": "c8d1a187683eb772c859fdcd5831a138b6dd63db0b30c684ff8c0e973d6e0290",
+      "lastActiveMs": 1796988720000,
       "provider": "mempool.space",
       "publicTag": "",
       "isContract": false,
       "recentTxs": [
         {
-          "txid": "81adafb4260a3b2c044dad3fe76e6106a1893023ad658a2f9988c71c2d25e494",
-          "direction": "in",
-          "amount": 0.005,
+          "txid": "c8d1a187683eb772c859fdcd5831a138b6dd63db0b30c684ff8c0e973d6e0290",
+          "direction": "out",
+          "amount": 45699.71717998,
           "asset": "BTC",
           "confirmed": true,
-          "blockHeight": 979640,
-          "timestampMs": 1796961551000,
+          "blockHeight": 979677,
+          "timestampMs": 1796988720000,
           "counterpartyAddr": "bc1qa3zz79vvex6qztn3euqldw5xnwgyfjnut4926r"
         },
         {
-          "txid": "0f4bd6ddf83031e193e06eaaf5afef2415c772ff9c90c8a72886282dacc9919f",
+          "txid": "b768c460112c9f19ecab07844b5c649f7ccdb2ec4f3a2589cfaa863cc3539dd0",
           "direction": "out",
-          "amount": 0.00040816,
+          "amount": 39195.947,
           "asset": "BTC",
           "confirmed": true,
-          "blockHeight": 979638,
-          "timestampMs": 1796959423000,
+          "blockHeight": 979677,
+          "timestampMs": 1796988720000,
+          "counterpartyAddr": "bc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wd"
+        },
+        {
+          "txid": "c7cb16859b95b1019c86edff02332013919792bb28719b706e2c2976d3107e47",
+          "direction": "out",
+          "amount": 29750.812,
+          "asset": "BTC",
+          "confirmed": true,
+          "blockHeight": 979677,
+          "timestampMs": 1796988720000,
+          "counterpartyAddr": "bc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wd"
+        },
+        {
+          "txid": "fde8467ec1265e8753c09d8853a9adafffed9808688f9ba64bf1c331a8287e98",
+          "direction": "out",
+          "amount": 49422.91987534,
+          "asset": "BTC",
+          "confirmed": true,
+          "blockHeight": 979677,
+          "timestampMs": 1796988720000,
           "counterpartyAddr": "bc1qa3zz79vvex6qztn3euqldw5xnwgyfjnut4926r"
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.082Z"
     },
     "1PJiGp2yDLvUgqeBsuZVCBADArNsk6XEiw": {
       "balance": 41900.58282692,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 1956882920,
+      "usdValue": 1919884705,
       "txCount": 226,
       "lastTxid": "6f5077941dfc37369467a327537873875fa13ed6be825238cc12200989264094",
       "btcConfirmedCursor": "6f5077941dfc37369467a327537873875fa13ed6be825238cc12200989264094",
       "lastActiveMs": 1796720833000,
-      "provider": "mempool.space",
+      "provider": "blockstream.info",
       "publicTag": "",
       "isContract": false,
       "recentTxs": [
@@ -367,80 +387,40 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.082Z"
     },
     "bc1q7t9fxfaakmtk8pj7tdxjvwsng6y9x76czuaf5h": {
-      "balance": 6272.00013539,
+      "balance": 6452.00013539,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 292921222,
-      "txCount": 76,
-      "lastTxid": "00a8592a3d8c7bc65f25abdbf9d07aa992485a7b6a64c23e84334e926b976160",
-      "btcConfirmedCursor": "00a8592a3d8c7bc65f25abdbf9d07aa992485a7b6a64c23e84334e926b976160",
-      "lastActiveMs": 1795771350000,
+      "usdValue": 295630646,
+      "txCount": 77,
+      "lastTxid": "6b05fbe261bd2317339a5f6af9883474f62ad882c18c47242d5457785d6ea7d9",
+      "btcConfirmedCursor": "6b05fbe261bd2317339a5f6af9883474f62ad882c18c47242d5457785d6ea7d9",
+      "lastActiveMs": 1796967122000,
       "provider": "mempool.space",
       "publicTag": "",
       "isContract": false,
       "recentTxs": [
         {
-          "txid": "00a8592a3d8c7bc65f25abdbf9d07aa992485a7b6a64c23e84334e926b976160",
+          "txid": "6b05fbe261bd2317339a5f6af9883474f62ad882c18c47242d5457785d6ea7d9",
           "direction": "in",
-          "amount": 53,
+          "amount": 180,
           "asset": "BTC",
           "confirmed": true,
-          "blockHeight": 977786,
-          "timestampMs": 1795771350000,
+          "blockHeight": 979646,
+          "timestampMs": 1796967122000,
           "counterpartyAddr": "1Pzaqw98PeRfyHypfqyEgg5yycJRsENrE7"
-        },
-        {
-          "txid": "d847090388599209641efa6b2a686c68e0774ad0704e0311acbab1eb125d69aa",
-          "direction": "out",
-          "amount": 99.0000288,
-          "asset": "BTC",
-          "confirmed": true,
-          "blockHeight": 975651,
-          "timestampMs": 1794559819000,
-          "counterpartyAddr": "1Pzaqw98PeRfyHypfqyEgg5yycJRsENrE7"
-        },
-        {
-          "txid": "e45a5729d1e7dd0dcc7f4fac0e8c25f3c62b26c4ae3786f96b8c8d65c6d7ab35",
-          "direction": "in",
-          "amount": 0.00000332,
-          "asset": "BTC",
-          "confirmed": true,
-          "blockHeight": 972691,
-          "timestampMs": 1792720778000,
-          "counterpartyAddr": "bc1pnyyy2n2wgjwfsmj283uf0qhusufphtf6ymcnmed8gc0umaz8qx3sajgafh"
-        },
-        {
-          "txid": "26a99111bf8144f2e385946625d5dab04ffe257a7109c5996825dcc67952ed38",
-          "direction": "in",
-          "amount": 78,
-          "asset": "BTC",
-          "confirmed": true,
-          "blockHeight": 971698,
-          "timestampMs": 1792146762000,
-          "counterpartyAddr": "1Pzaqw98PeRfyHypfqyEgg5yycJRsENrE7"
-        },
-        {
-          "txid": "0e3c8e1311bb1ff5b4713e07d5c985fcdb910cef66aebe8937d9685def74477c",
-          "direction": "in",
-          "amount": 0.00001409,
-          "asset": "BTC",
-          "confirmed": true,
-          "blockHeight": 970245,
-          "timestampMs": 1791326716000,
-          "counterpartyAddr": "3G787rui4hNdKQmF1osA8CNdGKfCbP5HcX"
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.082Z"
     },
     "3LYJfcfHPXYJreMsASk2jkn69LWEYKzexb": {
       "balance": 68200.0061489,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 3185144887,
+      "usdValue": 3124924282,
       "txCount": 177,
       "lastTxid": "dbd0f198fc78fb67e5972e694841a884f405a77f05571903d4424821a63ffef2",
       "btcConfirmedCursor": "dbd0f198fc78fb67e5972e694841a884f405a77f05571903d4424821a63ffef2",
@@ -501,13 +481,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.082Z"
     },
     "bc1ql49ydapnjafl5t2cp9zqpjwe6pdgmxy98859v2": {
       "balance": 140849.98559801,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 6578116877,
+      "usdValue": 6453746340,
       "txCount": 660,
       "lastTxid": "ba0e52fac008cad06908293b74d9a67c1b8173d9c60b5de81e4888b0fada78b7",
       "btcConfirmedCursor": "ba0e52fac008cad06908293b74d9a67c1b8173d9c60b5de81e4888b0fada78b7",
@@ -568,13 +548,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.082Z"
     },
     "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j": {
       "balance": 10031.312341,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 468492380,
+      "usdValue": 459634731,
       "txCount": 6145,
       "lastTxid": "4b4afec7e2cf6e3ac2832bc18495303b8d5f2850598a5c4617f8cd5a95229a61",
       "btcConfirmedCursor": "4b4afec7e2cf6e3ac2832bc18495303b8d5f2850598a5c4617f8cd5a95229a61",
@@ -595,13 +575,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.082Z"
     },
     "3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd": {
       "balance": 54304.6708284,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 2536191042,
+      "usdValue": 2488240017,
       "txCount": 723,
       "lastTxid": "16bc74f11bf4747a8e1cbb0ae4d167f619763ba7b1ed037625329cdcb4e51e6c",
       "btcConfirmedCursor": "16bc74f11bf4747a8e1cbb0ae4d167f619763ba7b1ed037625329cdcb4e51e6c",
@@ -662,13 +642,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.082Z"
     },
     "1CY7fykRLWXeSbKB885Kr4KjQxmDdvW923": {
       "balance": 10000.00046482,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 467030022,
+      "usdValue": 458200021,
       "txCount": 88,
       "lastTxid": "5710ae7691a7c3565d8868206167c595fe729af50fa50d8fc5d757dc9c1517c4",
       "btcConfirmedCursor": "5710ae7691a7c3565d8868206167c595fe729af50fa50d8fc5d757dc9c1517c4",
@@ -729,90 +709,90 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.234Z"
+      "updatedAt": "2026-12-11T14:58:58.083Z"
     },
     "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9": {
-      "balance": 24352.14562825,
+      "balance": 24316.11342304,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 1137318257,
-      "txCount": 115626,
-      "lastTxid": "2085fee6b300c14e9a6bedc7982af1e06f6e1110bcbf32b53868a6b72fc4d652",
-      "btcConfirmedCursor": "2085fee6b300c14e9a6bedc7982af1e06f6e1110bcbf32b53868a6b72fc4d652",
-      "lastActiveMs": 1796966474554,
+      "usdValue": 1114164317,
+      "txCount": 115653,
+      "lastTxid": "5741380492373e29941a260926ef490513e886ea2c4f5109352020eb066a613d",
+      "btcConfirmedCursor": "5741380492373e29941a260926ef490513e886ea2c4f5109352020eb066a613d",
+      "lastActiveMs": 1797001097977,
       "provider": "mempool.space",
       "publicTag": "",
       "isContract": false,
       "recentTxs": [
         {
-          "txid": "d6bef802b7737fa43e8f14c88f254f9b3b8cec25e3a83941ce5bddbd64c4872d",
+          "txid": "319cc40b3b141f84a4e956b194bbed8d0bf36479baccbca5a15ab0f66aa13feb",
           "direction": "in",
-          "amount": 0.94899868,
+          "amount": 0.05074495,
           "asset": "BTC",
           "confirmed": false,
           "blockHeight": null,
-          "timestampMs": 1796966474554,
-          "counterpartyAddr": "3JZ3byZy7TTrfy8zdxrm9iqJrdsaZ5CrNw"
+          "timestampMs": 1797001097977,
+          "counterpartyAddr": "36Dky4chYNM699zsB8TV5DikGFJprWAHCD"
         },
         {
-          "txid": "ab4e81a24cafc1c23405399800424751fa2758a9c1b31ab4e91fcee501bcf044",
+          "txid": "6a2211c328fb96fb7e94d76704ff5201173c71ac0e804e4de98f7b0381734177",
           "direction": "in",
-          "amount": 13.4112912,
+          "amount": 0.07676703,
           "asset": "BTC",
           "confirmed": false,
           "blockHeight": null,
-          "timestampMs": 1796966474554,
-          "counterpartyAddr": "3ADNZXQjwmjvcRiRVGPqDedRoW1ikXPuo3"
+          "timestampMs": 1797001097977,
+          "counterpartyAddr": "3KVaSKnAowk9aHLMqmct9NPLZira4WmRPq"
         },
         {
-          "txid": "e5e29ad867c21175c9978f3168c1dedf8253d276bb1eede877666dbb9a364546",
+          "txid": "54f2c90f2c21bf9d0fb47e503f7e53ca8cd8c5a30b9cf0b3cfb37b5f0cd33ad4",
           "direction": "in",
-          "amount": 0.09421098,
+          "amount": 0.12950279,
           "asset": "BTC",
           "confirmed": false,
           "blockHeight": null,
-          "timestampMs": 1796966474554,
-          "counterpartyAddr": "3BB4M3fUrkwuizRPna3FQHa2vywmpLQY5x"
+          "timestampMs": 1797001097977,
+          "counterpartyAddr": "3PXGyvXJaMQhaEGbqT7B1g4yVfpTZUGTEB"
         },
         {
-          "txid": "47976e5bc0594ec16bd95309a7d2453e8d591eee0399a54b109bf24d1bdf59aa",
-          "direction": "out",
-          "amount": 111.20795417,
+          "txid": "39a7aafb579d33eb62f2440be815c1ee6e4518fb38b484db144cdc4388e3fe86",
+          "direction": "in",
+          "amount": 0.01417546,
           "asset": "BTC",
           "confirmed": false,
           "blockHeight": null,
-          "timestampMs": 1796966474554,
-          "counterpartyAddr": "bc1q7cyrfmck2ffu2ud3rn5l5a8yv6f0chkp0zpemf"
+          "timestampMs": 1797001097977,
+          "counterpartyAddr": "3GL6kFp35g35qbpecwQtX42SB1J1HAjojH"
         },
         {
-          "txid": "2085fee6b300c14e9a6bedc7982af1e06f6e1110bcbf32b53868a6b72fc4d652",
+          "txid": "5b39fa6c8c243e38e896efc3d2f47865a9f02ed33905e66f7961d438c6ded734",
           "direction": "in",
-          "amount": 59.61231074,
+          "amount": 0.0799001,
           "asset": "BTC",
-          "confirmed": true,
-          "blockHeight": 979643,
-          "timestampMs": 1796964429000,
-          "counterpartyAddr": "3JomTUSmyYTB7oGuFewGSdK1xuD5r8Pksx"
+          "confirmed": false,
+          "blockHeight": null,
+          "timestampMs": 1797001097977,
+          "counterpartyAddr": "39dHVhCdDVvTt5DbmebucBrdYDQSvCu21W"
         },
         {
-          "txid": "b593cb88787cb2c74dc412a8cc31b07dec01eca4a758ff9f4d8adae6276436f6",
-          "direction": "out",
-          "amount": 200.00001373,
+          "txid": "eda474a22174317c5bc4c5c166f2ebf1c9c924b9108cc1c2495be34c679538e0",
+          "direction": "in",
+          "amount": 0.02835677,
           "asset": "BTC",
-          "confirmed": true,
-          "blockHeight": 979640,
-          "timestampMs": 1796961551000,
-          "counterpartyAddr": "bc1q7cyrfmck2ffu2ud3rn5l5a8yv6f0chkp0zpemf"
+          "confirmed": false,
+          "blockHeight": null,
+          "timestampMs": 1797001097977,
+          "counterpartyAddr": "3QutZbvSmBGK3NgURPdLTvdng2Y3s8EriY"
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.235Z"
+      "updatedAt": "2026-12-11T14:58:58.083Z"
     },
     "bc1qchctnvmdva5z9vrpxkkxck64v7nmzdtyxsrq64": {
-      "balance": 7394.60850203,
+      "balance": 7394.60850769,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 345350401,
+      "usdValue": 338820962,
       "txCount": 1023,
       "lastTxid": "4f6378563901ad0d1775946e615fb1e86e0a43de05daf32becb03fa6cc2c29a2",
       "btcConfirmedCursor": "4f6378563901ad0d1775946e615fb1e86e0a43de05daf32becb03fa6cc2c29a2",
@@ -843,13 +823,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.235Z"
+      "updatedAt": "2026-12-11T14:58:58.083Z"
     },
     "162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw": {
       "balance": 13844.45388226,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 646577530,
+      "usdValue": 634352877,
       "txCount": 1446,
       "lastTxid": "8bde871881b43bc59dcd0a1d86e22f18206f5e70248ace93aa16a5b813b65874",
       "btcConfirmedCursor": "8bde871881b43bc59dcd0a1d86e22f18206f5e70248ace93aa16a5b813b65874",
@@ -870,18 +850,18 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.235Z"
+      "updatedAt": "2026-12-11T14:58:58.083Z"
     },
     "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6": {
       "balance": 2867.68663298,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 133929569,
+      "usdValue": 131397402,
       "txCount": 491,
       "lastTxid": "50e4903474709df123fe6babccd8a15adc0b7da92d619c2aa59071e559418e48",
       "btcConfirmedCursor": "50e4903474709df123fe6babccd8a15adc0b7da92d619c2aa59071e559418e48",
       "lastActiveMs": 1796897741000,
-      "provider": "blockstream.info",
+      "provider": "mempool.space",
       "publicTag": "",
       "isContract": false,
       "recentTxs": [
@@ -897,13 +877,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.235Z"
+      "updatedAt": "2026-12-11T14:58:58.083Z"
     },
     "bc1qazcm763858nkj2dj986etajv6wquslv8uxwczt": {
       "balance": 94643.48826145,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 4420134832,
+      "usdValue": 4336564632,
       "txCount": 184,
       "lastTxid": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b",
       "btcConfirmedCursor": "987e9319b7764a6fd7e67af184f62b5131aead177e35791ded11bef13d1dd28b",
@@ -964,13 +944,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.235Z"
+      "updatedAt": "2026-12-11T14:58:58.083Z"
     },
     "bc1qa5wkgaew2dkv56kfvj49j0av5nml45x9ek9hz6": {
       "balance": 69370.18476959,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 3239795739,
+      "usdValue": 3178541866,
       "txCount": 208,
       "lastTxid": "e8e61b6d96c9b05304f9baa943f16a19f99907dca447ed6dd539e665e125c5cb",
       "btcConfirmedCursor": "e8e61b6d96c9b05304f9baa943f16a19f99907dca447ed6dd539e665e125c5cb",
@@ -1031,13 +1011,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.083Z"
     },
     "bc1q7ydrtdn8z62xhslqyqtyt38mm4e2c4h3mxjkug": {
       "balance": 36000.42412913,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 1681327808,
+      "usdValue": 1649539434,
       "txCount": 99,
       "lastTxid": "ba0e52fac008cad06908293b74d9a67c1b8173d9c60b5de81e4888b0fada78b7",
       "btcConfirmedCursor": "ba0e52fac008cad06908293b74d9a67c1b8173d9c60b5de81e4888b0fada78b7",
@@ -1098,13 +1078,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.083Z"
     },
     "bc1q4vxn43l44h30nkluqfxd9eckf45vr2awz38lwa": {
       "balance": 13003.02310461,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 607280188,
+      "usdValue": 595798519,
       "txCount": 61,
       "lastTxid": "e45a5729d1e7dd0dcc7f4fac0e8c25f3c62b26c4ae3786f96b8c8d65c6d7ab35",
       "btcConfirmedCursor": "e45a5729d1e7dd0dcc7f4fac0e8c25f3c62b26c4ae3786f96b8c8d65c6d7ab35",
@@ -1165,13 +1145,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.083Z"
     },
     "1FeexV6bAHb8ybZjqQMjJrcCrHGW9sb6uF": {
       "balance": 79957.26874324,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 3734244322,
+      "usdValue": 3663642054,
       "txCount": 699,
       "lastTxid": "dbd0f198fc78fb67e5972e694841a884f405a77f05571903d4424821a63ffef2",
       "btcConfirmedCursor": "dbd0f198fc78fb67e5972e694841a884f405a77f05571903d4424821a63ffef2",
@@ -1232,13 +1212,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.083Z"
     },
     "1Ay8vMC7R1UbyCCZRVULMV7iQpHSAbguJP": {
       "balance": 0.02226857,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 1040,
+      "usdValue": 1020,
       "txCount": 4107,
       "lastTxid": "0d6121fec98b2a06364316f206ff2f9beb1cdaa126a1f46453b77a52f40f23a1",
       "btcConfirmedCursor": "0d6121fec98b2a06364316f206ff2f9beb1cdaa126a1f46453b77a52f40f23a1",
@@ -1309,40 +1289,90 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.083Z"
     },
     "1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q": {
-      "balance": 24.91996367,
+      "balance": 91.62975309,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 1163837,
-      "txCount": 20553,
-      "lastTxid": "6e04d6c67d458e3b5acd868a4ab17ee3105858f39a4ccab6de80b4bea267c84d",
-      "btcConfirmedCursor": "6e04d6c67d458e3b5acd868a4ab17ee3105858f39a4ccab6de80b4bea267c84d",
-      "lastActiveMs": 1796926317000,
+      "usdValue": 4198475,
+      "txCount": 20572,
+      "lastTxid": "7757d418f2278de883628a3bb1af839767cd9c4ca4bd659d43c6093137cd8385",
+      "btcConfirmedCursor": "7757d418f2278de883628a3bb1af839767cd9c4ca4bd659d43c6093137cd8385",
+      "lastActiveMs": 1797001133380,
       "provider": "mempool.space",
       "publicTag": "",
       "isContract": false,
       "recentTxs": [
         {
-          "txid": "6e04d6c67d458e3b5acd868a4ab17ee3105858f39a4ccab6de80b4bea267c84d",
+          "txid": "6ee55280b7e6454bf13331d21b614cfad0f04b0ffacc31aa7e0d3a44f99a073d",
+          "direction": "in",
+          "amount": 4.99999973,
+          "asset": "BTC",
+          "confirmed": false,
+          "blockHeight": null,
+          "timestampMs": 1797001133380,
+          "counterpartyAddr": "bc1ql7exdpsn4cd8zpylx98q085j977mlewapax83w"
+        },
+        {
+          "txid": "233beeb0879cbabfa00564953c19d140ccfffdd959a649e8beaf194da01e1b66",
+          "direction": "in",
+          "amount": 0.22087988,
+          "asset": "BTC",
+          "confirmed": false,
+          "blockHeight": null,
+          "timestampMs": 1797001133380,
+          "counterpartyAddr": "1JqxVHF7BxAqrHqnVU8z432yn3UPnwEf6b"
+        },
+        {
+          "txid": "643533d5a56dd4106b532cad46ed1676c1f36cd873476413bf5cd595b07a7559",
+          "direction": "in",
+          "amount": 0.12264497,
+          "asset": "BTC",
+          "confirmed": false,
+          "blockHeight": null,
+          "timestampMs": 1797001133380,
+          "counterpartyAddr": "1JqxVHF7BxAqrHqnVU8z432yn3UPnwEf6b"
+        },
+        {
+          "txid": "7757d418f2278de883628a3bb1af839767cd9c4ca4bd659d43c6093137cd8385",
           "direction": "out",
-          "amount": 15.00000488,
+          "amount": 5.00000299,
           "asset": "BTC",
           "confirmed": true,
-          "blockHeight": 979583,
-          "timestampMs": 1796926317000,
-          "counterpartyAddr": "382cCM2mztD5PPjE9Kngh6yk2rLw4Lhjsf"
+          "blockHeight": 979686,
+          "timestampMs": 1796994904000,
+          "counterpartyAddr": "bc1ql7exdpsn4cd8zpylx98q085j977mlewapax83w"
+        },
+        {
+          "txid": "a040b2fc22c8a8eaec5c51987cff923dfb95047e8dbb44a3abd68aa0367b1f6d",
+          "direction": "out",
+          "amount": 10.00000448,
+          "asset": "BTC",
+          "confirmed": true,
+          "blockHeight": 979683,
+          "timestampMs": 1796992943000,
+          "counterpartyAddr": "bc1qympcvmaresm595s4fx5zmccyqv3p3ds22jsa9n"
+        },
+        {
+          "txid": "4e6daaa2819f0969992e1a6647708ad042c8492ff663b93bbefedf7d6e3c8d4a",
+          "direction": "in",
+          "amount": 22.72459633,
+          "asset": "BTC",
+          "confirmed": true,
+          "blockHeight": 979680,
+          "timestampMs": 1796990350000,
+          "counterpartyAddr": "bc1qh29rusqgphsk0f5ne5765mcl9mczmzalncg3v9"
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "1HLvaTs3zR3oev9ya7Pzp3GB9Gqfg6XYJT": {
       "balance": 9260.0168091,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 432470565,
+      "usdValue": 424293970,
       "txCount": 125,
       "lastTxid": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038",
       "btcConfirmedCursor": "3f6a95d31c7b98880a7fddeee86096c5985af8d7eaefd7993ca5ea19630e3038",
@@ -1403,13 +1433,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "167ZWTT8n6s4ya8cGjqNNQjDwDGY31vmHg": {
       "balance": 8999.00691948,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 420280620,
+      "usdValue": 412334497,
       "txCount": 96,
       "lastTxid": "8dcac69b17b61a935345534008c313f8c0682fd348aec046a676861a14f71728",
       "btcConfirmedCursor": "8dcac69b17b61a935345534008c313f8c0682fd348aec046a676861a14f71728",
@@ -1470,13 +1500,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0xbe0eb53f46cd790cd13851d5eff43d12404d33e8": {
       "balance": 1996008.38891622,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 2893573441,
+      "usdValue": 2831218139,
       "txCount": null,
       "lastTxid": "0x667ae8e8473a7c9b7c668b5bc3b0707919c9f5c2608456d705f27b6c522b937d",
       "lastActiveMs": 1796774195000,
@@ -1526,13 +1556,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0x47ac0fb4f2d84898e4d9e7b4dab3c24507a6d503": {
       "balance": 454999.0675781672,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 659603048,
+      "usdValue": 645388877,
       "txCount": null,
       "lastTxid": "0x7612bcd65a9672127b1571fcfef182c574e6343102c5db4f9d1b797ad19d4092",
       "lastActiveMs": 1795663967000,
@@ -1592,13 +1622,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0xf977814e90da44bfa03b6295a0616a897441acec": {
       "balance": 541971.0694398173,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 785684620,
+      "usdValue": 768753444,
       "txCount": null,
       "lastTxid": "0x0cf3fe6988fe541f42c3c06e5d68a6a2fbca607225e927ceeba962ee17983f17",
       "lastActiveMs": 1796766503000,
@@ -1618,13 +1648,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0x40b38765696e3d5d8d9d834d8aad4bb6e418e489": {
       "balance": 1220494.8754051866,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 1769327011,
+      "usdValue": 1731198751,
       "txCount": null,
       "lastTxid": "0x6ecc53c3fa8c13bb0e9c8caf05e7afd9586da86b2907e450521c9e6637a4a96f",
       "lastActiveMs": 1793603567000,
@@ -1684,13 +1714,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0xe92d1a43df510f82c66382592a047d288f85226f": {
       "balance": 450118.3353314432,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 652527548,
+      "usdValue": 638465852,
       "txCount": null,
       "lastTxid": "0x3544a33a0cec7a514f449b079f4c632a35fa7835b0d1325c204f7c8d5deb4987",
       "lastActiveMs": 1794872807000,
@@ -1750,13 +1780,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0x9f1799fb47b1514f453bcebbc37ecfe883756e83": {
       "balance": 292808.52312819636,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 424478660,
+      "usdValue": 415331322,
       "txCount": null,
       "lastTxid": "0x5664f2128726f9211338722b552db83b525c6761e1995d189860b8fe0a5a0dc4",
       "lastActiveMs": 1795651163000,
@@ -1806,13 +1836,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0xb61a16bda6d61d9b8ad493bf05962c5b98d1712f": {
       "balance": 159350.00134681608,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 231006510,
+      "usdValue": 226028416,
       "txCount": null,
       "lastTxid": "0x798c101c3e1b537fce59b9170b27946e0c410527c69d83cd602f9f11b740cadc",
       "lastActiveMs": 1796633423000,
@@ -1852,13 +1882,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0xafcd96e580138cfa2332c632e66308eacd45c5da": {
       "balance": 275262.8967778996,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 399043116,
+      "usdValue": 390443903,
       "txCount": null,
       "lastTxid": "0x7110bfc9ddc94bd834bec6b7bcb16ee3a0f1915dcdf4bd55669eaa2bf84442f3",
       "lastActiveMs": 1795651235000,
@@ -1878,13 +1908,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0x0e58e8993100f1cbe45376c410f97f4893d9bfcd": {
       "balance": 1028286.4150089162,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 1490686250,
+      "usdValue": 1458562583,
       "txCount": null,
       "lastTxid": "0x480debd89adc79c9965618b13b2b7477eb33eeb9b1ff840717f56ede5ab27635",
       "lastActiveMs": 1796916539000,
@@ -1921,43 +1951,33 @@
           "timestampMs": 1796915951000,
           "counterpartyAddr": "0xa5e5250792502e489f9991293b749ca75fcb244b",
           "counterpartyTag": ""
-        },
-        {
-          "txid": "0x47aa333715f8f1934b503afb1eee101e0a83a2abdf4600e4cc5641c1cdcf8c98",
-          "direction": "in",
-          "amount": 174.29961937995625,
-          "asset": "ETH",
-          "confirmed": true,
-          "timestampMs": 1796915951000,
-          "counterpartyAddr": "0x4bf9663370a10a8ddef5f68748700e1fbe3ee8c8",
-          "counterpartyTag": ""
-        },
-        {
-          "txid": "0x9ff7162b44396a8ea1b3d5593a3e64d236cd1ad39aebf65acf75bcb3f96e536f",
-          "direction": "in",
-          "amount": 52.814161489322416,
-          "asset": "ETH",
-          "confirmed": true,
-          "timestampMs": 1796915651000,
-          "counterpartyAddr": "0x13112547d7ef5dbd4f812e89cf92be70a2c6fe76",
-          "counterpartyTag": ""
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0x5754284f345afc66a98fbb0a0afe71e0f007b949": {
       "balance": 0.20605460036254164,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 299,
+      "usdValue": 292,
       "txCount": null,
-      "lastTxid": "0xb1f754cc0cb2b4af1481b0b91071ff345beba99bc33d47ef0b442a6099a9c6d6",
-      "lastActiveMs": 1796945183000,
+      "lastTxid": "0x119bb9cc39ab2454ef280acd57f499d77808916425646716f7883d8fd3bab8ad",
+      "lastActiveMs": 1796973731000,
       "provider": "eth.blockscout.com",
       "publicTag": "",
       "isContract": false,
       "recentTxs": [
+        {
+          "txid": "0x119bb9cc39ab2454ef280acd57f499d77808916425646716f7883d8fd3bab8ad",
+          "direction": "in",
+          "amount": 2400000,
+          "asset": "USDT",
+          "confirmed": true,
+          "timestampMs": 1796973731000,
+          "counterpartyAddr": "0xed0c6079229e2d407672a117c22b62064f4a4312",
+          "counterpartyTag": ""
+        },
         {
           "txid": "0xb1f754cc0cb2b4af1481b0b91071ff345beba99bc33d47ef0b442a6099a9c6d6",
           "direction": "in",
@@ -2007,20 +2027,10 @@
           "timestampMs": 1796910539000,
           "counterpartyAddr": "0xed0c6079229e2d407672a117c22b62064f4a4312",
           "counterpartyTag": ""
-        },
-        {
-          "txid": "0xe9a9b920f374ba8789defc211a62f3f660d3b672b85b384c6673523ce688955d",
-          "direction": "in",
-          "amount": 20000000,
-          "asset": "USDT",
-          "confirmed": true,
-          "timestampMs": 1796909003000,
-          "counterpartyAddr": "0x690c3eebf6ee237f00fc96f9766282f096c191cc",
-          "counterpartyTag": ""
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0x6c96de32cea08842dcc4058c14d3aaad7fa41dee": {
       "balance": 0,
@@ -2028,75 +2038,75 @@
       "usdcBalance": null,
       "usdValue": 0,
       "txCount": null,
-      "lastTxid": "0x77eb47cbf57abc91bb9e08d897d50d39e70dad3ff2b047ecd1d06311bed34ec8",
-      "lastActiveMs": 1796966447000,
+      "lastTxid": "0x11c81908d825daf35852ffd1ceb5e27faec3b02de2202fa6fe9085d5507374a3",
+      "lastActiveMs": 1797000743000,
       "provider": "eth.blockscout.com",
       "publicTag": "TransparentUpgradeableProxy",
       "isContract": true,
       "recentTxs": [
         {
-          "txid": "0x77eb47cbf57abc91bb9e08d897d50d39e70dad3ff2b047ecd1d06311bed34ec8",
+          "txid": "0x11c81908d825daf35852ffd1ceb5e27faec3b02de2202fa6fe9085d5507374a3",
           "direction": "out",
-          "amount": 190.645081,
+          "amount": 126948.289344,
           "asset": "USDT",
           "confirmed": true,
-          "timestampMs": 1796966447000,
-          "counterpartyAddr": "0x6dfa0e90b8dd8eb5dc6ae50794e00f86bc1637bf",
+          "timestampMs": 1797000743000,
+          "counterpartyAddr": "0x459f0ecb2cb9357179dc1dc1b29109572e935432",
           "counterpartyTag": ""
         },
         {
-          "txid": "0x2dd8c15812719f6126806535d287055fdabe24c5ff43cac59054226ed1e14438",
-          "direction": "out",
-          "amount": 988.615111,
-          "asset": "USDT",
-          "confirmed": true,
-          "timestampMs": 1796966387000,
-          "counterpartyAddr": "0xd557d72ddff8814d91a1686fe02967161f37096c",
-          "counterpartyTag": ""
-        },
-        {
-          "txid": "0xd7b1e17454d1c1055119165762db79503814f89e4959e78753b97acbb715bf3b",
-          "direction": "out",
-          "amount": 460.061446,
-          "asset": "USDT",
-          "confirmed": true,
-          "timestampMs": 1796966363000,
-          "counterpartyAddr": "0xd97425bd1c133c18f366dc82b65cbdb713c6cfb9",
-          "counterpartyTag": ""
-        },
-        {
-          "txid": "0x0294d5bd95b577b926af72fa30e109a3e9031fd7b4ce46e255f85c6553eefd1f",
-          "direction": "out",
-          "amount": 190.645081,
-          "asset": "USDT",
-          "confirmed": true,
-          "timestampMs": 1796965979000,
-          "counterpartyAddr": "0x6dfa117f284d0631018ae0e0bad7a163c57637bf",
-          "counterpartyTag": ""
-        },
-        {
-          "txid": "0x10747d0f5384cb6edaaa7e3bd1d51614d069edcbc3e0260b4e3eb834ec9d3138",
+          "txid": "0x9eff471bf6e06bd8489d9dab35468c2ce5daa25821f5d7e26e16c29000a69e97",
           "direction": "in",
-          "amount": 0.001,
+          "amount": 7.90143036196e-7,
           "asset": "ETH",
           "confirmed": true,
-          "timestampMs": 1796965691000,
-          "counterpartyAddr": "0x65c340eb0688d8f8b64e9c6d580f312a97b615d8",
+          "timestampMs": 1797000623000,
+          "counterpartyAddr": "0x826da79a1d269ccaeda0b0a2820b278545214765",
           "counterpartyTag": ""
         },
         {
-          "txid": "0x10747d0f5384cb6edaaa7e3bd1d51614d069edcbc3e0260b4e3eb834ec9d3138",
+          "txid": "0x9eff471bf6e06bd8489d9dab35468c2ce5daa25821f5d7e26e16c29000a69e97",
           "direction": "in",
-          "amount": 658393.83,
+          "amount": 100,
           "asset": "USDT",
           "confirmed": true,
-          "timestampMs": 1796965691000,
-          "counterpartyAddr": "0x65c340eb0688d8f8b64e9c6d580f312a97b615d8",
+          "timestampMs": 1797000623000,
+          "counterpartyAddr": "0x826da79a1d269ccaeda0b0a2820b278545214765",
+          "counterpartyTag": ""
+        },
+        {
+          "txid": "0x312c944d253923e549873e9648595381984d0c9449db900128f0c204d5a0ed7f",
+          "direction": "out",
+          "amount": 21.213042,
+          "asset": "USDT",
+          "confirmed": true,
+          "timestampMs": 1797000455000,
+          "counterpartyAddr": "0xa987cb8bb52a1ff71586294173d5c0833ab6225c",
+          "counterpartyTag": ""
+        },
+        {
+          "txid": "0xcff81a19c02d94f1e4d5501987c4f6d3fd0910fcaf0aaf96149a485978416cff",
+          "direction": "in",
+          "amount": 0.000012826865343553,
+          "asset": "ETH",
+          "confirmed": true,
+          "timestampMs": 1797000227000,
+          "counterpartyAddr": "0xf58396ed531ef6aab531cf66f2e134c4feea127d",
+          "counterpartyTag": ""
+        },
+        {
+          "txid": "0xcff81a19c02d94f1e4d5501987c4f6d3fd0910fcaf0aaf96149a485978416cff",
+          "direction": "in",
+          "amount": 10000,
+          "asset": "USDT",
+          "confirmed": true,
+          "timestampMs": 1797000227000,
+          "counterpartyAddr": "0xf58396ed531ef6aab531cf66f2e134c4feea127d",
           "counterpartyTag": ""
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0xdac17f958d2ee523a2206206994597c13d831ec7": {
       "balance": 4.2e-17,
@@ -2111,7 +2121,7 @@
       "isContract": true,
       "recentTxs": [],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": {
       "balance": 0,
@@ -2137,13 +2147,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0x220866b1a2219f40e72f5c628b65d54268ca3a9d": {
       "balance": 224221.42934695928,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 325049322,
+      "usdValue": 318044644,
       "txCount": null,
       "lastTxid": "0x47ee6649add4e9e07b7db5ef46af44d8aad4968f850b4369e3d84a9b9f22162d",
       "lastActiveMs": 1795879919000,
@@ -2203,13 +2213,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:54.236Z"
+      "updatedAt": "2026-12-11T14:58:58.084Z"
     },
     "0xa160cdab225685da1d56aa342ad8841c3b53f291": {
-      "balance": 239100,
+      "balance": 235800,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 346618488,
+      "usdValue": 334468152,
       "txCount": null,
       "lastTxid": "0xf71eb9f18799959a3916a62d52b9249de54e4b5449deb6e47dbff774e3f0c7be",
       "lastActiveMs": 1796933147000,
@@ -2269,13 +2279,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:57.935Z"
+      "updatedAt": "2026-12-11T14:59:01.332Z"
     },
     "0xa32c68d367690aa1e2d18a1e43a5f1a491ac604b": {
       "balance": 0.09938706151750513,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 144,
+      "usdValue": 141,
       "txCount": null,
       "lastTxid": "0x2ff777f2f6addea4fb497d2bfaa0f2831483d09eb28074b8c9b87e44aec1e28d",
       "lastActiveMs": 1796792231000,
@@ -2315,13 +2325,13 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:57.935Z"
+      "updatedAt": "2026-12-11T14:59:01.332Z"
     },
     "0xd5012982682bc33b86d25abf371496375ae2264d": {
       "balance": 0.15182395038499844,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 220,
+      "usdValue": 215,
       "txCount": null,
       "lastTxid": null,
       "lastActiveMs": null,
@@ -2330,13 +2340,13 @@
       "isContract": false,
       "recentTxs": [],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:57.935Z"
+      "updatedAt": "2026-12-11T14:59:01.332Z"
     },
     "0x939f95036d2e7b6d7419ec072bf9d967352204d2": {
       "balance": 0,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 4340132,
+      "usdValue": 4457137,
       "txCount": null,
       "lastTxid": null,
       "lastActiveMs": null,
@@ -2346,9 +2356,9 @@
       "recentTxs": [],
       "hyperliquid": {
         "provider": "api.hyperliquid.xyz",
-        "accountValue": 4340131.8443,
-        "totalNtlPos": 24203404.69641,
-        "withdrawable": 878451.097682,
+        "accountValue": 4457137.488584,
+        "totalNtlPos": 23664776.36979,
+        "withdrawable": 1072840.93343,
         "positions": [
           {
             "coin": "BTC",
@@ -2356,10 +2366,10 @@
             "size": 97,
             "signedSize": -97,
             "entryPx": 44496.3,
-            "positionValue": 4529318,
-            "unrealizedPnl": -213175.166549,
+            "positionValue": 4436780,
+            "unrealizedPnl": -120637.166549,
             "leverage": "40x cross",
-            "liquidationPx": 83438.3477641135
+            "liquidationPx": 83850.1676287642
           },
           {
             "coin": "ETH",
@@ -2367,10 +2377,10 @@
             "size": 6390.2042,
             "signedSize": 6390.2042,
             "entryPx": 1494.69,
-            "positionValue": 9260683.92664,
-            "unrealizedPnl": -290693.219551,
+            "positionValue": 9049807.18804,
+            "unrealizedPnl": -501569.958151,
             "leverage": "25x cross",
-            "liquidationPx": 872.9426245631
+            "liquidationPx": 818.5226288789
           },
           {
             "coin": "HYPE",
@@ -2378,10 +2388,10 @@
             "size": 176322.03,
             "signedSize": -176322.03,
             "entryPx": 58.7955,
-            "positionValue": 10413402.76977,
-            "unrealizedPnl": -46459.142402,
+            "positionValue": 10178189.18175,
+            "unrealizedPnl": 188754.445618,
             "leverage": "5x cross",
-            "liquidationPx": 78.5512257535
+            "liquidationPx": 77.9417690033
           }
         ],
         "recentFills": [
@@ -2443,13 +2453,13 @@
         ],
         "lastFillTime": 1796554909226
       },
-      "updatedAt": "2026-12-11T05:21:57.935Z"
+      "updatedAt": "2026-12-11T14:59:01.332Z"
     },
     "0x9c6a5b4662c722d2c47f43d6c9813cb080ffa4ed": {
       "balance": 0,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 7515882,
+      "usdValue": 6660247,
       "txCount": null,
       "lastTxid": null,
       "lastActiveMs": null,
@@ -2459,9 +2469,9 @@
       "recentTxs": [],
       "hyperliquid": {
         "provider": "api.hyperliquid.xyz",
-        "accountValue": 7515882.115622,
-        "totalNtlPos": 37674000,
-        "withdrawable": 3748482.115622,
+        "accountValue": 6660246.904657,
+        "totalNtlPos": 36821200,
+        "withdrawable": 2978126.904657,
         "positions": [
           {
             "coin": "ETH",
@@ -2469,10 +2479,10 @@
             "size": 26000,
             "signedSize": 26000,
             "entryPx": 1628.64,
-            "positionValue": 37674000,
-            "unrealizedPnl": -4670894.647007,
+            "positionValue": 36821200,
+            "unrealizedPnl": -5523694.647007,
             "leverage": "20x cross",
-            "liquidationPx": 1172.4229434377
+            "liquidationPx": 1172.5342154536
           }
         ],
         "recentFills": [
@@ -2534,13 +2544,13 @@
         ],
         "lastFillTime": 1796457677738
       },
-      "updatedAt": "2026-12-11T05:21:57.935Z"
+      "updatedAt": "2026-12-11T14:59:01.332Z"
     },
     "0x31b1ecf848443472e34d204a134812d86ab01434": {
       "balance": 0,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 2792227,
+      "usdValue": 2397318,
       "txCount": null,
       "lastTxid": null,
       "lastActiveMs": null,
@@ -2550,9 +2560,9 @@
       "recentTxs": [],
       "hyperliquid": {
         "provider": "api.hyperliquid.xyz",
-        "accountValue": 2792226.761289,
-        "totalNtlPos": 17388000,
-        "withdrawable": 1053426.761289,
+        "accountValue": 2397318.202384,
+        "totalNtlPos": 16994400,
+        "withdrawable": 697878.202384,
         "positions": [
           {
             "coin": "ETH",
@@ -2560,10 +2570,10 @@
             "size": 12000,
             "signedSize": 12000,
             "entryPx": 1590.02,
-            "positionValue": 17388000,
-            "unrealizedPnl": -1692255.4857,
+            "positionValue": 16994400,
+            "unrealizedPnl": -2085855.4857,
             "leverage": "20x cross",
-            "liquidationPx": 1151.6476765507
+            "liquidationPx": 1151.7589485664
           }
         ],
         "recentFills": [
@@ -2625,13 +2635,13 @@
         ],
         "lastFillTime": 1796279331256
       },
-      "updatedAt": "2026-12-11T05:21:57.935Z"
+      "updatedAt": "2026-12-11T14:59:01.332Z"
     },
     "0xde8d9e530b0528ffa7b1190f862536c055dd9524": {
       "balance": 1e-11,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 5781448,
+      "usdValue": 5123267,
       "txCount": null,
       "lastTxid": null,
       "lastActiveMs": null,
@@ -2641,9 +2651,9 @@
       "recentTxs": [],
       "hyperliquid": {
         "provider": "api.hyperliquid.xyz",
-        "accountValue": 5781447.781254,
-        "totalNtlPos": 28980000,
-        "withdrawable": 2883447.781254,
+        "accountValue": 5123266.849743,
+        "totalNtlPos": 28324000,
+        "withdrawable": 2290866.849743,
         "positions": [
           {
             "coin": "ETH",
@@ -2651,10 +2661,10 @@
             "size": 20000,
             "signedSize": 20000,
             "entryPx": 1576.7,
-            "positionValue": 28980000,
-            "unrealizedPnl": -2554021.627838,
+            "positionValue": 28324000,
+            "unrealizedPnl": -3210021.627838,
             "leverage": "15x cross",
-            "liquidationPx": 1159.4251256906
+            "liquidationPx": 1159.5363977064
           }
         ],
         "recentFills": [
@@ -2716,13 +2726,13 @@
         ],
         "lastFillTime": 1796457830601
       },
-      "updatedAt": "2026-12-11T05:21:57.935Z"
+      "updatedAt": "2026-12-11T14:59:01.332Z"
     },
     "0xc63a0f0db2c9604283172e83bd035902e0f0a3cd": {
       "balance": 0,
       "usdtBalance": null,
       "usdcBalance": null,
-      "usdValue": 2903324,
+      "usdValue": 2574233,
       "txCount": null,
       "lastTxid": null,
       "lastActiveMs": null,
@@ -2732,9 +2742,9 @@
       "recentTxs": [],
       "hyperliquid": {
         "provider": "api.hyperliquid.xyz",
-        "accountValue": 2903323.890651,
-        "totalNtlPos": 14490000,
-        "withdrawable": 1454323.890651,
+        "accountValue": 2574233.424898,
+        "totalNtlPos": 14162000,
+        "withdrawable": 1158033.424898,
         "positions": [
           {
             "coin": "ETH",
@@ -2742,10 +2752,10 @@
             "size": 10000,
             "signedSize": 10000,
             "entryPx": 1602.57,
-            "positionValue": 14490000,
-            "unrealizedPnl": -1535784.818681,
+            "positionValue": 14162000,
+            "unrealizedPnl": -1863784.818681,
             "leverage": "20x cross",
-            "liquidationPx": 1116.0795031609
+            "liquidationPx": 1116.1907751765
           }
         ],
         "recentFills": [
@@ -2807,7 +2817,7 @@
         ],
         "lastFillTime": 1796457984628
       },
-      "updatedAt": "2026-12-11T05:21:57.935Z"
+      "updatedAt": "2026-12-11T14:59:01.332Z"
     },
     "E3NiM5n6s5CKKWrrhaeVjVSTKscRrysCtZeXnxn6yMgp": {
       "balance": 0.198309857,
@@ -2832,7 +2842,7 @@
         }
       ],
       "hyperliquid": null,
-      "updatedAt": "2026-12-11T05:21:57.935Z"
+      "updatedAt": "2026-12-11T14:59:01.332Z"
     }
   }
 }
