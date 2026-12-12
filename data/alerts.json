@@ -1,5 +1,107 @@
 [
   {
+    "id": "BTC:1479032929991518094dab6591dee8d96b6931d7c4765c7dfbfe84722a487ca0:3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "addressKey": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "label_cn": "Bitfinex 冷钱包 (Bitfinex-coldwallet)",
+    "category": "交易所冷钱包",
+    "isInferred": false,
+    "direction": "in",
+    "amount": 573.59292,
+    "asset": "BTC",
+    "usdValue": 27310480,
+    "counterparty": "未知地址（1Kr6QS…9i1g）",
+    "counterpartyAddr": "1Kr6QSydW9bFQG1mXiPNNu6WpJGmUa9i1g",
+    "why_watch": "本周净流入（7d +6,075）",
+    "txid": "1479032929991518094dab6591dee8d96b6931d7c4765c7dfbfe84722a487ca0",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/1479032929991518094dab6591dee8d96b6931d7c4765c7dfbfe84722a487ca0",
+    "arkmLink": "https://arkm.com/explorer/address/3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "headline": "Bitfinex 冷钱包 (Bitfinex-coldwallet) 转入 573.59 BTC",
+    "message": "【🟡 中】Bitfinex 冷钱包 (Bitfinex-coldwallet) 转入 573.59 BTC\n时间：2026-12-12 06:02（UTC+8）\n链：BTC\n地址标签：Bitfinex 冷钱包 (Bitfinex-coldwallet)（3JZq4a…F97j）\n金额：573.5929 BTC（≈ $27.31M）\n去向/来源：未知地址（1Kr6QS…9i1g）\n为什么重要：本周净流入（7d +6,075）\n链上查看：https://mempool.space/tx/1479032929991518094dab6591dee8d96b6931d7c4765c7dfbfe84722a487ca0\nArkham：https://arkm.com/explorer/address/3JZq4atUahhuA9rLhXLMhhTo133J9rF97j\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-11T22:02:54.000Z",
+    "timestampUtc8": "2026-12-12 06:02",
+    "relatedAddresses": [
+      {
+        "address": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+        "label_cn": "Bitfinex 冷钱包 (Bitfinex-coldwallet)"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 573.59292
+  },
+  {
+    "id": "BTC:4a1660de02043283287759d354caefba4f646e1c69f758ba64745ab7f0529fe9:1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
+    "addressKey": "1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
+    "label_cn": "7年前8千美元买入的BTC巨鲸",
+    "category": "巨鲸/聪明钱",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 15.00000675,
+    "asset": "BTC",
+    "usdValue": 714195,
+    "counterparty": "未知地址（382cCM…hjsf）",
+    "counterpartyAddr": "382cCM2mztD5PPjE9Kngh6yk2rLw4Lhjsf",
+    "why_watch": "OnchainLens 11/30 报告其转117.19 BTC到Galaxy/Wintermute/Cumberland/Kraken/Bitstamp疑似出货；链上显示余额已很低",
+    "txid": "4a1660de02043283287759d354caefba4f646e1c69f758ba64745ab7f0529fe9",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/4a1660de02043283287759d354caefba4f646e1c69f758ba64745ab7f0529fe9",
+    "arkmLink": "https://arkm.com/explorer/address/1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
+    "headline": "7年前买入BTC巨鲸转出 15 BTC",
+    "message": "【🟡 中】7年前买入BTC巨鲸转出 15 BTC\n时间：2026-12-12 00:12（UTC+8）\n链：BTC\n地址标签：7年前8千美元买入的BTC巨鲸（1JaLcW…pf5Q）\n金额：15 BTC（≈ $714,195）\n去向/来源：未知地址（382cCM…hjsf）\n为什么重要：OnchainLens 11/30 报告其转117.19 BTC到Galaxy/Wintermute/Cumberland/Kraken/Bitstamp疑似出货；链上显示余额已很低\n链上查看：https://mempool.space/tx/4a1660de02043283287759d354caefba4f646e1c69f758ba64745ab7f0529fe9\nArkham：https://arkm.com/explorer/address/1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q\n（备注：标签来自 https://x.com/i/status/2127359833561309609，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-11T16:12:57.000Z",
+    "timestampUtc8": "2026-12-12 00:12",
+    "relatedAddresses": [
+      {
+        "address": "1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
+        "label_cn": "7年前8千美元买入的BTC巨鲸"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 15.00000675
+  },
+  {
+    "id": "BTC:34f2eb9b14859e678a910c1f869ae5390c7b3850043e1116edd174d04baeea34:1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
+    "addressKey": "1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
+    "label_cn": "7年前8千美元买入的BTC巨鲸",
+    "category": "巨鲸/聪明钱",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 10.00000676,
+    "asset": "BTC",
+    "usdValue": 476130,
+    "counterparty": "未知地址（3Lb9xn…CEPY）",
+    "counterpartyAddr": "3Lb9xnzbBQiL73AcJcBR9XUCwuXzn6CEPY",
+    "why_watch": "OnchainLens 11/30 报告其转117.19 BTC到Galaxy/Wintermute/Cumberland/Kraken/Bitstamp疑似出货；链上显示余额已很低",
+    "txid": "34f2eb9b14859e678a910c1f869ae5390c7b3850043e1116edd174d04baeea34",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/34f2eb9b14859e678a910c1f869ae5390c7b3850043e1116edd174d04baeea34",
+    "arkmLink": "https://arkm.com/explorer/address/1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
+    "headline": "7年前买入BTC巨鲸转出 10 BTC",
+    "message": "【🟡 中】7年前买入BTC巨鲸转出 10 BTC\n时间：2026-12-11 23:28（UTC+8）\n链：BTC\n地址标签：7年前8千美元买入的BTC巨鲸（1JaLcW…pf5Q）\n金额：10 BTC（≈ $476,130）\n去向/来源：未知地址（3Lb9xn…CEPY）\n为什么重要：OnchainLens 11/30 报告其转117.19 BTC到Galaxy/Wintermute/Cumberland/Kraken/Bitstamp疑似出货；链上显示余额已很低\n链上查看：https://mempool.space/tx/34f2eb9b14859e678a910c1f869ae5390c7b3850043e1116edd174d04baeea34\nArkham：https://arkm.com/explorer/address/1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q\n（备注：标签来自 https://x.com/i/status/2127359833561309609，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-11T15:28:23.000Z",
+    "timestampUtc8": "2026-12-11 23:28",
+    "relatedAddresses": [
+      {
+        "address": "1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
+        "label_cn": "7年前8千美元买入的BTC巨鲸"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 10.00000676
+  },
+  {
     "id": "BTC:a040b2fc22c8a8eaec5c51987cff923dfb95047e8dbb44a3abd68aa0367b1f6d:1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q",
     "level": "🟡 中",
     "severity": "medium",
