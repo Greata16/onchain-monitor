@@ -1,77 +1,49 @@
-/**
- * Optional alert push channels (Telegram, Feishu/Lark, Discord/Generic Webhook).
- * Silent no-op when environment variables are not configured.
- */
-
-async function postJson(url, payload) {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    throw new Error(`Webhook HTTP ${res.status}: ${body.slice(0, 200)}`);
-  }
+// Persist only channel names and public alert text, never credentials or endpoints.
+function channels(text) {
+  const env = process.env;
+  const routes = new Map();
+  if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID)
+    routes.set('telegram', ['https://api.telegram.org/bot'+env.TELEGRAM_BOT_TOKEN+'/sendMessage',
+      {chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview:true}]);
+  if (env.FEISHU_WEBHOOK_URL) routes.set('feishu',[env.FEISHU_WEBHOOK_URL,{msg_type:'text',content:{text}}]);
+  if (env.DISCORD_WEBHOOK_URL) routes.set('discord',[env.DISCORD_WEBHOOK_URL,{content:text.slice(0,1950),allowed_mentions:{parse:[]}}]);
+  if (env.WEBHOOK_URL) routes.set('generic',[env.WEBHOOK_URL,{text,timestamp:new Date().toISOString()}]);
+  return routes;
 }
 
-export async function pushMessage(text) {
-  const tasks = [];
-
-  const tgToken = process.env.TELEGRAM_BOT_TOKEN;
-  const tgChatId = process.env.TELEGRAM_CHAT_ID;
-  if (tgToken && tgChatId) {
-    tasks.push(
-      postJson(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
-        chat_id: tgChatId,
-        text,
-        disable_web_page_preview: true,
-      }).catch((err) => console.error('[Notifier] Telegram failed:', err.message))
-    );
-  }
-
-  const feishuUrl = process.env.FEISHU_WEBHOOK_URL;
-  if (feishuUrl) {
-    tasks.push(
-      postJson(feishuUrl, {
-        msg_type: 'text',
-        content: { text },
-      }).catch((err) => console.error('[Notifier] Feishu failed:', err.message))
-    );
-  }
-
-  const discordUrl = process.env.DISCORD_WEBHOOK_URL;
-  if (discordUrl) {
-    tasks.push(
-      postJson(discordUrl, {
-        content: text.slice(0, 1950),
-      }).catch((err) => console.error('[Notifier] Discord failed:', err.message))
-    );
-  }
-
-  const genericUrl = process.env.WEBHOOK_URL;
-  if (genericUrl) {
-    tasks.push(
-      postJson(genericUrl, {
-        text,
-        timestamp: new Date().toISOString(),
-      }).catch((err) => console.error('[Notifier] Generic webhook failed:', err.message))
-    );
-  }
-
-  if (tasks.length === 0) return { sent: 0 };
-  await Promise.all(tasks);
-  return { sent: tasks.length };
+export async function pushMessage(text, only) {
+  const routes = channels(text);
+  const requested = only ?? [...routes.keys()];
+  const failed = [];
+  await Promise.all(requested.map(async name => {
+    if (!routes.has(name)) { failed.push(name); return; }
+    const [url,body] = routes.get(name);
+    try {
+      const res = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
+      if (!res.ok) throw Error('HTTP '+res.status);
+      if (name==='telegram' && (await res.json()).ok!==true) throw Error('Rejected');
+      if (name==='feishu') {
+        const data=await res.json();
+        if ((data.code ?? data.StatusCode)!==0) throw Error('Rejected');
+      }
+    } catch {
+      console.warn('[Notification] delivery failed:',name);
+      failed.push(name);
+    }
+  }));
+  return {sent:requested.length-failed.length,failed};
 }
 
-export async function pushAlerts(alerts) {
-  // Section 6.5: 🟢 信息 goes to daily summary, do not spam individual push
-  const actionable = alerts.filter((a) => a.severity === 'high' || a.severity === 'medium');
-  let sentCount = 0;
-  for (const alert of actionable) {
-    const r = await pushMessage(alert.message);
-    if (r.sent > 0) sentCount += 1;
+export async function deliver(alerts, pending=[]) {
+  const jobs = [...pending,...alerts.filter(a=>['medium','high'].includes(a.severity))
+    .map(({id,message})=>({id,message}))];
+  const retry=[];
+  let sent=0;
+  for (const job of jobs) {
+    const result=await pushMessage(job.message,job.failed);
+    if (result.sent) sent++;
+    if (result.failed.length) retry.push({...job,failed:result.failed});
   }
-  return sentCount;
+  return {sent,retry};
 }

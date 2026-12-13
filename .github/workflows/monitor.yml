@@ -2,10 +2,11 @@ name: On-Chain Monitor & Dashboard Refresh
 
 on:
   schedule:
-    # Run every 15 minutes for multi-chain monitoring & BTC block scan
-    - cron: '*/15 * * * *'
-    # Daily summary at 20:00 UTC+8 (12:00 UTC)
-    - cron: '0 12 * * *'
+    # Auto-throttle BTC address reads to about ten minutes.
+    - cron: '*/5 * * * *'
+    # Block scanning has an independent cursor and concurrency group.
+    - cron: '2-59/10 * * * *'
+
   workflow_dispatch:
     inputs:
       scan_blocks:
@@ -21,11 +22,34 @@ permissions:
   contents: write
 
 concurrency:
-  group: onchain-monitor-run
+  group: onchain-${{ github.event.schedule == '2-59/10 * * * *' && 'blocks' || 'addresses' }}
   cancel-in-progress: false
 
 jobs:
+  scan-blocks:
+    if: github.event.schedule == '2-59/10 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/monitor.mjs --miner-only
+      - name: Save completed blocks
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/miner.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: advance complete BTC scan"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin main; then exit 0; fi
+          done
+          exit 1
   monitor-and-refresh:
+    if: github.event.schedule != '2-59/10 * * * *'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main
@@ -50,14 +74,16 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
         run: |
-          FLAGS="--scan-blocks"
-          if [ "${{ github.event.schedule }}" = "0 12 * * *" ] || [ "${{ github.event.inputs.daily_summary }}" = "true" ]; then
-            FLAGS="$FLAGS --daily-summary"
+          FLAGS=()
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            FLAGS+=(--auto-btc --auto-summary)
+          elif [ "${{ github.event.inputs.scan_blocks }}" = "true" ]; then
+            FLAGS+=(--scan-blocks)
           fi
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.scan_blocks }}" = "false" ]; then
-            FLAGS=""
+          if [ "${{ github.event.inputs.daily_summary }}" = "true" ]; then
+            FLAGS+=(--daily-summary)
           fi
-          node scripts/monitor.mjs $FLAGS
+          node scripts/monitor.mjs "${FLAGS[@]}"
 
       - name: Commit updated snapshot and alert state
         run: |
@@ -66,5 +92,8 @@ jobs:
           git add data/snapshot.json data/alerts.json data/state.json data/seen.json
           git diff --cached --quiet && echo "No data changes" && exit 0
           git commit -m "chore: refresh on-chain snapshot $(date -u +'%Y-%m-%d %H:%M UTC')"
-          git pull --rebase origin main || true
-          git push origin main
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin main; then exit 0; fi
+          done
+          exit 1

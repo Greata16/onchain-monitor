@@ -166,6 +166,11 @@ export function classifyCounterparty(chain, addr, labelFromApi, lookup) {
  * Evaluate a single address event against Section 3 & Section 6 rules.
  * Returns null if below threshold / ignored, or an alert candidate object.
  */
+export function eventKey(item, event) {
+  const pending = item.chain === 'BTC' && event.confirmed === false;
+  return [item.chain,event.txid,item.addressKey].join(':') + (pending ? ':pending' : '');
+}
+
 export function evaluateEvent(item, event, prices, lookup) {
   const {
     direction, // 'out' | 'in' | 'mint' | 'burn' | 'hl_position' | 'dormant_scan'
@@ -180,6 +185,8 @@ export function evaluateEvent(item, event, prices, lookup) {
     extraNote = '',
   } = event;
 
+  if (item.chain === 'ETH' && !confirmed) return null;
+  if (!(amount > 0) || !Number.isFinite(amount)) return null;
   const assetPrice =
     asset === 'BTC'
       ? prices.BTC
@@ -215,14 +222,14 @@ export function evaluateEvent(item, event, prices, lookup) {
         level = '🔴 高';
         headline = `${item.label_cn} 首次对外转出 ${formatNumber(amount, 2)} BTC`;
       }
-    } else if (direction === 'in' && !cp.isBinance && amount >= 1) {
+    } else if (direction === 'in' && !cp.isBinance) {
       level = '🔴 高';
       headline = `${item.label_cn} 收到非币安来源入金 ${formatNumber(amount, 2)} BTC`;
     }
   }
   // 2. Old Binance Cold Wallet 34xp4v...
   else if (item.address === '34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo') {
-    if (amount >= 0.01) {
+    if (amount > 0) {
       level = '🟡 中';
       headline = `币安旧冷钱包 34xp4v… ${direction === 'out' ? '转出' : '收到入金'} ${formatNumber(amount, 4)} BTC`;
     }
@@ -232,7 +239,7 @@ export function evaluateEvent(item, event, prices, lookup) {
     if (direction === 'out' && amount > 0) {
       level = '🔴 高';
       headline = `政府/执法钱包 ${item.label_cn} 转出 ${formatNumber(amount, 4)} ${asset}`;
-    } else if (direction === 'in' && amount >= 0.1) {
+    } else if (direction === 'in' && amount > 0) {
       level = '🟢 信息';
       headline = `政府/执法钱包 ${item.label_cn} 收到入金 ${formatNumber(amount, 4)} ${asset}`;
     }
@@ -262,7 +269,7 @@ export function evaluateEvent(item, event, prices, lookup) {
         headline = `${item.label_cn} 发生提现/转出 ${formatNumber(amount, 4)} ${asset}`;
       }
     } else if (addrLower === '0xa160cdab225685da1d56aa342ad8841c3b53f291') {
-      if (direction === 'out' && amount >= 5000) {
+      if (asset === 'ETH' && direction === 'out' && amount >= 5000) {
         level = '🔴 高';
         headline = `Tornado Cash 100 ETH 池大额流出 ${formatNumber(amount, 0)} ETH`;
       }
@@ -307,7 +314,7 @@ export function evaluateEvent(item, event, prices, lookup) {
       if (specialAnyOut && direction === 'out' && amount > 0) {
         level = '🟡 中';
         headline = `${item.label_cn}（只进不出）出现转出 ${formatNumber(amount, 2)} BTC`;
-      } else if (amount >= minBtc && (direction === 'out' || cp.isExchange || amount >= 500)) {
+      } else if (amount >= minBtc && (!item.suggested_alert_threshold.includes('任意转出') || direction === 'out')) {
         level = amount >= 5000 ? '🔴 高' : '🟡 中';
         headline = `${item.label_cn} ${direction === 'out' ? '转出' : '转入'} ${formatNumber(amount, 2)} BTC`;
       }
@@ -315,8 +322,8 @@ export function evaluateEvent(item, event, prices, lookup) {
       if (asset === 'ETH' && amount >= 5000) {
         level = '🟡 中';
         headline = `${item.label_cn} ${direction === 'out' ? '转出' : '转入'} ${formatNumber(amount, 0)} ETH`;
-      } else if ((asset === 'USDT' || asset === 'USDC') && amount >= 20_000_000) {
-        const minStable = item.suggested_alert_threshold.includes('5,000万') ? 50_000_000 : 20_000_000;
+      } else if ((asset === 'USDT' || asset === 'USDC') && amount >= 10_000_000) {
+        const minStable = item.suggested_alert_threshold.includes('5,000万') ? 50_000_000 : item.suggested_alert_threshold.includes('2,000万') ? 20_000_000 : 10_000_000;
         if (amount >= minStable) {
           level = '🟡 中';
           headline = `${item.label_cn} ${direction === 'out' ? '转出' : '转入'} ${formatNumber(amount / 1e6, 1)}M ${asset}`;
@@ -332,7 +339,7 @@ export function evaluateEvent(item, event, prices, lookup) {
     } else if (item.address === '1Ay8vMC7R1UbyCCZRVULMV7iQpHSAbguJP' && direction === 'out' && amount >= 500) {
       level = '🟡 中';
       headline = `Mr.100 神秘巨鲸转出 ${formatNumber(amount, 2)} BTC`;
-    } else if (item.address === '1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q' && direction === 'out' && amount >= 10) {
+    } else if (item.address === '1JaLcWmap1HnLMTpwWkG1f7Qg1RsQipf5Q' && direction === 'out' && cp.isExchange && amount >= 10) {
       level = '🟡 中';
       headline = `7年前买入BTC巨鲸转出 ${formatNumber(amount, 2)} BTC`;
     } else if (addrLower === '0x220866b1a2219f40e72f5c628b65d54268ca3a9d' && direction === 'out' && amount >= 500) {
@@ -353,10 +360,11 @@ export function evaluateEvent(item, event, prices, lookup) {
   if (!level) return null;
 
   if (item.chain === 'BTC' && !confirmed) {
+    if (level === '🔴 高') level = '🟡 中';
     headline = `【待确认/0-conf】${headline}`;
   }
 
-  const dedupKey = `${item.chain}:${txid}:${item.addressKey}`;
+  const dedupKey = eventKey(item, event);
   const sourceNote = item.sources[0] || '清单公开来源';
   const inferredText = item.isInferred ? '推断（无官方逐地址声明）' : '第三方公共标签/公开报道';
 
@@ -416,7 +424,7 @@ export function consolidateAlerts(alerts) {
   // Step 1: merge same chain+txid (multi-address hit)
   const byTx = new Map();
   for (const a of alerts) {
-    const txKey = a.txid ? `${a.chain}:${a.txid}` : a.id;
+    const txKey = a.txid ? `${a.chain}:${a.txid}:${a.confirmed!==false}` : a.id;
     if (!byTx.has(txKey)) {
       byTx.set(txKey, { ...a, relatedAddresses: [{ address: a.address, label_cn: a.label_cn }] });
     } else {
@@ -424,8 +432,7 @@ export function consolidateAlerts(alerts) {
       existing.relatedAddresses.push({ address: a.address, label_cn: a.label_cn });
       const rank = { high: 3, medium: 2, info: 1 };
       if (rank[a.severity] > rank[existing.severity]) {
-        existing.severity = a.severity;
-        existing.level = a.level;
+        Object.assign(existing, a, {relatedAddresses:existing.relatedAddresses});
       }
       const names = existing.relatedAddresses.map((r) => `${r.label_cn}(${shortAddr(r.address)})`).join('、');
       existing.headline = `${existing.headline}（涉及 ${existing.relatedAddresses.length} 个监控地址）`;
@@ -445,6 +452,9 @@ export function consolidateAlerts(alerts) {
     const t = new Date(item.timestamp).getTime();
     const match = merged.find(
       (m) =>
+        ['in','out','mint','burn'].includes(item.direction) &&
+        m.confirmed === item.confirmed &&
+        m.chain === item.chain &&
         m.addressKey === item.addressKey &&
         m.asset === item.asset &&
         m.direction === item.direction &&
@@ -453,6 +463,12 @@ export function consolidateAlerts(alerts) {
     if (!match) {
       merged.push({ ...item, mergedCount: 1, largestAmount: item.amount });
     } else {
+      const rank = {high:3,medium:2,info:1};
+      if (rank[item.severity] > rank[match.severity]) {
+        match.severity=item.severity;
+        match.level=item.level;
+        match.message=item.message;
+      }
       match.mergedCount = (match.mergedCount || 1) + 1;
       match.amount += item.amount;
       match.usdValue += item.usdValue;
@@ -461,7 +477,7 @@ export function consolidateAlerts(alerts) {
         match.txid = item.txid;
         match.explorerLink = item.explorerLink;
       }
-      match.headline = `${match.label_cn} 30分钟内共 ${match.mergedCount} 笔${match.direction === 'out' ? '转出' : '转入'}合计 ${formatNumber(match.amount, 2)} ${match.asset}`;
+      match.headline = `${match.confirmed===false?'【待确认】':''}${match.label_cn} 30分钟内共 ${match.mergedCount} 笔${({out:'转出',in:'转入',mint:'增发',burn:'销毁'})[match.direction]}合计 ${formatNumber(match.amount, 2)} ${match.asset}`;
       match.message = [`【${match.level}】${match.headline}`,
         `金额：${formatNumber(match.amount, 4)} ${match.asset}（≈ $${formatUsd(match.usdValue)}）`,
         `最大单笔：${formatNumber(match.largestAmount, 4)} ${match.asset}`,

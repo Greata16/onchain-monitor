@@ -19,7 +19,7 @@ import { loadWatchlist } from './csv-parser.mjs';
 import {
   USDT_CONTRACT,
   USDC_CONTRACT,
-  ZERO_ADDRESS,
+  eventKey,
   buildWatchlistLookup,
   consolidateAlerts,
   evaluateEvent,
@@ -30,7 +30,8 @@ import {
   addressExplorerUrl,
   arkmAddressUrl,
 } from './rules-engine.mjs';
-import { pushAlerts, pushMessage } from './notifier.mjs';
+import { pagesUntil, supplyEvents, rollingAlert } from './history.mjs';
+import { deliver, pushMessage } from './notifier.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -58,8 +59,8 @@ function readJsonSafe(filePath, fallback) {
   try {
     if (!fs.existsSync(filePath)) return fallback;
     return JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  } catch {
-    return fallback;
+  } catch (error) {
+    throw new Error("Unreadable state: "+filePath,{cause:error});
   }
 }
 
@@ -233,6 +234,7 @@ async function fetchBtcAddress(item, previous) {
   const { data: info, provider } = await btcGet(`/address/${item.address}`);
   await sleep(550); // Rule 5: mempool.space interval >= 0.5s
 
+  if(info?.chain_stats?.funded_txo_sum==null) throw Error('Missing BTC stats');
   const chainFunded = Number(info?.chain_stats?.funded_txo_sum || 0);
   const chainSpent = Number(info?.chain_stats?.spent_txo_sum || 0);
   const mempoolFunded = Number(info?.mempool_stats?.funded_txo_sum || 0);
@@ -250,10 +252,37 @@ async function fetchBtcAddress(item, previous) {
     await sleep(550);
     return data;
   }, tx => tx.txid, checkpoint, !previous, 25);
+  let btcWindow;
+  if(item.category==='交易所冷钱包') {
+    const cutoff=Date.now()-86400000;
+    const rows=[...confirmed];
+    if(!previous?.btcWindow) {
+      let before;
+      rows.length=0;
+      do {
+        const page=(await btcGet('/address/'+item.address+'/txs/chain'+(before?'/'+before:''))).data;
+        if(!Array.isArray(page)) throw Error('Bad BTC history');
+        rows.push(...page);
+        if(page.length<25 || page.at(-1).status.block_time*1000<cutoff) break;
+        const next=page.at(-1).txid;
+        if(!next || next===before) throw Error('Invalid BTC cursor');
+        before=next;
+        await sleep(550);
+      } while(true);
+    }
+    const entries=new Map(previous?.btcWindow?.entries ?? []);
+    for(const row of rows) {
+      const tx=summarizeBtcTx(row,item.address);
+      entries.set(tx.txid,[tx.timestampMs,Math.round(tx.amount*1e8)*(tx.direction==='out'?-1:1)]);
+    }
+    const active=[...entries].filter(([,entry])=>entry[0]>=cutoff);
+    btcWindow={entries:active,net:active.reduce((sum,[,entry])=>sum+entry[1],0)/1e8};
+  }
   const recentTxs = [...pending, ...confirmed].map(tx => summarizeBtcTx(tx, item.address));
   return {
     provider,
     balance: balanceBtc,
+    btcWindow,
     balanceAsset: 'BTC',
     mempoolDelta: mempoolDeltaBtc,
     txCount,
@@ -275,6 +304,7 @@ async function scanLatestBtcBlocks(prevScannedHeight, prices) {
 
   const { data: tipHeightRaw } = await btcGet('/blocks/tip/height');
   const tipHeight = Number(tipHeightRaw);
+  if(!Number.isSafeInteger(tipHeight) || tipHeight<1) throw Error("Invalid BTC tip");
   result.latestTipHeight = tipHeight;
   await sleep(550);
 
@@ -338,7 +368,37 @@ async function scanLatestBtcBlocks(prevScannedHeight, prices) {
 // ---------- ETH / Stablecoin Collector (Blockscout V2) ----------
 const BLOCKSCOUT_BASE = 'https://eth.blockscout.com/api/v2';
 
-async function fetchEthAddress(item) {
+async function ethRpc(method,params) {
+  let error;
+  for (const url of ['https://ethereum-rpc.publicnode.com','https://eth.drpc.org']) {
+    try {
+      const res=await fetchJsonWithRetry(url,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})},{retries:1,timeoutMs:9000});
+      if(res.result==null) throw Error(res.error?.message || 'Missing RPC result');
+      return res.result;
+    } catch(err) { error=err; }
+  }
+  throw error;
+}
+
+async function fetchEthAddress(item,previous,startedAt) {
+  const since=previous?.ethSince ? Date.parse(previous.ethSince)-1800000 :
+    previous?.updatedAt ? Date.parse(previous.updatedAt)-1800000 : startedAt;
+  if (!Number.isFinite(since)) throw Error('Invalid ETH checkpoint');
+  const readPage=async url=>{
+    await sleep(200);
+    return fetchJsonWithRetry(url,{}, {retries:2,timeoutMs:10000});
+  };
+  if (item.isStablecoinContract) {
+    let height=previous?.supplyHeight;
+    if (height==null && previous?.updatedAt) {
+      const head=await ethRpc('eth_getBlockByNumber',['finalized',false]);
+      const seconds=Number(BigInt(head.timestamp))-since/1000;
+      height=Math.max(0,Number(BigInt(head.number))-Math.max(1,Math.ceil(seconds/12)+1));
+    }
+    return {provider:'Ethereum RPC',balance:null,balanceAsset:'ETH',isContract:true,
+      ...await supplyEvents(item.addressKey,height,ethRpc)};
+  }
   const addrInfo = await fetchJsonWithRetry(
     `${BLOCKSCOUT_BASE}/addresses/${item.address}`,
     {},
@@ -346,6 +406,7 @@ async function fetchEthAddress(item) {
   );
   await sleep(180);
 
+  if (!addrInfo?.hash && addrInfo?.coin_balance==null) throw Error('Missing ETH address data');
   const balanceEth = Number(addrInfo?.coin_balance || 0) / 1e18;
   const publicTag =
     addrInfo?.name ||
@@ -356,74 +417,11 @@ async function fetchEthAddress(item) {
   let usdtBalance = null;
   let usdcBalance = null;
   let recentTxs = [];
-
-  // Hyperliquid accounts live on HyperCore; keep ETH check lightweight
-  if (item.isHyperliquid) {
-    return {
-      provider: 'eth.blockscout.com',
-      balance: balanceEth,
-      balanceAsset: 'ETH',
-      isContract,
-      publicTag,
-      usdtBalance: null,
-      usdcBalance: null,
-      txCount: null,
-      lastTxid: null,
-      lastActiveMs: null,
-      recentTxs: [],
-    };
-  }
-
-  // For USDT / USDC contracts: fetch token mint/burn transfers
-  if (item.isStablecoinContract) {
-    const symbol = item.addressKey === USDT_CONTRACT ? 'USDT' : 'USDC';
-    try {
-      const transfers = await fetchJsonWithRetry(
-        `${BLOCKSCOUT_BASE}/tokens/${item.address}/transfers`,
-        {},
-        { retries: 1, baseDelayMs: 500, timeoutMs: 9000 }
-      );
-      await sleep(180);
-      for (const tr of (transfers?.items || []).slice(0, 25)) {
-        const from = tr.from?.hash?.toLowerCase() || '';
-        const to = tr.to?.hash?.toLowerCase() || '';
-        const decimals = Number(tr.total?.decimals || 6);
-        const amount = Number(tr.total?.value || 0) / 10 ** decimals;
-        if (from === ZERO_ADDRESS || to === ZERO_ADDRESS) {
-          recentTxs.push({
-            txid: tr.tx_hash || tr.transaction_hash,
-            direction: from === ZERO_ADDRESS ? 'mint' : 'burn',
-            amount,
-            asset: symbol,
-            confirmed: true,
-            timestampMs: tr.timestamp ? Date.parse(tr.timestamp) : Date.now(),
-            counterpartyAddr: from === ZERO_ADDRESS ? to : from,
-            counterpartyTag: from === ZERO_ADDRESS ? tr.to?.name || '' : tr.from?.name || '',
-          });
-        }
-      }
-    } catch (err) {
-      console.warn(`[ETH] contract transfers failed for ${symbol}:`, err.message);
-    }
-
-    return {
-      provider: 'eth.blockscout.com',
-      balance: balanceEth,
-      balanceAsset: 'ETH',
-      isContract,
-      publicTag,
-      usdtBalance,
-      usdcBalance,
-      txCount: null,
-      lastTxid: recentTxs[0]?.txid || null,
-      lastActiveMs: recentTxs[0]?.timestampMs || null,
-      recentTxs: recentTxs.slice(0, 5),
-    };
-  }
+  let balanceWarning;
 
   // Fetch token balances for stablecoin/exchange addresses that hold large USDT/USDC
   const checkTokens =
-    item.category === '稳定币/托管' ||
+    item.category === '稳定币/托管' || item.category === '交易所冷钱包' || item.category === '巨鲸/聪明钱' ||
     item.label_cn.includes('USDT') ||
     item.label_cn.includes('热钱包') ||
     item.suggested_alert_threshold.includes('USDT') ||
@@ -437,9 +435,12 @@ async function fetchEthAddress(item) {
         { retries: 1, baseDelayMs: 500, timeoutMs: 8000 }
       );
       await sleep(180);
+      if(!Array.isArray(tokenBalances)) throw Error('Invalid balances');
+      usdtBalance=0;
+      usdcBalance=0;
       if (Array.isArray(tokenBalances)) {
         for (const tb of tokenBalances) {
-          const tokenAddr = tb.token?.address?.toLowerCase();
+          const tokenAddr = (tb.token?.address_hash || tb.token?.address)?.toLowerCase();
           const dec = Number(tb.token?.decimals || 6);
           if (tokenAddr === USDT_CONTRACT) {
             usdtBalance = Number(tb.value || 0) / 10 ** dec;
@@ -449,19 +450,16 @@ async function fetchEthAddress(item) {
         }
       }
     } catch (err) {
+      balanceWarning="Token balances unavailable";
       console.warn(`[ETH] token-balances failed for ${shortAddr(item.address)}:`, err.message);
     }
   }
 
   // Recent ETH native transactions
-  try {
-    const txsResp = await fetchJsonWithRetry(
-      `${BLOCKSCOUT_BASE}/addresses/${item.address}/transactions`,
-      {},
-      { retries: 1, baseDelayMs: 500, timeoutMs: 8000 }
-    );
-    await sleep(180);
-    for (const tx of (txsResp?.items || []).slice(0, 5)) {
+  {
+    const txs=await pagesUntil(BLOCKSCOUT_BASE+'/addresses/'+item.address+'/transactions',since,readPage);
+    for (const tx of txs) {
+      if (tx.status !== 'ok' && !(tx.status == null && tx.result==='success')) continue;
       const valEth = Number(tx.value || 0) / 1e18;
       if (valEth <= 0) continue;
       const from = tx.from?.hash?.toLowerCase() || '';
@@ -478,22 +476,17 @@ async function fetchEthAddress(item) {
         counterpartyTag: direction === 'out' ? tx.to?.name || '' : tx.from?.name || '',
       });
     }
-  } catch (err) {
-    console.warn(`[ETH] transactions failed for ${shortAddr(item.address)}:`, err.message);
   }
 
   // Recent ERC-20 transfers (for stablecoins & stETH)
   if (checkTokens || item.suggested_alert_threshold.includes('stETH')) {
-    try {
-      const trResp = await fetchJsonWithRetry(
-        `${BLOCKSCOUT_BASE}/addresses/${item.address}/token-transfers?type=ERC-20`,
-        {},
-        { retries: 2, baseDelayMs: 600 }
-      );
-      await sleep(220);
-      for (const tr of (trResp?.items || []).slice(0, 6)) {
+    {
+      const transfers=await pagesUntil(BLOCKSCOUT_BASE+'/addresses/'+item.address+'/token-transfers?type=ERC-20',since,readPage);
+      for (const tr of transfers) {
         const sym = tr.token?.symbol || '';
-        if (!['USDT', 'USDC', 'stETH', 'wstETH'].includes(sym)) continue;
+        const contracts={USDT:USDT_CONTRACT,USDC:USDC_CONTRACT,stETH:'0xae7ab96520de3a18e5e111b5eaab095312d7fe84'};
+        const contract=(tr.token?.address_hash || tr.token?.address || '').toLowerCase();
+        if (!contracts[sym] || contracts[sym]!==contract) continue;
         const dec = Number(tr.total?.decimals || tr.token?.decimals || 6);
         const amount = Number(tr.total?.value || 0) / 10 ** dec;
         const from = tr.from?.hash?.toLowerCase() || '';
@@ -510,8 +503,6 @@ async function fetchEthAddress(item) {
           counterpartyTag: direction === 'out' ? tr.to?.name || '' : tr.from?.name || '',
         });
       }
-    } catch (err) {
-      console.warn(`[ETH] token-transfers failed for ${shortAddr(item.address)}:`, err.message);
     }
   }
 
@@ -528,7 +519,8 @@ async function fetchEthAddress(item) {
     txCount: null,
     lastTxid: recentTxs[0]?.txid || null,
     lastActiveMs: recentTxs[0]?.timestampMs || null,
-    recentTxs: recentTxs.slice(0, 6),
+    recentTxs,
+    ethSince:new Date(startedAt).toISOString(),balanceWarning,
   };
 }
 
@@ -575,6 +567,7 @@ async function fetchHyperliquidAccount(address) {
     console.warn(`[Hyperliquid] userFills failed for ${shortAddr(address)}:`, err.message);
   }
 
+  if (state?.marginSummary?.totalNtlPos==null) throw Error('Missing Hyperliquid positions');
   const accountValue = Number(state?.marginSummary?.accountValue || 0);
   const totalNtlPos = Number(state?.marginSummary?.totalNtlPos || 0);
   const withdrawable = Number(state?.withdrawable || 0);
@@ -668,6 +661,21 @@ async function main() {
     sourceAlertedAt: {},
     lastScannedBlockHeight: null,
   });
+  const workerFile=path.join(DATA_DIR,'miner.json');
+  const worker=readJsonSafe(workerFile,{});
+  if (args.includes('--miner-only')) {
+    const cursor=Math.max(worker.height || 0,prevState.lastScannedBlockHeight || 0) || null;
+    const batch=await scanLatestBtcBlocks(cursor,{BTC:0});
+    const height=batch.scannedBlocks.at(-1)?.height ?? cursor;
+    if (height==null || height===cursor) return;
+    const unconsumed=(worker.batches || []).filter(b=>b.scannedBlocks.at(-1).height>(prevState.lastScannedBlockHeight ?? -1));
+    writeJson(workerFile,{height,batches:[...unconsumed,batch]});
+    console.log('Miner scan complete through',height,'tip',batch.latestTipHeight);
+    return;
+  }
+  const today=formatUtc8(startedAt).slice(0,10);
+  const sendSummary=DAILY_SUMMARY || (args.includes('--auto-summary') &&
+    formatUtc8(startedAt).slice(11,16)>='20:00' && prevState.lastSummary!==today);
   const seen = readJsonSafe(SEEN_PATH, {});
   const existingAlerts = readJsonSafe(ALERTS_PATH, []);
 
@@ -686,6 +694,16 @@ async function main() {
   };
 
   const rawNewAlerts = [];
+  // Migrate 0-conf entries recorded by the old shared pending/confirmed key.
+  if(!prevState.separateConfirmations) {
+    for(const [key,record] of Object.entries(prevState.addresses || {})) {
+      for(const tx of record.recentTxs || []) {
+        if(tx.asset!=='BTC' || tx.confirmed!==false) continue;
+        const id='BTC:'+tx.txid+':'+key;
+        if(seen[id]) { seen[id+':pending']=seen[id]; delete seen[id]; }
+      }
+    }
+  }
   const nextAddressesState = { ...(prevState.addresses || {}) };
 
   const fetchedByKey = new Map();
@@ -700,13 +718,23 @@ async function main() {
         sourceHealth.btc.success += 1;
         sourceHealth.btc.provider = chainData.provider;
       } else if (item.chain === 'ETH') {
-        chainData = await fetchEthAddress(item);
-        sourceHealth.eth.success += 1;
+        try {
+          chainData = await fetchEthAddress(item,prevState.addresses?.[item.addressKey],startedAt);
+        } catch(error) {
+          if (!item.isHyperliquid) throw error;
+          fetchError=error.message;
+          sourceHealth.eth.errors++;
+        }
+        if (chainData?.balanceWarning) {
+          fetchError=chainData.balanceWarning;
+          sourceHealth.eth.errors++;
+        } else if(chainData) sourceHealth.eth.success += 1;
         if (item.isHyperliquid) {
           try {
             hlData = await fetchHyperliquidAccount(item.address);
             sourceHealth.hyperliquid.success += 1;
           } catch (hlErr) {
+            fetchError='Hyperliquid unavailable';
             sourceHealth.hyperliquid.errors += 1;
             console.warn(`[Hyperliquid] ${shortAddr(item.address)} failed:`, hlErr.message);
           }
@@ -727,6 +755,9 @@ async function main() {
   }
 
   // Run independent chains in parallel while respecting per-provider rate limits
+  if(args.includes('--auto-btc') && Date.now()-Date.parse(prevState.lastBtcRun || 0)<570000 && prevState.lastBtcRun) {
+    ENABLED_CHAINS.delete('BTC');
+  }
   const btcItems = watchlist.filter((i) => i.chain === 'BTC' && ENABLED_CHAINS.has('BTC'));
   const ethItems = watchlist.filter((i) => i.chain === 'ETH' && ENABLED_CHAINS.has('ETH'));
   const solItems = watchlist.filter((i) => i.chain === 'SOL' && ENABLED_CHAINS.has('SOL'));
@@ -766,10 +797,15 @@ async function main() {
 
   await Promise.all([runBtc(), runEth(), runSol()]);
 
+  const oldRecords=new Map((readJsonSafe(SNAPSHOT_PATH,{}).addresses || []).map(r=>[r.addressKey,r]));
   const results = [];
   for (const item of watchlist) {
     if (!ENABLED_CHAINS.has(item.chain)) {
       const prev = prevState.addresses?.[item.addressKey];
+      if(oldRecords.has(item.addressKey)){
+        results.push({...oldRecords.get(item.addressKey),cached:true});
+        continue;
+      }
       results.push({
         ...item,
         status: 'skipped',
@@ -806,12 +842,12 @@ async function main() {
     }
 
     // Evaluate new events ONLY after baseline is initialized (Rule 4)
-    if (!isBaselineRun && chainData && prevAddr) {
+    if (!isBaselineRun && (chainData || hlData) && prevAddr?.updatedAt) {
       // 1) Check new transactions
-      const prevTxid = prevAddr.lastTxid;
-      for (const tx of chainData.recentTxs || []) {
-        if (item.chain === 'ETH' && tx.txid === prevTxid) break;
-        const dedupKey = `${item.chain}:${tx.txid}:${item.addressKey}`;
+
+      for (const tx of chainData?.recentTxs || []) {
+        if (!tx.txid) continue;
+        const dedupKey = eventKey(item,tx);
         if (seen[dedupKey]) continue;
 
         const candidate = evaluateEvent(item, tx, prices, lookup);
@@ -902,18 +938,26 @@ async function main() {
 
     if (item.addressKey === '0xa160cdab225685da1d56aa342ad8841c3b53f291') {
       try {
-        record.poolWindow = await poolWindow(item.address, async (method, params) => {
-          const res = await fetchJsonWithRetry('https://ethereum-rpc.publicnode.com', {
-            method: 'POST', headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({jsonrpc: '2.0', id: 1, method, params})
-          });
-          if (res.result == null) throw new Error(res.error?.message || 'Missing RPC result');
-          return res.result;
-        });
-      } catch (error) { console.warn('[ETH] Pool window unavailable:', error.message); }
+        record.poolWindow = await poolWindow(item.address,ethRpc);
+      } catch (error) {
+        record.status='error';
+        record.error='Pool window: '+error.message;
+        sourceHealth.eth.errors++;
+      }
+    }
+    let band=prevAddr?.windowBand;
+    if(record.poolWindow || chainData?.btcWindow) {
+      const value=record.poolWindow?.netOutEth ?? chainData.btcWindow.net;
+      const result=rollingAlert(item,value,band,prices,record.poolWindow?.endTime ?? startedAt);
+      band=result.band;
+      if(result.alert && prevAddr?.updatedAt && !isBaselineRun) rawNewAlerts.push(result.alert);
     }
     results.push(record);
     nextAddressesState[item.addressKey] = {
+      windowBand:band,
+      btcWindow:chainData?.btcWindow ?? prevAddr?.btcWindow,
+      ethSince:chainData?.ethSince ?? prevAddr?.ethSince ?? prevAddr?.updatedAt,
+      supplyHeight:chainData?.supplyHeight ?? prevAddr?.supplyHeight,
       balance: record.balance,
       usdtBalance: record.usdtBalance,
       usdcBalance: record.usdcBalance,
@@ -927,7 +971,7 @@ async function main() {
       isContract: record.isContract,
       recentTxs: record.recentTxs,
       hyperliquid: record.hyperliquid,
-      updatedAt: new Date().toISOString(),
+      updatedAt: chainData ? new Date().toISOString() : prevAddr?.updatedAt,
     };
   }
 
@@ -942,12 +986,20 @@ async function main() {
     note: '启用 --scan-blocks 时逐块扫描 2009–2010 年 P2PK 区块奖励输入（不直接判定为中本聪）。',
   };
 
-  if (SCAN_BLOCKS && ENABLED_CHAINS.has('BTC')) {
+  const batches=(worker.batches || []).filter(b=>b.scannedBlocks.at(-1).height>(completedHeight ?? -1));
+  if (batches.length || (SCAN_BLOCKS && ENABLED_CHAINS.has('BTC'))) {
     try {
       console.log('[BTC Scan] Scanning latest block(s) for P2PK / early miner inputs...');
       const previousHeight = prevState.completeBlockScan || completedHeight == null
         ? completedHeight : completedHeight - 1;
-      earlyMinerScan = await scanLatestBtcBlocks(previousHeight, prices);
+      if (batches.length) {
+        earlyMinerScan={
+          ...batches.at(-1),
+          scannedBlocks:batches.flatMap(b=>b.scannedBlocks),
+          minerNewAddresses:batches.flatMap(b=>b.minerNewAddresses),
+          p2pkHits:batches.flatMap(b=>b.p2pkHits).map(h=>({...h,usdValue:Math.round(h.btcAmount*prices.BTC)}))
+        };
+      } else earlyMinerScan = await scanLatestBtcBlocks(previousHeight, prices);
       completedHeight = earlyMinerScan.scannedBlocks.at(-1)?.height ?? previousHeight;
       completeBlockScan = true;
       const totalP2pkBtc = earlyMinerScan.p2pkHits.reduce((s, h) => s + h.btcAmount, 0);
@@ -998,23 +1050,25 @@ async function main() {
   }
 
   // Finalize source health & Section 6.8 (3 consecutive failures -> alert once per 6h)
-  sourceHealth.btc.ok = sourceHealth.btc.errors === 0 || sourceHealth.btc.success > 0;
-  sourceHealth.eth.ok = sourceHealth.eth.errors === 0 || sourceHealth.eth.success > 0;
-  sourceHealth.hyperliquid.ok = sourceHealth.hyperliquid.errors === 0 || sourceHealth.hyperliquid.success > 0;
-  sourceHealth.sol.ok = sourceHealth.sol.errors === 0 || sourceHealth.sol.success > 0;
+  sourceHealth.btc.ok = sourceHealth.btc.errors === 0;
+  sourceHealth.eth.ok = sourceHealth.eth.errors === 0;
+  sourceHealth.hyperliquid.ok = sourceHealth.hyperliquid.errors === 0;
+  sourceHealth.sol.ok = sourceHealth.sol.errors === 0;
 
+  if (!btcItems.length) sourceHealth.btc={...readJsonSafe(SNAPSHOT_PATH,{}).sourceHealth?.btc,cached:true};
   const nextSourceFailures = { ...(prevState.sourceFailures || {}) };
   const nextSourceAlertedAt = { ...(prevState.sourceAlertedAt || {}) };
 
   for (const [src, info] of Object.entries(sourceHealth)) {
+    if(src==='btc' && !btcItems.length) continue;
     if (!info.ok) {
       nextSourceFailures[src] = (nextSourceFailures[src] || 0) + 1;
       const lastAlerted = nextSourceAlertedAt[src] || 0;
       if (nextSourceFailures[src] >= 3 && Date.now() - lastAlerted >= 6 * 3600 * 1000) {
-        await pushMessage(
+        const delivery = await pushMessage(
           `【🟡 中】数据源故障告警：${src}（${info.provider}）已连续失败 ${nextSourceFailures[src]} 次\n时间：${formatUtc8()}（UTC+8）`
         );
-        nextSourceAlertedAt[src] = Date.now();
+        if (delivery.sent) nextSourceAlertedAt[src] = Date.now();
       }
     } else {
       nextSourceFailures[src] = 0;
@@ -1022,14 +1076,20 @@ async function main() {
   }
 
   // Consolidate new alerts (Section 6.2 & 6.3)
+  const prior = prevState.mergeBuffer || [];
   const consolidatedNewAlerts = consolidateAlerts(rawNewAlerts);
-  const allAlerts = [...consolidatedNewAlerts, ...existingAlerts].slice(0, 500);
-
-  // Push actionable alerts if webhook/TG configured
-  if (consolidatedNewAlerts.length > 0) {
-    const sent = await pushAlerts(consolidatedNewAlerts);
-    console.log(`[Alerts] ${consolidatedNewAlerts.length} new alert(s), pushed ${sent}.`);
-  }
+  const merged = consolidateAlerts([...rawNewAlerts,...prior]);
+  const replaced = new Set(consolidateAlerts(prior).map(a=>a.id));
+  const allAlerts = [...merged,...existingAlerts.filter(a=>!replaced.has(a.id))]
+    .sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp)).slice(0,500);
+  // Keep all members of an active group, even when its earliest member ages out.
+  const mergeBuffer=[...rawNewAlerts,...prior].filter(a=>merged.some(m=>
+    Date.parse(m.timestamp)>=startedAt-1800000 && (a.id===m.id ||
+      (a.txid && a.txid===m.txid) || (a.addressKey===m.addressKey && a.asset===m.asset &&
+       a.direction===m.direction && Math.abs(Date.parse(a.timestamp)-Date.parse(m.timestamp))<=1800000))));
+  // Existing groups update the dashboard, but only fresh events enter delivery.
+  const delivery = await deliver(consolidatedNewAlerts,prevState.pendingDeliveries);
+  console.log('[Alerts] sent',delivery.sent,'retry',delivery.retry.length);
 
   // Compute summary metrics for Dashboard
   const binanceNewWallets = results.filter((r) => r.isBinanceNewCold);
@@ -1086,7 +1146,12 @@ async function main() {
   writeJson(SEEN_PATH, seen);
   writeJson(STATE_PATH, {
     initialized: true,
+    separateConfirmations:true,
+    lastSummary:sendSummary ? today : prevState.lastSummary,
+    pendingDeliveries:delivery.retry,
+    mergeBuffer,
     lastRunAt: new Date().toISOString(),
+    lastBtcRun:btcItems.length ? new Date(startedAt).toISOString() : prevState.lastBtcRun,
     lastScannedBlockHeight: completedHeight,
     completeBlockScan,
     sourceFailures: nextSourceFailures,
@@ -1095,8 +1160,8 @@ async function main() {
   });
 
   // Optional Section 6.7 daily summary at 20:00 UTC+8
-  if (DAILY_SUMMARY) {
-    const todayPrefix = formatUtc8().slice(0, 10);
+  if (sendSummary) {
+    const todayPrefix = today;
     const todayAlerts = allAlerts.filter((a) => (a.timestampUtc8 || '').startsWith(todayPrefix));
     const maxAlert = todayAlerts.reduce(
       (best, cur) => (!best || (cur.usdValue || 0) > (best.usdValue || 0) ? cur : best),
@@ -1112,7 +1177,12 @@ async function main() {
             `币安新冷钱包1–8（推断）合计：${formatNumber(binanceNewTotalBtc, 2)} BTC`,
             `清单健康检查：${snapshot.meta.healthyAddresses}/${snapshot.meta.totalAddresses} 正常`,
           ].join('\n');
-    await pushMessage(summaryText);
+    const summary=await pushMessage(summaryText);
+    if(summary.failed.length) {
+      const saved=readJsonSafe(STATE_PATH,{});
+      saved.pendingDeliveries.push({id:'daily:'+todayPrefix,message:summaryText,failed:summary.failed});
+      writeJson(STATE_PATH,saved);
+    }
     console.log('[Daily Summary]\n' + summaryText);
   }
 
