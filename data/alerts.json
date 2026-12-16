@@ -1,5 +1,67 @@
 [
   {
+    "id": "ETH:window:0xa160cdab225685da1d56aa342ad8841c3b53f291:1797458903000",
+    "chain": "ETH",
+    "asset": "ETH",
+    "address": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+    "addressKey": "0xa160cdab225685da1d56aa342ad8841c3b53f291",
+    "label_cn": "Tornado Cash 100 ETH 池",
+    "category": "黑客/被盗",
+    "amount": 5400,
+    "usdValue": 7296912,
+    "timestamp": "2026-12-16T22:08:23.000Z",
+    "timestampUtc8": "2026-12-17 06:08",
+    "direction": "window",
+    "confirmed": true,
+    "severity": "high",
+    "level": "🔴 高",
+    "headline": "Tornado Cash 100 ETH 池 24 小时净流出 5400 ETH",
+    "explorerLink": "https://etherscan.io/address/0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+    "message": "【🔴 高】Tornado Cash 100 ETH 池 24 小时净流出 5400 ETH\n时间：2026-12-17 06:08 (UTC+8)\n地址：0xA160cdAB225685dA1d56aa342Ad8841c3b53f291\n链上查看：https://etherscan.io/address/0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+    "relatedAddresses": [
+      {
+        "address": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+        "label_cn": "Tornado Cash 100 ETH 池"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 5400
+  },
+  {
+    "id": "ETH:0xc983e228359c23dab56746a3b61aebfe231dc3eb830791b28d21c4eeebb58e21:0xa32c68d367690aa1e2d18a1e43a5f1a491ac604b",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "ETH",
+    "address": "0xA32C68d367690aA1e2D18a1E43a5f1A491aC604B",
+    "addressKey": "0xa32c68d367690aa1e2d18a1e43a5f1a491ac604b",
+    "label_cn": "Lido联创 Lomashuk 关联钱包",
+    "category": "巨鲸/聪明钱",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 3500000,
+    "asset": "USDC",
+    "usdValue": 3500000,
+    "counterparty": "GnosisSafeProxy",
+    "counterpartyAddr": "0xd2930c5e03543b4a7dc06c48acb12245eb2edeac",
+    "why_watch": "12/3 通过 Wintermute 等卖出3.6万 stETH（约5,900万美元）；早期以太坊投资者",
+    "txid": "0xc983e228359c23dab56746a3b61aebfe231dc3eb830791b28d21c4eeebb58e21",
+    "confirmed": true,
+    "explorerLink": "https://etherscan.io/tx/0xc983e228359c23dab56746a3b61aebfe231dc3eb830791b28d21c4eeebb58e21",
+    "arkmLink": "https://arkm.com/explorer/address/0xA32C68d367690aA1e2D18a1E43a5f1A491aC604B",
+    "headline": "Lido联创 Lomashuk 关联钱包 转出 $3.50M USDC",
+    "message": "【🟡 中】Lido联创 Lomashuk 关联钱包 转出 $3.50M USDC\n时间：2026-12-17 06:05（UTC+8）\n链：ETH\n地址标签：Lido联创 Lomashuk 关联钱包（0xA32C…604B）\n金额：3,500,000 USDC（≈ $3.50M）\n去向/来源：GnosisSafeProxy\n为什么重要：12/3 通过 Wintermute 等卖出3.6万 stETH（约5,900万美元）；早期以太坊投资者\n链上查看：https://etherscan.io/tx/0xc983e228359c23dab56746a3b61aebfe231dc3eb830791b28d21c4eeebb58e21\nArkham：https://arkm.com/explorer/address/0xA32C68d367690aA1e2D18a1E43a5f1A491aC604B\n（备注：标签来自 https://x.com/i/status/2128674555548086545，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-16T22:05:59.000Z",
+    "timestampUtc8": "2026-12-17 06:05",
+    "relatedAddresses": [
+      {
+        "address": "0xA32C68d367690aA1e2D18a1E43a5f1A491aC604B",
+        "label_cn": "Lido联创 Lomashuk 关联钱包"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 3500000
+  },
+  {
     "id": "BTC:a43cf14acebfc21fe8221214f73779b10872091408721879faa16b0227816679:bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
     "level": "🟡 中",
     "severity": "medium",
