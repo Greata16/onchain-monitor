@@ -1,28 +1,28 @@
 {
-  "height": 979287,
+  "height": 979290,
   "batches": [
     {
       "scannedBlocks": [
         {
-          "height": 979285,
-          "hash": "000000000000000000011a5a50bcadce03ad63c9e483e8db69fac376c2f84266",
+          "height": 979288,
+          "hash": "000000000000000000011a0027bf4ad27f8c0744630b7628f28a6e05837187b7",
           "p2pkTxs": 0,
           "p2pkBtc": 0
         },
         {
-          "height": 979286,
-          "hash": "0000000000000000000040e1cb6bd74f6c1edb2badfc877af1ce6e89725979da",
+          "height": 979289,
+          "hash": "00000000000000000000bd8b53e4cea965409a1a878367452d7cdcd855499959",
           "p2pkTxs": 0,
           "p2pkBtc": 0
         },
         {
-          "height": 979287,
-          "hash": "00000000000000000000f82f4e953e4a4d9864a3ad43df91e2969ff96dda27a4",
+          "height": 979290,
+          "hash": "000000000000000000012796f8b74abb9bef4bec8eb0739332b75a2501a15ac5",
           "p2pkTxs": 0,
           "p2pkBtc": 0
         }
       ],
-      "latestTipHeight": 980360,
+      "latestTipHeight": 980424,
       "p2pkHits": [],
       "minerNewAddresses": [],
       "note": "仅标注“2009–2010年区块奖励 / P2PK输入”，绝不直接判定为中本聪。"
