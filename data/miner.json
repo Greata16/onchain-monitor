@@ -1,32 +1,6 @@
 {
-  "height": 979299,
+  "height": 979302,
   "batches": [
-    {
-      "scannedBlocks": [
-        {
-          "height": 979294,
-          "hash": "000000000000000000015a7c1531a8ded3b726591704cd3c56fae3c166425ef9",
-          "p2pkTxs": 0,
-          "p2pkBtc": 0
-        },
-        {
-          "height": 979295,
-          "hash": "00000000000000000001c31d7a6ea8883277523328996f4f558021671f8ba176",
-          "p2pkTxs": 0,
-          "p2pkBtc": 0
-        },
-        {
-          "height": 979296,
-          "hash": "000000000000000000014b7115dddfa0089afd628162076bb9856eaa9fbf8643",
-          "p2pkTxs": 0,
-          "p2pkBtc": 0
-        }
-      ],
-      "latestTipHeight": 980502,
-      "p2pkHits": [],
-      "minerNewAddresses": [],
-      "note": "仅标注“2009–2010年区块奖励 / P2PK输入”，绝不直接判定为中本聪。"
-    },
     {
       "scannedBlocks": [
         {
@@ -67,6 +41,51 @@
           "address": "bc1qdanf29y3thn7y8a2sdp5d2ew0a80q2lgdr0n8e",
           "blockHeight": 979299,
           "txid": "53783df657360d1fd67893eebc06402230c09977142bc1989d490c3d9c1fc002",
+          "btcAmount": 0.0001
+        }
+      ],
+      "note": "仅标注“2009–2010年区块奖励 / P2PK输入”，绝不直接判定为中本聪。"
+    },
+    {
+      "scannedBlocks": [
+        {
+          "height": 979300,
+          "hash": "00000000000000000001b06f4f2e6aaaa6b70f6e434efcd68090515d333cbc9e",
+          "p2pkTxs": 1,
+          "p2pkBtc": 0.0001
+        },
+        {
+          "height": 979301,
+          "hash": "00000000000000000000c304d2e8765f4d322fb75c5bf52c7af8c860512c7b9c",
+          "p2pkTxs": 0,
+          "p2pkBtc": 0
+        },
+        {
+          "height": 979302,
+          "hash": "00000000000000000000fb2894b89bbcf37d6446258857eadd3d8695c279498b",
+          "p2pkTxs": 0,
+          "p2pkBtc": 0
+        }
+      ],
+      "latestTipHeight": 980558,
+      "p2pkHits": [
+        {
+          "blockHeight": 979300,
+          "txid": "ed1d0c6755733ead3b70f3315962a949b799dcd2b37a80b7a936ff613c4a6e48",
+          "btcAmount": 0.0001,
+          "usdValue": 0,
+          "inputCount": 1,
+          "outputAddresses": [
+            "bc1q4putu0jyfumremwc96uc7mkmjut4gwde372vdd"
+          ],
+          "explorerLink": "https://mempool.space/tx/ed1d0c6755733ead3b70f3315962a949b799dcd2b37a80b7a936ff613c4a6e48"
+        }
+      ],
+      "minerNewAddresses": [
+        {
+          "address": "bc1q4putu0jyfumremwc96uc7mkmjut4gwde372vdd",
+          "blockHeight": 979300,
+          "txid": "ed1d0c6755733ead3b70f3315962a949b799dcd2b37a80b7a936ff613c4a6e48",
           "btcAmount": 0.0001
         }
       ],
