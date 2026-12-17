@@ -1,5 +1,73 @@
 [
   {
+    "id": "BTC:47fa03d6a23ae8a0c969397134302fff4c852003d27ec6889f3aaa35b4ba4f28:bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+    "addressKey": "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+    "label_cn": "Crypto.com 冷钱包",
+    "category": "交易所冷钱包",
+    "isInferred": false,
+    "direction": "in",
+    "amount": 568.56788743,
+    "asset": "BTC",
+    "usdValue": 25710640,
+    "counterparty": "未知地址（3CWX6E…WQrQ）",
+    "counterpartyAddr": "3CWX6EG46wwaXCRQe8rmudBkEXvt3LWQrQ",
+    "why_watch": "约2.47万BTC",
+    "txid": "47fa03d6a23ae8a0c969397134302fff4c852003d27ec6889f3aaa35b4ba4f28",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/47fa03d6a23ae8a0c969397134302fff4c852003d27ec6889f3aaa35b4ba4f28",
+    "arkmLink": "https://arkm.com/explorer/address/bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+    "headline": "Crypto.com 冷钱包 转入 568.57 BTC",
+    "message": "【🟡 中】Crypto.com 冷钱包 转入 568.57 BTC\n时间：2026-12-17 15:38（UTC+8）\n链：BTC\n地址标签：Crypto.com 冷钱包（bc1qr4…k7a9）\n金额：568.5679 BTC（≈ $25.71M）\n去向/来源：未知地址（3CWX6E…WQrQ）\n为什么重要：约2.47万BTC\n链上查看：https://mempool.space/tx/47fa03d6a23ae8a0c969397134302fff4c852003d27ec6889f3aaa35b4ba4f28\nArkham：https://arkm.com/explorer/address/bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-17T07:38:46.000Z",
+    "timestampUtc8": "2026-12-17 15:38",
+    "relatedAddresses": [
+      {
+        "address": "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+        "label_cn": "Crypto.com 冷钱包"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 568.56788743
+  },
+  {
+    "id": "ETH:0x615d40d78aa3c903d8a89674f4cbb8d591134dfad2473f72c8eafead098df940:0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "ETH",
+    "address": "0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+    "addressKey": "0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+    "label_cn": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)",
+    "category": "稳定币/托管",
+    "isInferred": false,
+    "direction": "in",
+    "amount": 167000000,
+    "asset": "USDT",
+    "usdValue": 167000000,
+    "counterparty": "未知地址（0x7713…35ec）",
+    "counterpartyAddr": "0x77134cbc06cb00b66f4c7e623d5fdbf6777635ec",
+    "why_watch": "约28.8亿USDT；USDT 增发/销毁的核心地址",
+    "txid": "0x615d40d78aa3c903d8a89674f4cbb8d591134dfad2473f72c8eafead098df940",
+    "confirmed": true,
+    "explorerLink": "https://etherscan.io/tx/0x615d40d78aa3c903d8a89674f4cbb8d591134dfad2473f72c8eafead098df940",
+    "arkmLink": "https://arkm.com/explorer/address/0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+    "headline": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注) 转入 1.67 亿 USDT",
+    "message": "【🟡 中】Tether Treasury / Bitfinex 冷钱包 (Blockscout标注) 转入 1.67 亿 USDT\n时间：2026-12-17 11:33（UTC+8）\n链：ETH\n地址标签：Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)（0x5754…B949）\n金额：167,000,000 USDT（≈ $167.00M）\n去向/来源：未知地址（0x7713…35ec）\n为什么重要：约28.8亿USDT；USDT 增发/销毁的核心地址\n链上查看：https://etherscan.io/tx/0x615d40d78aa3c903d8a89674f4cbb8d591134dfad2473f72c8eafead098df940\nArkham：https://arkm.com/explorer/address/0x5754284f345afc66a98fbB0a0Afe71e0F007B949\n（备注：标签来自 https://eth.blockscout.com/api/v2/tokens/0xdAC17F958D2ee523a2206206994597C13D831ec7/holders，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-17T03:33:59.000Z",
+    "timestampUtc8": "2026-12-17 11:33",
+    "relatedAddresses": [
+      {
+        "address": "0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+        "label_cn": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 167000000
+  },
+  {
     "id": "ETH:window:0xa160cdab225685da1d56aa342ad8841c3b53f291:1797458903000",
     "chain": "ETH",
     "asset": "ETH",
