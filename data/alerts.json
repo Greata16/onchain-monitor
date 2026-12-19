@@ -1,5 +1,73 @@
 [
   {
+    "id": "ETH:0x94f6964ebcbd82e19670044b4656a2020431003457b0a1b338bf41a17bb15ccc:0xde8d9e530b0528ffa7b1190f862536c055dd9524",
+    "level": "🔴 高",
+    "severity": "high",
+    "chain": "ETH",
+    "address": "0xde8d9e530b0528ffa7b1190f862536c055dd9524",
+    "addressKey": "0xde8d9e530b0528ffa7b1190f862536c055dd9524",
+    "label_cn": "UXLINK 黑客关联 Hyperliquid 钱包3",
+    "category": "黑客/被盗",
+    "isInferred": false,
+    "direction": "hl_position",
+    "amount": 14745000,
+    "asset": "USD",
+    "usdValue": 14745000,
+    "counterparty": "未知新地址",
+    "counterpartyAddr": "",
+    "why_watch": "Lookonchain：4个同源资金钱包，其中一个与UXLINK黑客相关，开8.6万ETH多单已亏约1,760万美元；爆仓/提现/转移=黑客资金动向",
+    "txid": "0x94f6964ebcbd82e19670044b4656a2020431003457b0a1b338bf41a17bb15ccc",
+    "confirmed": true,
+    "explorerLink": "https://app.hyperliquid.xyz/explorer/tx/0x94f6964ebcbd82e19670044b4656a2020431003457b0a1b338bf41a17bb15ccc",
+    "arkmLink": "https://arkm.com/explorer/address/0xde8d9e530b0528ffa7b1190f862536c055dd9524",
+    "headline": "UXLINK 黑客关联 Hyperliquid 钱包3 Hyperliquid 仓位大幅变动（≈ $14.74M）",
+    "message": "【🔴 高】UXLINK 黑客关联 Hyperliquid 钱包3 Hyperliquid 仓位大幅变动（≈ $14.74M）\n时间：2026-12-19 09:35（UTC+8）\n链：ETH / Hyperliquid\n地址标签：UXLINK 黑客关联 Hyperliquid 钱包3（0xde8d…9524）\n金额：14,745,000 USD（≈ $14.74M）\n去向/来源：未知新地址\n为什么重要：Lookonchain：4个同源资金钱包，其中一个与UXLINK黑客相关，开8.6万ETH多单已亏约1,760万美元；爆仓/提现/转移=黑客资金动向\n链上查看：https://app.hyperliquid.xyz/explorer/tx/0x94f6964ebcbd82e19670044b4656a2020431003457b0a1b338bf41a17bb15ccc\nArkham：https://arkm.com/explorer/address/0xde8d9e530b0528ffa7b1190f862536c055dd9524\n（备注：标签来自 https://x.com/i/status/2129433648109879464，第三方公共标签/公开报道；仓位概况：ETH LONG $15.62M (15x cross)）",
+    "timestamp": "2026-12-19T01:35:06.079Z",
+    "timestampUtc8": "2026-12-19 09:35",
+    "relatedAddresses": [
+      {
+        "address": "0xde8d9e530b0528ffa7b1190f862536c055dd9524",
+        "label_cn": "UXLINK 黑客关联 Hyperliquid 钱包3"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 14745000
+  },
+  {
+    "id": "ETH:0x6a3cfbdcfe43d1596bb6044b4600b502020601019946f02b0e05a72fbd47ab44:0x9c6a5b4662c722d2c47f43d6c9813cb080ffa4ed",
+    "level": "🔴 高",
+    "severity": "high",
+    "chain": "ETH",
+    "address": "0x9c6a5b4662C722D2C47F43d6c9813Cb080FFA4ED",
+    "addressKey": "0x9c6a5b4662c722d2c47f43d6c9813cb080ffa4ed",
+    "label_cn": "UXLINK 黑客关联 Hyperliquid 钱包1",
+    "category": "黑客/被盗",
+    "isInferred": false,
+    "direction": "hl_position",
+    "amount": 11474600,
+    "asset": "USD",
+    "usdValue": 11474600,
+    "counterparty": "未知新地址",
+    "counterpartyAddr": "",
+    "why_watch": "Lookonchain：4个同源资金钱包，其中一个与UXLINK黑客相关，开8.6万ETH多单已亏约1,760万美元；爆仓/提现/转移=黑客资金动向",
+    "txid": "0x6a3cfbdcfe43d1596bb6044b4600b502020601019946f02b0e05a72fbd47ab44",
+    "confirmed": true,
+    "explorerLink": "https://app.hyperliquid.xyz/explorer/tx/0x6a3cfbdcfe43d1596bb6044b4600b502020601019946f02b0e05a72fbd47ab44",
+    "arkmLink": "https://arkm.com/explorer/address/0x9c6a5b4662C722D2C47F43d6c9813Cb080FFA4ED",
+    "headline": "UXLINK 黑客关联 Hyperliquid 钱包1 Hyperliquid 仓位大幅变动（≈ $11.47M）",
+    "message": "【🔴 高】UXLINK 黑客关联 Hyperliquid 钱包1 Hyperliquid 仓位大幅变动（≈ $11.47M）\n时间：2026-12-19 09:09（UTC+8）\n链：ETH / Hyperliquid\n地址标签：UXLINK 黑客关联 Hyperliquid 钱包1（0x9c6a…A4ED）\n金额：11,474,600 USD（≈ $11.47M）\n去向/来源：未知新地址\n为什么重要：Lookonchain：4个同源资金钱包，其中一个与UXLINK黑客相关，开8.6万ETH多单已亏约1,760万美元；爆仓/提现/转移=黑客资金动向\n链上查看：https://app.hyperliquid.xyz/explorer/tx/0x6a3cfbdcfe43d1596bb6044b4600b502020601019946f02b0e05a72fbd47ab44\nArkham：https://arkm.com/explorer/address/0x9c6a5b4662C722D2C47F43d6c9813Cb080FFA4ED\n（备注：标签来自 https://x.com/i/status/2129433648109879464，第三方公共标签/公开报道；仓位概况：ETH LONG $23.42M (20x cross)）",
+    "timestamp": "2026-12-19T01:09:18.435Z",
+    "timestampUtc8": "2026-12-19 09:09",
+    "relatedAddresses": [
+      {
+        "address": "0x9c6a5b4662C722D2C47F43d6c9813Cb080FFA4ED",
+        "label_cn": "UXLINK 黑客关联 Hyperliquid 钱包1"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 11474600
+  },
+  {
     "id": "BTC:9a90ce7a3af9bad79ffa5c12d4aad401aaa6fa7550e5d18b66657714ad40d6d0:34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
     "level": "🟡 中",
     "severity": "medium",
