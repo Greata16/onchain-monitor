@@ -1,5 +1,107 @@
 [
   {
+    "id": "BTC:4354b72aad5350b98c8a5f3a33fac24b395c580e385aaa5562e08af8e37ab900:162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+    "addressKey": "162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+    "label_cn": "Gate.io 冷钱包",
+    "category": "交易所冷钱包",
+    "isInferred": false,
+    "direction": "in",
+    "amount": 299.90817109,
+    "asset": "BTC",
+    "usdValue": 14123875,
+    "counterparty": "未知地址（1G47mS…o3r9）",
+    "counterpartyAddr": "1G47mSr3oANXMafVrR8UC4pzV7FEAzo3r9",
+    "why_watch": "约1.23万BTC，本周净流入",
+    "txid": "4354b72aad5350b98c8a5f3a33fac24b395c580e385aaa5562e08af8e37ab900",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/4354b72aad5350b98c8a5f3a33fac24b395c580e385aaa5562e08af8e37ab900",
+    "arkmLink": "https://arkm.com/explorer/address/162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+    "headline": "Gate.io 冷钱包 转入 299.91 BTC",
+    "message": "【🟡 中】Gate.io 冷钱包 转入 299.91 BTC\n时间：2026-12-19 12:36（UTC+8）\n链：BTC\n地址标签：Gate.io 冷钱包（162bzZ…rHhw）\n金额：299.9082 BTC（≈ $14.12M）\n去向/来源：未知地址（1G47mS…o3r9）\n为什么重要：约1.23万BTC，本周净流入\n链上查看：https://mempool.space/tx/4354b72aad5350b98c8a5f3a33fac24b395c580e385aaa5562e08af8e37ab900\nArkham：https://arkm.com/explorer/address/162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-19T04:36:05.000Z",
+    "timestampUtc8": "2026-12-19 12:36",
+    "relatedAddresses": [
+      {
+        "address": "162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
+        "label_cn": "Gate.io 冷钱包"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 299.90817109
+  },
+  {
+    "id": "ETH:0x5fd56f14ee2830fb614f044b47a37f02014f00fa892b4fcd039e1a67ad2c0ae6:0xde8d9e530b0528ffa7b1190f862536c055dd9524",
+    "level": "🔴 高",
+    "severity": "high",
+    "chain": "ETH",
+    "address": "0xde8d9e530b0528ffa7b1190f862536c055dd9524",
+    "addressKey": "0xde8d9e530b0528ffa7b1190f862536c055dd9524",
+    "label_cn": "UXLINK 黑客关联 Hyperliquid 钱包3",
+    "category": "黑客/被盗",
+    "isInferred": false,
+    "direction": "hl_position",
+    "amount": 15615000,
+    "asset": "USD",
+    "usdValue": 15615000,
+    "counterparty": "未知新地址",
+    "counterpartyAddr": "",
+    "why_watch": "Lookonchain：4个同源资金钱包，其中一个与UXLINK黑客相关，开8.6万ETH多单已亏约1,760万美元；爆仓/提现/转移=黑客资金动向",
+    "txid": "0x5fd56f14ee2830fb614f044b47a37f02014f00fa892b4fcd039e1a67ad2c0ae6",
+    "confirmed": true,
+    "explorerLink": "https://app.hyperliquid.xyz/explorer/tx/0x5fd56f14ee2830fb614f044b47a37f02014f00fa892b4fcd039e1a67ad2c0ae6",
+    "arkmLink": "https://arkm.com/explorer/address/0xde8d9e530b0528ffa7b1190f862536c055dd9524",
+    "headline": "UXLINK 黑客关联 Hyperliquid 钱包3 Hyperliquid 仓位大幅变动（≈ $15.62M）",
+    "message": "【🔴 高】UXLINK 黑客关联 Hyperliquid 钱包3 Hyperliquid 仓位大幅变动（≈ $15.62M）\n时间：2026-12-19 11:15（UTC+8）\n链：ETH / Hyperliquid\n地址标签：UXLINK 黑客关联 Hyperliquid 钱包3（0xde8d…9524）\n金额：15,615,000 USD（≈ $15.62M）\n去向/来源：未知新地址\n为什么重要：Lookonchain：4个同源资金钱包，其中一个与UXLINK黑客相关，开8.6万ETH多单已亏约1,760万美元；爆仓/提现/转移=黑客资金动向\n链上查看：https://app.hyperliquid.xyz/explorer/tx/0x5fd56f14ee2830fb614f044b47a37f02014f00fa892b4fcd039e1a67ad2c0ae6\nArkham：https://arkm.com/explorer/address/0xde8d9e530b0528ffa7b1190f862536c055dd9524\n（备注：标签来自 https://x.com/i/status/2129433648109879464，第三方公共标签/公开报道；仓位概况：当前已全部平仓）",
+    "timestamp": "2026-12-19T03:15:56.446Z",
+    "timestampUtc8": "2026-12-19 11:15",
+    "relatedAddresses": [
+      {
+        "address": "0xde8d9e530b0528ffa7b1190f862536c055dd9524",
+        "label_cn": "UXLINK 黑客关联 Hyperliquid 钱包3"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 15615000
+  },
+  {
+    "id": "ETH:0xe2289e17cf9b13e1e3a2044b4754500202a900fd6a9e32b385f1496a8e9eedcc:0x9c6a5b4662c722d2c47f43d6c9813cb080ffa4ed",
+    "level": "🔴 高",
+    "severity": "high",
+    "chain": "ETH",
+    "address": "0x9c6a5b4662C722D2C47F43d6c9813Cb080FFA4ED",
+    "addressKey": "0x9c6a5b4662c722d2c47f43d6c9813cb080ffa4ed",
+    "label_cn": "UXLINK 黑客关联 Hyperliquid 钱包1",
+    "category": "黑客/被盗",
+    "isInferred": false,
+    "direction": "hl_position",
+    "amount": 9964251.111947,
+    "asset": "USD",
+    "usdValue": 9964251,
+    "counterparty": "未知新地址",
+    "counterpartyAddr": "",
+    "why_watch": "Lookonchain：4个同源资金钱包，其中一个与UXLINK黑客相关，开8.6万ETH多单已亏约1,760万美元；爆仓/提现/转移=黑客资金动向",
+    "txid": "0xe2289e17cf9b13e1e3a2044b4754500202a900fd6a9e32b385f1496a8e9eedcc",
+    "confirmed": true,
+    "explorerLink": "https://app.hyperliquid.xyz/explorer/tx/0xe2289e17cf9b13e1e3a2044b4754500202a900fd6a9e32b385f1496a8e9eedcc",
+    "arkmLink": "https://arkm.com/explorer/address/0x9c6a5b4662C722D2C47F43d6c9813Cb080FFA4ED",
+    "headline": "UXLINK 黑客关联 Hyperliquid 钱包1 Hyperliquid 仓位大幅变动（≈ $9.96M）",
+    "message": "【🔴 高】UXLINK 黑客关联 Hyperliquid 钱包1 Hyperliquid 仓位大幅变动（≈ $9.96M）\n时间：2026-12-19 10:52（UTC+8）\n链：ETH / Hyperliquid\n地址标签：UXLINK 黑客关联 Hyperliquid 钱包1（0x9c6a…A4ED）\n金额：9,964,251.11 USD（≈ $9.96M）\n去向/来源：未知新地址\n为什么重要：Lookonchain：4个同源资金钱包，其中一个与UXLINK黑客相关，开8.6万ETH多单已亏约1,760万美元；爆仓/提现/转移=黑客资金动向\n链上查看：https://app.hyperliquid.xyz/explorer/tx/0xe2289e17cf9b13e1e3a2044b4754500202a900fd6a9e32b385f1496a8e9eedcc\nArkham：https://arkm.com/explorer/address/0x9c6a5b4662C722D2C47F43d6c9813Cb080FFA4ED\n（备注：标签来自 https://x.com/i/status/2129433648109879464，第三方公共标签/公开报道；仓位概况：ETH LONG $13.46M (20x cross)）",
+    "timestamp": "2026-12-19T02:52:15.252Z",
+    "timestampUtc8": "2026-12-19 10:52",
+    "relatedAddresses": [
+      {
+        "address": "0x9c6a5b4662C722D2C47F43d6c9813Cb080FFA4ED",
+        "label_cn": "UXLINK 黑客关联 Hyperliquid 钱包1"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 9964251.111947
+  },
+  {
     "id": "ETH:0x94f6964ebcbd82e19670044b4656a2020431003457b0a1b338bf41a17bb15ccc:0xde8d9e530b0528ffa7b1190f862536c055dd9524",
     "level": "🔴 高",
     "severity": "high",
