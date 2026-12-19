@@ -1,5 +1,39 @@
 [
   {
+    "id": "ETH:0xf27a151fe199defbf3f3044b4b278b02016200057c9cfdce9642c072a09db8e6:0x9c6a5b4662c722d2c47f43d6c9813cb080ffa4ed",
+    "level": "🔴 高",
+    "severity": "high",
+    "chain": "ETH",
+    "address": "0x9c6a5b4662C722D2C47F43d6c9813Cb080FFA4ED",
+    "addressKey": "0x9c6a5b4662c722d2c47f43d6c9813cb080ffa4ed",
+    "label_cn": "UXLINK 黑客关联 Hyperliquid 钱包1",
+    "category": "黑客/被盗",
+    "isInferred": false,
+    "direction": "hl_position",
+    "amount": 13456748.888053,
+    "asset": "USD",
+    "usdValue": 13456749,
+    "counterparty": "未知新地址",
+    "counterpartyAddr": "",
+    "why_watch": "Lookonchain：4个同源资金钱包，其中一个与UXLINK黑客相关，开8.6万ETH多单已亏约1,760万美元；爆仓/提现/转移=黑客资金动向",
+    "txid": "0xf27a151fe199defbf3f3044b4b278b02016200057c9cfdce9642c072a09db8e6",
+    "confirmed": true,
+    "explorerLink": "https://app.hyperliquid.xyz/explorer/tx/0xf27a151fe199defbf3f3044b4b278b02016200057c9cfdce9642c072a09db8e6",
+    "arkmLink": "https://arkm.com/explorer/address/0x9c6a5b4662C722D2C47F43d6c9813Cb080FFA4ED",
+    "headline": "UXLINK 黑客关联 Hyperliquid 钱包1 Hyperliquid 仓位大幅变动（≈ $13.46M）",
+    "message": "【🔴 高】UXLINK 黑客关联 Hyperliquid 钱包1 Hyperliquid 仓位大幅变动（≈ $13.46M）\n时间：2026-12-19 15:48（UTC+8）\n链：ETH / Hyperliquid\n地址标签：UXLINK 黑客关联 Hyperliquid 钱包1（0x9c6a…A4ED）\n金额：13,456,748.89 USD（≈ $13.46M）\n去向/来源：未知新地址\n为什么重要：Lookonchain：4个同源资金钱包，其中一个与UXLINK黑客相关，开8.6万ETH多单已亏约1,760万美元；爆仓/提现/转移=黑客资金动向\n链上查看：https://app.hyperliquid.xyz/explorer/tx/0xf27a151fe199defbf3f3044b4b278b02016200057c9cfdce9642c072a09db8e6\nArkham：https://arkm.com/explorer/address/0x9c6a5b4662C722D2C47F43d6c9813Cb080FFA4ED\n（备注：标签来自 https://x.com/i/status/2129433648109879464，第三方公共标签/公开报道；仓位概况：当前已全部平仓）",
+    "timestamp": "2026-12-19T07:48:31.126Z",
+    "timestampUtc8": "2026-12-19 15:48",
+    "relatedAddresses": [
+      {
+        "address": "0x9c6a5b4662C722D2C47F43d6c9813Cb080FFA4ED",
+        "label_cn": "UXLINK 黑客关联 Hyperliquid 钱包1"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 13456748.888053
+  },
+  {
     "id": "BTC:4354b72aad5350b98c8a5f3a33fac24b395c580e385aaa5562e08af8e37ab900:162bzZT2hJfv5Gm3ZmWfWfHJjCtMD6rHhw",
     "level": "🟡 中",
     "severity": "medium",
