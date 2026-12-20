@@ -232,6 +232,108 @@
     "largestAmount": 11474600
   },
   {
+    "id": "ETH:0x8cea1339ab09001f9c9226a76171eaff4fd90027765d82f34a8cf987e6ca14c5:0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "ETH",
+    "address": "0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+    "addressKey": "0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+    "label_cn": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)",
+    "category": "稳定币/托管",
+    "isInferred": false,
+    "direction": "in",
+    "amount": 252000049.01,
+    "asset": "USDT",
+    "usdValue": 252000049,
+    "counterparty": "未知地址（0x7713…35ec）",
+    "counterpartyAddr": "0x77134cbc06cb00b66f4c7e623d5fdbf6777635ec",
+    "why_watch": "约28.8亿USDT；USDT 增发/销毁的核心地址",
+    "txid": "0x8cea1339ab09001f9c9226a76171eaff4fd90027765d82f34a8cf987e6ca14c5",
+    "confirmed": true,
+    "explorerLink": "https://etherscan.io/tx/0x8cea1339ab09001f9c9226a76171eaff4fd90027765d82f34a8cf987e6ca14c5",
+    "arkmLink": "https://arkm.com/explorer/address/0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+    "headline": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注) 转入 2.52 亿 USDT",
+    "message": "【🟡 中】Tether Treasury / Bitfinex 冷钱包 (Blockscout标注) 转入 2.52 亿 USDT\n时间：2026-12-18 23:59（UTC+8）\n链：ETH\n地址标签：Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)（0x5754…B949）\n金额：252,000,049.01 USDT（≈ $252.00M）\n去向/来源：未知地址（0x7713…35ec）\n为什么重要：约28.8亿USDT；USDT 增发/销毁的核心地址\n链上查看：https://etherscan.io/tx/0x8cea1339ab09001f9c9226a76171eaff4fd90027765d82f34a8cf987e6ca14c5\nArkham：https://arkm.com/explorer/address/0x5754284f345afc66a98fbB0a0Afe71e0F007B949\n（备注：标签来自 https://eth.blockscout.com/api/v2/tokens/0xdAC17F958D2ee523a2206206994597C13D831ec7/holders，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-18T15:59:23.000Z",
+    "timestampUtc8": "2026-12-18 23:59",
+    "relatedAddresses": [
+      {
+        "address": "0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+        "label_cn": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 252000049.01
+  },
+  {
+    "id": "ETH:0x569bc6a52d95eb42ef0f6dbcf0108d0d7cfa3bac42d4b6cb9fd18c35c45c66a6:0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "ETH",
+    "address": "0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+    "addressKey": "0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+    "label_cn": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)",
+    "category": "稳定币/托管",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 120000000,
+    "asset": "USDT",
+    "usdValue": 120000000,
+    "counterparty": "未知地址（0x7713…35ec）",
+    "counterpartyAddr": "0x77134cbc06cb00b66f4c7e623d5fdbf6777635ec",
+    "why_watch": "约28.8亿USDT；USDT 增发/销毁的核心地址",
+    "txid": "0x569bc6a52d95eb42ef0f6dbcf0108d0d7cfa3bac42d4b6cb9fd18c35c45c66a6",
+    "confirmed": true,
+    "explorerLink": "https://etherscan.io/tx/0x569bc6a52d95eb42ef0f6dbcf0108d0d7cfa3bac42d4b6cb9fd18c35c45c66a6",
+    "arkmLink": "https://arkm.com/explorer/address/0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+    "headline": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注) 转出 1.2 亿 USDT",
+    "message": "【🟡 中】Tether Treasury / Bitfinex 冷钱包 (Blockscout标注) 转出 1.2 亿 USDT\n时间：2026-12-18 23:57（UTC+8）\n链：ETH\n地址标签：Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)（0x5754…B949）\n金额：120,000,000 USDT（≈ $120.00M）\n去向/来源：未知地址（0x7713…35ec）\n为什么重要：约28.8亿USDT；USDT 增发/销毁的核心地址\n链上查看：https://etherscan.io/tx/0x569bc6a52d95eb42ef0f6dbcf0108d0d7cfa3bac42d4b6cb9fd18c35c45c66a6\nArkham：https://arkm.com/explorer/address/0x5754284f345afc66a98fbB0a0Afe71e0F007B949\n（备注：标签来自 https://eth.blockscout.com/api/v2/tokens/0xdAC17F958D2ee523a2206206994597C13D831ec7/holders，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-18T15:57:11.000Z",
+    "timestampUtc8": "2026-12-18 23:57",
+    "relatedAddresses": [
+      {
+        "address": "0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+        "label_cn": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 120000000
+  },
+  {
+    "id": "ETH:0x19708ac5aef5d292d67ab49d18ff14f04b0353779342a6f9fdd46e89b2d6c9e9:0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "ETH",
+    "address": "0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+    "addressKey": "0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+    "label_cn": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)",
+    "category": "稳定币/托管",
+    "isInferred": false,
+    "direction": "in",
+    "amount": 153700000,
+    "asset": "USDT",
+    "usdValue": 153700000,
+    "counterparty": "未知地址（0x7713…35ec）",
+    "counterpartyAddr": "0x77134cbc06cb00b66f4c7e623d5fdbf6777635ec",
+    "why_watch": "约28.8亿USDT；USDT 增发/销毁的核心地址",
+    "txid": "0x19708ac5aef5d292d67ab49d18ff14f04b0353779342a6f9fdd46e89b2d6c9e9",
+    "confirmed": true,
+    "explorerLink": "https://etherscan.io/tx/0x19708ac5aef5d292d67ab49d18ff14f04b0353779342a6f9fdd46e89b2d6c9e9",
+    "arkmLink": "https://arkm.com/explorer/address/0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+    "headline": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注) 转入 1.54 亿 USDT",
+    "message": "【🟡 中】Tether Treasury / Bitfinex 冷钱包 (Blockscout标注) 转入 1.54 亿 USDT\n时间：2026-12-18 22:08（UTC+8）\n链：ETH\n地址标签：Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)（0x5754…B949）\n金额：153,700,000 USDT（≈ $153.70M）\n去向/来源：未知地址（0x7713…35ec）\n为什么重要：约28.8亿USDT；USDT 增发/销毁的核心地址\n链上查看：https://etherscan.io/tx/0x19708ac5aef5d292d67ab49d18ff14f04b0353779342a6f9fdd46e89b2d6c9e9\nArkham：https://arkm.com/explorer/address/0x5754284f345afc66a98fbB0a0Afe71e0F007B949\n（备注：标签来自 https://eth.blockscout.com/api/v2/tokens/0xdAC17F958D2ee523a2206206994597C13D831ec7/holders，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-18T14:08:23.000Z",
+    "timestampUtc8": "2026-12-18 22:08",
+    "relatedAddresses": [
+      {
+        "address": "0x5754284f345afc66a98fbB0a0Afe71e0F007B949",
+        "label_cn": "Tether Treasury / Bitfinex 冷钱包 (Blockscout标注)"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 153700000
+  },
+  {
     "id": "BTC:9a90ce7a3af9bad79ffa5c12d4aad401aaa6fa7550e5d18b66657714ad40d6d0:34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
     "level": "🟡 中",
     "severity": "medium",
