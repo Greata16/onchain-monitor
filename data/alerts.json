@@ -1,5 +1,38 @@
 [
   {
+    "id": "BTC:p2pk-block-979350",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "bc1qyx55vw9jfc38nd34gg4x9kyskpek2mtrja04p9",
+    "addressKey": "BTC:p2pk-block-979350",
+    "label_cn": "2009–2010 年区块奖励（P2PK 输入汇总）",
+    "category": "早期矿工/休眠",
+    "isInferred": false,
+    "direction": "dormant_scan",
+    "amount": 100,
+    "asset": "BTC",
+    "usdValue": 4650200,
+    "counterparty": "bc1qyx…04p9",
+    "why_watch": "2009–2010 年 P2PK 区块奖励发生大额移动（注：P2PK 输入不等于中本聪，需结合区块高度与去向核验）。",
+    "txid": "fa3725e823f501d43e4db17cf21ff6bad7fd40bc6c16447ba714ebfdee14b9bb",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/fa3725e823f501d43e4db17cf21ff6bad7fd40bc6c16447ba714ebfdee14b9bb",
+    "arkmLink": "https://arkm.com/explorer/address/bc1qyx55vw9jfc38nd34gg4x9kyskpek2mtrja04p9",
+    "headline": "区块 #979350 检测到 2009–2010 年 P2PK 区块奖励合计移动 100 BTC",
+    "message": "【🟡 中】区块 #979350 检测到 2009–2010 年 P2PK 区块奖励合计移动 100 BTC\n时间：2026-12-20 22:05（UTC+8）\n链：BTC\n地址标签：2009–2010 年区块奖励（P2PK 输入）\n金额：100 BTC（≈ $4.65M）\n去向/来源：bc1qyx…04p9\n为什么重要：近期早期矿工地址苏醒频繁；P2PK 输入不等于中本聪，已将输出地址加入临时观察表跟踪是否流入交易所。\n链上查看：https://mempool.space/tx/fa3725e823f501d43e4db17cf21ff6bad7fd40bc6c16447ba714ebfdee14b9bb",
+    "timestamp": "2026-12-20T14:05:42.992Z",
+    "timestampUtc8": "2026-12-20 22:05",
+    "relatedAddresses": [
+      {
+        "address": "bc1qyx55vw9jfc38nd34gg4x9kyskpek2mtrja04p9",
+        "label_cn": "2009–2010 年区块奖励（P2PK 输入汇总）"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 100
+  },
+  {
     "id": "ETH:window:0xa160cdab225685da1d56aa342ad8841c3b53f291:1797721943000",
     "chain": "ETH",
     "asset": "ETH",
