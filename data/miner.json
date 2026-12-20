@@ -1,30 +1,49 @@
 {
-  "height": 979344,
+  "height": 979347,
   "batches": [
     {
       "scannedBlocks": [
         {
-          "height": 979342,
-          "hash": "00000000000000000001b72534b288a96dea983a17b7ff6ead0ef459eb737ebe",
+          "height": 979345,
+          "hash": "000000000000000000003a08c89b5b15c7e4c615751b9a096636548570432e35",
           "p2pkTxs": 0,
           "p2pkBtc": 0
         },
         {
-          "height": 979343,
-          "hash": "00000000000000000000c7a0f616441e486fb77f0d1fa26dc4bef4d280465cdf",
-          "p2pkTxs": 0,
-          "p2pkBtc": 0
+          "height": 979346,
+          "hash": "0000000000000000000006613eaa88b344ba4b694a48477657fcff1bd9c00461",
+          "p2pkTxs": 1,
+          "p2pkBtc": 50
         },
         {
-          "height": 979344,
-          "hash": "0000000000000000000139aa4bd6d96e5bb58686894fd7264f5cc7acef368e2b",
+          "height": 979347,
+          "hash": "0000000000000000000074aefc575f83c99fc451a61e857fc0a3c0269e1d2835",
           "p2pkTxs": 0,
           "p2pkBtc": 0
         }
       ],
-      "latestTipHeight": 980860,
-      "p2pkHits": [],
-      "minerNewAddresses": [],
+      "latestTipHeight": 980896,
+      "p2pkHits": [
+        {
+          "blockHeight": 979346,
+          "txid": "77972c631af041dd05d89a02fcbd10babe4489372b014762ba83c1fab7c02a48",
+          "btcAmount": 50,
+          "usdValue": 0,
+          "inputCount": 1,
+          "outputAddresses": [
+            "bc1quqjhyhv3aj0whhvfkgt5pa32qwyy0q843ksekl"
+          ],
+          "explorerLink": "https://mempool.space/tx/77972c631af041dd05d89a02fcbd10babe4489372b014762ba83c1fab7c02a48"
+        }
+      ],
+      "minerNewAddresses": [
+        {
+          "address": "bc1quqjhyhv3aj0whhvfkgt5pa32qwyy0q843ksekl",
+          "blockHeight": 979346,
+          "txid": "77972c631af041dd05d89a02fcbd10babe4489372b014762ba83c1fab7c02a48",
+          "btcAmount": 50
+        }
+      ],
       "note": "仅标注“2009–2010年区块奖励 / P2PK输入”，绝不直接判定为中本聪。"
     }
   ]
