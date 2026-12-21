@@ -1,5 +1,106 @@
 [
   {
+    "id": "BTC:p2pk-block-979367",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "bc1qye4qjw35ujx0wfmq9chd3fzrrrceq5xttsnvr7",
+    "addressKey": "BTC:p2pk-block-979367",
+    "label_cn": "2009–2010 年区块奖励（P2PK 输入汇总）",
+    "category": "早期矿工/休眠",
+    "isInferred": false,
+    "direction": "dormant_scan",
+    "amount": 100,
+    "asset": "BTC",
+    "usdValue": 4508500,
+    "counterparty": "bc1qye…nvr7",
+    "why_watch": "2009–2010 年 P2PK 区块奖励发生大额移动（注：P2PK 输入不等于中本聪，需结合区块高度与去向核验）。",
+    "txid": "e75e05963704d767632a8838e07818a39617f44eaa3412b1b934726f90e1802f",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/e75e05963704d767632a8838e07818a39617f44eaa3412b1b934726f90e1802f",
+    "arkmLink": "https://arkm.com/explorer/address/bc1qye4qjw35ujx0wfmq9chd3fzrrrceq5xttsnvr7",
+    "headline": "区块 #979367 检测到 2009–2010 年 P2PK 区块奖励合计移动 100 BTC",
+    "message": "【🟡 中】区块 #979367 检测到 2009–2010 年 P2PK 区块奖励合计移动 100 BTC\n时间：2026-12-22 06:47（UTC+8）\n链：BTC\n地址标签：2009–2010 年区块奖励（P2PK 输入）\n金额：100 BTC（≈ $4.51M）\n去向/来源：bc1qye…nvr7\n为什么重要：近期早期矿工地址苏醒频繁；P2PK 输入不等于中本聪，已将输出地址加入临时观察表跟踪是否流入交易所。\n链上查看：https://mempool.space/tx/e75e05963704d767632a8838e07818a39617f44eaa3412b1b934726f90e1802f",
+    "timestamp": "2026-12-21T22:47:21.847Z",
+    "timestampUtc8": "2026-12-22 06:47",
+    "relatedAddresses": [
+      {
+        "address": "bc1qye4qjw35ujx0wfmq9chd3fzrrrceq5xttsnvr7",
+        "label_cn": "2009–2010 年区块奖励（P2PK 输入汇总）"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 100
+  },
+  {
+    "id": "BTC:d3fb181edb75a1666a73b29d75d398c67ee05ecbbdfd7346894ea692ee2798e9:bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "addressKey": "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "label_cn": "Ceffu 冷钱包（机构托管，原币安托管）",
+    "category": "稳定币/托管",
+    "isInferred": false,
+    "direction": "in",
+    "amount": 515.744,
+    "asset": "BTC",
+    "usdValue": 23252318,
+    "counterparty": "未知地址（bc1qsy…xj6f）",
+    "counterpartyAddr": "bc1qsyq87utuvzexlku0sgcycgn4r4ppzgmf47xj6f",
+    "why_watch": "机构托管资金动向",
+    "txid": "d3fb181edb75a1666a73b29d75d398c67ee05ecbbdfd7346894ea692ee2798e9",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/d3fb181edb75a1666a73b29d75d398c67ee05ecbbdfd7346894ea692ee2798e9",
+    "arkmLink": "https://arkm.com/explorer/address/bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "headline": "Ceffu 冷钱包（机构托管，原币安托管） 转入 515.74 BTC",
+    "message": "【🟡 中】Ceffu 冷钱包（机构托管，原币安托管） 转入 515.74 BTC\n时间：2026-12-22 01:18（UTC+8）\n链：BTC\n地址标签：Ceffu 冷钱包（机构托管，原币安托管）（bc1q32…ghs6）\n金额：515.744 BTC（≈ $23.25M）\n去向/来源：未知地址（bc1qsy…xj6f）\n为什么重要：机构托管资金动向\n链上查看：https://mempool.space/tx/d3fb181edb75a1666a73b29d75d398c67ee05ecbbdfd7346894ea692ee2798e9\nArkham：https://arkm.com/explorer/address/bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses-2.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-21T17:18:38.000Z",
+    "timestampUtc8": "2026-12-22 01:18",
+    "relatedAddresses": [
+      {
+        "address": "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+        "label_cn": "Ceffu 冷钱包（机构托管，原币安托管）"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 515.744
+  },
+  {
+    "id": "BTC:62f8b6133dcec33aae491b3fb004a21c2e99b18914902dd27137609a4b499c3c:bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+    "addressKey": "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+    "label_cn": "Crypto.com 冷钱包",
+    "category": "交易所冷钱包",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 400.00000673,
+    "asset": "BTC",
+    "usdValue": 18034000,
+    "counterparty": "未知地址（bc1q7c…pemf）",
+    "counterpartyAddr": "bc1q7cyrfmck2ffu2ud3rn5l5a8yv6f0chkp0zpemf",
+    "why_watch": "约2.47万BTC",
+    "txid": "62f8b6133dcec33aae491b3fb004a21c2e99b18914902dd27137609a4b499c3c",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/62f8b6133dcec33aae491b3fb004a21c2e99b18914902dd27137609a4b499c3c",
+    "arkmLink": "https://arkm.com/explorer/address/bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+    "headline": "Crypto.com 冷钱包 转出 400 BTC",
+    "message": "【🟡 中】Crypto.com 冷钱包 转出 400 BTC\n时间：2026-12-22 00:21（UTC+8）\n链：BTC\n地址标签：Crypto.com 冷钱包（bc1qr4…k7a9）\n金额：400 BTC（≈ $18.03M）\n去向/来源：未知地址（bc1q7c…pemf）\n为什么重要：约2.47万BTC\n链上查看：https://mempool.space/tx/62f8b6133dcec33aae491b3fb004a21c2e99b18914902dd27137609a4b499c3c\nArkham：https://arkm.com/explorer/address/bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-21T16:21:27.000Z",
+    "timestampUtc8": "2026-12-22 00:21",
+    "relatedAddresses": [
+      {
+        "address": "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+        "label_cn": "Crypto.com 冷钱包"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 400.00000673
+  },
+  {
     "id": "BTC:p2pk-block-979364",
     "level": "🟡 中",
     "severity": "medium",
