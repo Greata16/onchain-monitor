@@ -1,46 +1,63 @@
 {
-  "height": 979356,
+  "height": 979359,
   "batches": [
     {
       "scannedBlocks": [
         {
-          "height": 979354,
-          "hash": "00000000000000000000ce5c1f9113ee7d48d477cbd2cfac1363f6e883cccf20",
+          "height": 979357,
+          "hash": "00000000000000000001cb484e20337aad01159df01d9b8334eb7e54e5e745bc",
           "p2pkTxs": 0,
           "p2pkBtc": 0
         },
         {
-          "height": 979355,
-          "hash": "000000000000000000009e3bcb0d42bd3a678a2a4a2dc3527aab601ebbed9aa0",
+          "height": 979358,
+          "hash": "000000000000000000006f0e198e4c88447f8783be51a54867e597bcdb1ca4da",
           "p2pkTxs": 1,
           "p2pkBtc": 50
         },
         {
-          "height": 979356,
-          "hash": "00000000000000000001e8762982396e7896704e678d0ace78a81a4367776c7d",
-          "p2pkTxs": 0,
-          "p2pkBtc": 0
+          "height": 979359,
+          "hash": "000000000000000000018272666ddfd6cc8f85f61e6edb9345d9685b2c6c50aa",
+          "p2pkTxs": 1,
+          "p2pkBtc": 50
         }
       ],
-      "latestTipHeight": 980980,
+      "latestTipHeight": 980996,
       "p2pkHits": [
         {
-          "blockHeight": 979355,
-          "txid": "43558fd88bfc22a4fa0b5cb458d21c8db1ebc0e73d1b12ab832145b43000f0ec",
+          "blockHeight": 979358,
+          "txid": "8d555c0cac13484e5ddd6851550f4e25ece6005c5d58c75ad4795a700d0d67fe",
           "btcAmount": 50,
           "usdValue": 0,
           "inputCount": 1,
           "outputAddresses": [
-            "bc1qymcjv00y8marcpwxcwncvts87tgqz0qhww8slw"
+            "bc1quscravp76wt5vjswj30xy6t5ys0sffqusyhzct"
           ],
-          "explorerLink": "https://mempool.space/tx/43558fd88bfc22a4fa0b5cb458d21c8db1ebc0e73d1b12ab832145b43000f0ec"
+          "explorerLink": "https://mempool.space/tx/8d555c0cac13484e5ddd6851550f4e25ece6005c5d58c75ad4795a700d0d67fe"
+        },
+        {
+          "blockHeight": 979359,
+          "txid": "7728853ae0c2ca7b8c7fd7a1f1c6ddd9ecc5021620cb85876726b09d991e0d50",
+          "btcAmount": 50,
+          "usdValue": 0,
+          "inputCount": 1,
+          "outputAddresses": [
+            "bc1qdxrce0c7pwhecfadz5z9w2crx6y3ly3vyxwz74"
+          ],
+          "explorerLink": "https://mempool.space/tx/7728853ae0c2ca7b8c7fd7a1f1c6ddd9ecc5021620cb85876726b09d991e0d50"
         }
       ],
       "minerNewAddresses": [
         {
-          "address": "bc1qymcjv00y8marcpwxcwncvts87tgqz0qhww8slw",
-          "blockHeight": 979355,
-          "txid": "43558fd88bfc22a4fa0b5cb458d21c8db1ebc0e73d1b12ab832145b43000f0ec",
+          "address": "bc1quscravp76wt5vjswj30xy6t5ys0sffqusyhzct",
+          "blockHeight": 979358,
+          "txid": "8d555c0cac13484e5ddd6851550f4e25ece6005c5d58c75ad4795a700d0d67fe",
+          "btcAmount": 50
+        },
+        {
+          "address": "bc1qdxrce0c7pwhecfadz5z9w2crx6y3ly3vyxwz74",
+          "blockHeight": 979359,
+          "txid": "7728853ae0c2ca7b8c7fd7a1f1c6ddd9ecc5021620cb85876726b09d991e0d50",
           "btcAmount": 50
         }
       ],
