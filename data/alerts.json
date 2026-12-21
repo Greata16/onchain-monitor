@@ -1,5 +1,66 @@
 [
   {
+    "id": "BTC:p2pk-block-979360",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "bc1qamq7m8zgt4vlmxz6qhxmn5hfj499ntm9cj8n32",
+    "addressKey": "BTC:p2pk-block-979360",
+    "label_cn": "2009–2010 年区块奖励（P2PK 输入汇总）",
+    "category": "早期矿工/休眠",
+    "isInferred": false,
+    "direction": "dormant_scan",
+    "amount": 250,
+    "asset": "BTC",
+    "usdValue": 11441000,
+    "counterparty": "bc1qam…8n32",
+    "why_watch": "2009–2010 年 P2PK 区块奖励发生大额移动（注：P2PK 输入不等于中本聪，需结合区块高度与去向核验）。",
+    "txid": "1f601258c2b850305de263e8ad2e3c4ac7e8ed069b89970db9a2360c15d6d93b",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/1f601258c2b850305de263e8ad2e3c4ac7e8ed069b89970db9a2360c15d6d93b",
+    "arkmLink": "https://arkm.com/explorer/address/bc1qamq7m8zgt4vlmxz6qhxmn5hfj499ntm9cj8n32",
+    "headline": "区块 #979360 检测到 2009–2010 年 P2PK 区块奖励合计移动 250 BTC",
+    "message": "【🟡 中】区块 #979360 检测到 2009–2010 年 P2PK 区块奖励合计移动 250 BTC\n时间：2026-12-21 14:24（UTC+8）\n链：BTC\n地址标签：2009–2010 年区块奖励（P2PK 输入）\n金额：250 BTC（≈ $11.44M）\n去向/来源：bc1qam…8n32\n为什么重要：近期早期矿工地址苏醒频繁；P2PK 输入不等于中本聪，已将输出地址加入临时观察表跟踪是否流入交易所。\n链上查看：https://mempool.space/tx/1f601258c2b850305de263e8ad2e3c4ac7e8ed069b89970db9a2360c15d6d93b",
+    "timestamp": "2026-12-21T06:24:21.022Z",
+    "timestampUtc8": "2026-12-21 14:24",
+    "relatedAddresses": [
+      {
+        "address": "bc1qamq7m8zgt4vlmxz6qhxmn5hfj499ntm9cj8n32",
+        "label_cn": "2009–2010 年区块奖励（P2PK 输入汇总）"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 250
+  },
+  {
+    "id": "ETH:window:0xa160cdab225685da1d56aa342ad8841c3b53f291:1797833303000",
+    "chain": "ETH",
+    "asset": "ETH",
+    "address": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+    "addressKey": "0xa160cdab225685da1d56aa342ad8841c3b53f291",
+    "label_cn": "Tornado Cash 100 ETH 池",
+    "category": "黑客/被盗",
+    "amount": 5600,
+    "usdValue": 8487080,
+    "timestamp": "2026-12-21T06:08:23.000Z",
+    "timestampUtc8": "2026-12-21 14:08",
+    "direction": "window",
+    "confirmed": true,
+    "severity": "high",
+    "level": "🔴 高",
+    "headline": "Tornado Cash 100 ETH 池 24 小时净流出 5600 ETH",
+    "explorerLink": "https://etherscan.io/address/0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+    "message": "【🔴 高】Tornado Cash 100 ETH 池 24 小时净流出 5600 ETH\n时间：2026-12-21 14:08 (UTC+8)\n地址：0xA160cdAB225685dA1d56aa342Ad8841c3b53f291\n链上查看：https://etherscan.io/address/0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+    "relatedAddresses": [
+      {
+        "address": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+        "label_cn": "Tornado Cash 100 ETH 池"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 5600
+  },
+  {
     "id": "BTC:p2pk-block-979358",
     "level": "🟡 中",
     "severity": "medium",
