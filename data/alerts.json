@@ -1,5 +1,67 @@
 [
   {
+    "id": "ETH:window:0xa160cdab225685da1d56aa342ad8841c3b53f291:1797935063000",
+    "chain": "ETH",
+    "asset": "ETH",
+    "address": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+    "addressKey": "0xa160cdab225685da1d56aa342ad8841c3b53f291",
+    "label_cn": "Tornado Cash 100 ETH 池",
+    "category": "黑客/被盗",
+    "amount": 5900,
+    "usdValue": 8719964,
+    "timestamp": "2026-12-22T10:24:23.000Z",
+    "timestampUtc8": "2026-12-22 18:24",
+    "direction": "window",
+    "confirmed": true,
+    "severity": "high",
+    "level": "🔴 高",
+    "headline": "Tornado Cash 100 ETH 池 24 小时净流出 5900 ETH",
+    "explorerLink": "https://etherscan.io/address/0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+    "message": "【🔴 高】Tornado Cash 100 ETH 池 24 小时净流出 5900 ETH\n时间：2026-12-22 18:24 (UTC+8)\n地址：0xA160cdAB225685dA1d56aa342Ad8841c3b53f291\n链上查看：https://etherscan.io/address/0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+    "relatedAddresses": [
+      {
+        "address": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+        "label_cn": "Tornado Cash 100 ETH 池"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 5900
+  },
+  {
+    "id": "BTC:dc8d0865cbfbf5ebfb0df0091c87b86b53060307bcec12cd02ce22259eea8038:bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "addressKey": "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "label_cn": "Ceffu 冷钱包（机构托管，原币安托管）",
+    "category": "稳定币/托管",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 750.00000209,
+    "asset": "BTC",
+    "usdValue": 34189500,
+    "counterparty": "未知地址（bc1qsy…xj6f）",
+    "counterpartyAddr": "bc1qsyq87utuvzexlku0sgcycgn4r4ppzgmf47xj6f",
+    "why_watch": "机构托管资金动向",
+    "txid": "dc8d0865cbfbf5ebfb0df0091c87b86b53060307bcec12cd02ce22259eea8038",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/dc8d0865cbfbf5ebfb0df0091c87b86b53060307bcec12cd02ce22259eea8038",
+    "arkmLink": "https://arkm.com/explorer/address/bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "headline": "Ceffu 冷钱包（机构托管，原币安托管） 转出 750 BTC",
+    "message": "【🟡 中】Ceffu 冷钱包（机构托管，原币安托管） 转出 750 BTC\n时间：2026-12-22 14:34（UTC+8）\n链：BTC\n地址标签：Ceffu 冷钱包（机构托管，原币安托管）（bc1q32…ghs6）\n金额：750 BTC（≈ $34.19M）\n去向/来源：未知地址（bc1qsy…xj6f）\n为什么重要：机构托管资金动向\n链上查看：https://mempool.space/tx/dc8d0865cbfbf5ebfb0df0091c87b86b53060307bcec12cd02ce22259eea8038\nArkham：https://arkm.com/explorer/address/bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses-2.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-22T06:34:41.000Z",
+    "timestampUtc8": "2026-12-22 14:34",
+    "relatedAddresses": [
+      {
+        "address": "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+        "label_cn": "Ceffu 冷钱包（机构托管，原币安托管）"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 750.00000209
+  },
+  {
     "id": "BTC:p2pk-block-979367",
     "level": "🟡 中",
     "severity": "medium",
