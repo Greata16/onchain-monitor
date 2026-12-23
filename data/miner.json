@@ -1,30 +1,49 @@
 {
-  "height": 979380,
+  "height": 979383,
   "batches": [
     {
       "scannedBlocks": [
         {
-          "height": 979378,
-          "hash": "000000000000000000009bd67ca27c240c91e2e3c54816d27f1a6f09ebc10575",
+          "height": 979381,
+          "hash": "0000000000000000000099f876702184d60c89d6d7d6662988a5d3ab1657e9c1",
+          "p2pkTxs": 1,
+          "p2pkBtc": 50
+        },
+        {
+          "height": 979382,
+          "hash": "00000000000000000000eee3cca425dbd08fd65a88f0a277720e37e30984ea1e",
           "p2pkTxs": 0,
           "p2pkBtc": 0
         },
         {
-          "height": 979379,
-          "hash": "00000000000000000000323ba41ddea40992b00d8aebc61ed464b82182d8cd4f",
-          "p2pkTxs": 0,
-          "p2pkBtc": 0
-        },
-        {
-          "height": 979380,
-          "hash": "000000000000000000015ff697276b3a56639e44d1bc2b9b5df47f5a2a1120ee",
+          "height": 979383,
+          "hash": "0000000000000000000087daba6e6f7a8690c2ca4c6ed59279523a4769055897",
           "p2pkTxs": 0,
           "p2pkBtc": 0
         }
       ],
-      "latestTipHeight": 981234,
-      "p2pkHits": [],
-      "minerNewAddresses": [],
+      "latestTipHeight": 981259,
+      "p2pkHits": [
+        {
+          "blockHeight": 979381,
+          "txid": "14e17627ca0638cd5d0091e3bc95484a5025d45cb74e227b1c1b39579feda65b",
+          "btcAmount": 50,
+          "usdValue": 0,
+          "inputCount": 1,
+          "outputAddresses": [
+            "bc1qh7l0mu5s3cvuy27x0an6w5ejlyuzv6my9utlc3"
+          ],
+          "explorerLink": "https://mempool.space/tx/14e17627ca0638cd5d0091e3bc95484a5025d45cb74e227b1c1b39579feda65b"
+        }
+      ],
+      "minerNewAddresses": [
+        {
+          "address": "bc1qh7l0mu5s3cvuy27x0an6w5ejlyuzv6my9utlc3",
+          "blockHeight": 979381,
+          "txid": "14e17627ca0638cd5d0091e3bc95484a5025d45cb74e227b1c1b39579feda65b",
+          "btcAmount": 50
+        }
+      ],
       "note": "仅标注“2009–2010年区块奖励 / P2PK输入”，绝不直接判定为中本聪。"
     }
   ]
