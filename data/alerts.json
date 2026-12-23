@@ -1,5 +1,39 @@
 [
   {
+    "id": "BTC:f216845612bbdb46d7f94fad9526f69f6204587f870a9f4849a193455d62904a:bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "addressKey": "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "label_cn": "Ceffu 冷钱包（机构托管，原币安托管）",
+    "category": "稳定币/托管",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 496.00000282,
+    "asset": "BTC",
+    "usdValue": 23450384,
+    "counterparty": "未知地址（bc1qsy…xj6f）",
+    "counterpartyAddr": "bc1qsyq87utuvzexlku0sgcycgn4r4ppzgmf47xj6f",
+    "why_watch": "机构托管资金动向",
+    "txid": "f216845612bbdb46d7f94fad9526f69f6204587f870a9f4849a193455d62904a",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/f216845612bbdb46d7f94fad9526f69f6204587f870a9f4849a193455d62904a",
+    "arkmLink": "https://arkm.com/explorer/address/bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "headline": "Ceffu 冷钱包（机构托管，原币安托管） 转出 496 BTC",
+    "message": "【🟡 中】Ceffu 冷钱包（机构托管，原币安托管） 转出 496 BTC\n时间：2026-12-23 14:59（UTC+8）\n链：BTC\n地址标签：Ceffu 冷钱包（机构托管，原币安托管）（bc1q32…ghs6）\n金额：496 BTC（≈ $23.45M）\n去向/来源：未知地址（bc1qsy…xj6f）\n为什么重要：机构托管资金动向\n链上查看：https://mempool.space/tx/f216845612bbdb46d7f94fad9526f69f6204587f870a9f4849a193455d62904a\nArkham：https://arkm.com/explorer/address/bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses-2.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-23T06:59:01.000Z",
+    "timestampUtc8": "2026-12-23 14:59",
+    "relatedAddresses": [
+      {
+        "address": "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+        "label_cn": "Ceffu 冷钱包（机构托管，原币安托管）"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 496.00000282
+  },
+  {
     "id": "BTC:window:3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd:1797993703096",
     "chain": "BTC",
     "asset": "BTC",
