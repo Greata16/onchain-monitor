@@ -1,5 +1,67 @@
 [
   {
+    "id": "BTC:window:3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd:1797993703096",
+    "chain": "BTC",
+    "asset": "BTC",
+    "address": "3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd",
+    "addressKey": "3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd",
+    "label_cn": "OKX 钱包 (标注 OKEx)",
+    "category": "交易所冷钱包",
+    "amount": 40000,
+    "usdValue": 1878920000,
+    "timestamp": "2026-12-23T02:41:43.096Z",
+    "timestampUtc8": "2026-12-23 10:41",
+    "direction": "window",
+    "confirmed": true,
+    "severity": "high",
+    "level": "🔴 高",
+    "headline": "OKX 钱包 (标注 OKEx) 24 小时净流出 40000 BTC",
+    "explorerLink": "https://mempool.space/address/3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd",
+    "message": "【🔴 高】OKX 钱包 (标注 OKEx) 24 小时净流出 40000 BTC\n时间：2026-12-23 10:41 (UTC+8)\n地址：3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd\n链上查看：https://mempool.space/address/3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd",
+    "relatedAddresses": [
+      {
+        "address": "3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd",
+        "label_cn": "OKX 钱包 (标注 OKEx)"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 40000
+  },
+  {
+    "id": "BTC:68c3ab4570fc887f544704680313ea4d7c72d3fddc65c4200d5379688efac3c3:3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd",
+    "level": "🔴 高",
+    "severity": "high",
+    "chain": "BTC",
+    "address": "3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd",
+    "addressKey": "3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd",
+    "label_cn": "OKX 钱包 (标注 OKEx)",
+    "category": "交易所冷钱包",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 40000,
+    "asset": "BTC",
+    "usdValue": 1878920000,
+    "counterparty": "未知地址（bc1quq…89l2）",
+    "counterpartyAddr": "bc1quq29mutxkgxmjfdr7ayj3zd9ad0ld5mrhh89l2",
+    "why_watch": "约5.4万BTC，30天净流出1,500",
+    "txid": "68c3ab4570fc887f544704680313ea4d7c72d3fddc65c4200d5379688efac3c3",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/68c3ab4570fc887f544704680313ea4d7c72d3fddc65c4200d5379688efac3c3",
+    "arkmLink": "https://arkm.com/explorer/address/3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd",
+    "headline": "OKX 钱包 (标注 OKEx) 转出 40,000 BTC",
+    "message": "【🔴 高】OKX 钱包 (标注 OKEx) 转出 40,000 BTC\n时间：2026-12-23 08:14（UTC+8）\n链：BTC\n地址标签：OKX 钱包 (标注 OKEx)（3MgEAF…5pgd）\n金额：40,000 BTC（≈ $1.88B）\n去向/来源：未知地址（bc1quq…89l2）\n为什么重要：约5.4万BTC，30天净流出1,500\n链上查看：https://mempool.space/tx/68c3ab4570fc887f544704680313ea4d7c72d3fddc65c4200d5379688efac3c3\nArkham：https://arkm.com/explorer/address/3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-23T00:14:22.000Z",
+    "timestampUtc8": "2026-12-23 08:14",
+    "relatedAddresses": [
+      {
+        "address": "3MgEAFWu1HKSnZ5ZsC8qf61ZW18xrP5pgd",
+        "label_cn": "OKX 钱包 (标注 OKEx)"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 40000
+  },
+  {
     "id": "ETH:window:0xa160cdab225685da1d56aa342ad8841c3b53f291:1797935063000",
     "chain": "ETH",
     "asset": "ETH",
