@@ -1,66 +1,30 @@
 {
-  "height": 979398,
+  "height": 979401,
   "batches": [
     {
       "scannedBlocks": [
         {
-          "height": 979396,
-          "hash": "00000000000000000001753de2766c49d6a002e15476e440be2b5a24c08830a4",
-          "p2pkTxs": 1,
-          "p2pkBtc": 50
+          "height": 979399,
+          "hash": "00000000000000000001a90222be1e05fa27d26c2967f306c8d6c3673ffb4bbb",
+          "p2pkTxs": 0,
+          "p2pkBtc": 0
         },
         {
-          "height": 979397,
-          "hash": "00000000000000000001d5e4c4085d0b981f25b3e521f171c8c8a30797053603",
-          "p2pkTxs": 1,
-          "p2pkBtc": 50
+          "height": 979400,
+          "hash": "00000000000000000000098d8eda0651451c9d3987c6449c6c32cda7c7b73c90",
+          "p2pkTxs": 0,
+          "p2pkBtc": 0
         },
         {
-          "height": 979398,
-          "hash": "00000000000000000000649bff139d9604118107fb5d252bf5871f259e02e7b7",
+          "height": 979401,
+          "hash": "00000000000000000000056d9618221c74a13a4a50ab4fbe428204e6697b40ac",
           "p2pkTxs": 0,
           "p2pkBtc": 0
         }
       ],
-      "latestTipHeight": 981409,
-      "p2pkHits": [
-        {
-          "blockHeight": 979396,
-          "txid": "8e5383aac6b1b03fedfba10aa7bd334db4556224d3f3f2da8d599eb7de4dbe62",
-          "btcAmount": 50,
-          "usdValue": 0,
-          "inputCount": 1,
-          "outputAddresses": [
-            "bc1qn92sdvyk04ghenl4eectx4t0u03c04wu8s77ca"
-          ],
-          "explorerLink": "https://mempool.space/tx/8e5383aac6b1b03fedfba10aa7bd334db4556224d3f3f2da8d599eb7de4dbe62"
-        },
-        {
-          "blockHeight": 979397,
-          "txid": "d6ada270d9362b76d92e1d7265e7892e5172587c64289af848f6e15f5cec1b0d",
-          "btcAmount": 50,
-          "usdValue": 0,
-          "inputCount": 1,
-          "outputAddresses": [
-            "bc1qqwy6hv0dseygusz3myacm49zgvr6crxq34vk62"
-          ],
-          "explorerLink": "https://mempool.space/tx/d6ada270d9362b76d92e1d7265e7892e5172587c64289af848f6e15f5cec1b0d"
-        }
-      ],
-      "minerNewAddresses": [
-        {
-          "address": "bc1qn92sdvyk04ghenl4eectx4t0u03c04wu8s77ca",
-          "blockHeight": 979396,
-          "txid": "8e5383aac6b1b03fedfba10aa7bd334db4556224d3f3f2da8d599eb7de4dbe62",
-          "btcAmount": 50
-        },
-        {
-          "address": "bc1qqwy6hv0dseygusz3myacm49zgvr6crxq34vk62",
-          "blockHeight": 979397,
-          "txid": "d6ada270d9362b76d92e1d7265e7892e5172587c64289af848f6e15f5cec1b0d",
-          "btcAmount": 50
-        }
-      ],
+      "latestTipHeight": 981443,
+      "p2pkHits": [],
+      "minerNewAddresses": [],
       "note": "仅标注“2009–2010年区块奖励 / P2PK输入”，绝不直接判定为中本聪。"
     }
   ]
