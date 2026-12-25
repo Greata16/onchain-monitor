@@ -1,5 +1,101 @@
 [
   {
+    "id": "BTC:window:3JZq4atUahhuA9rLhXLMhhTo133J9rF97j:1798229026713",
+    "chain": "BTC",
+    "asset": "BTC",
+    "address": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "addressKey": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "label_cn": "Bitfinex 冷钱包 (Bitfinex-coldwallet)",
+    "category": "交易所冷钱包",
+    "amount": 3547.320075,
+    "usdValue": 175443356,
+    "timestamp": "2026-12-25T20:03:46.713Z",
+    "timestampUtc8": "2026-12-26 04:03",
+    "direction": "window",
+    "confirmed": true,
+    "severity": "medium",
+    "level": "🟡 中",
+    "headline": "Bitfinex 冷钱包 (Bitfinex-coldwallet) 24 小时净流出 3547.320075 BTC",
+    "explorerLink": "https://mempool.space/address/3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "message": "【🟡 中】Bitfinex 冷钱包 (Bitfinex-coldwallet) 24 小时净流出 3547.320075 BTC\n时间：2026-12-26 04:03 (UTC+8)\n地址：3JZq4atUahhuA9rLhXLMhhTo133J9rF97j\n链上查看：https://mempool.space/address/3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "relatedAddresses": [
+      {
+        "address": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+        "label_cn": "Bitfinex 冷钱包 (Bitfinex-coldwallet)"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 3547.320075
+  },
+  {
+    "id": "BTC:7f323fb079406969399c582c57d2a8a6c4b2db245c8f405e15f8e708188c34a5:3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "addressKey": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "label_cn": "Bitfinex 冷钱包 (Bitfinex-coldwallet)",
+    "category": "交易所冷钱包",
+    "isInferred": false,
+    "direction": "in",
+    "amount": 740.77506,
+    "asset": "BTC",
+    "usdValue": 36637253,
+    "counterparty": "未知地址（1Kr6QS…9i1g）",
+    "counterpartyAddr": "1Kr6QSydW9bFQG1mXiPNNu6WpJGmUa9i1g",
+    "why_watch": "本周净流入（7d +6,075）",
+    "txid": "7f323fb079406969399c582c57d2a8a6c4b2db245c8f405e15f8e708188c34a5",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/7f323fb079406969399c582c57d2a8a6c4b2db245c8f405e15f8e708188c34a5",
+    "arkmLink": "https://arkm.com/explorer/address/3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "headline": "Bitfinex 冷钱包 (Bitfinex-coldwallet) 转入 740.78 BTC",
+    "message": "【🟡 中】Bitfinex 冷钱包 (Bitfinex-coldwallet) 转入 740.78 BTC\n时间：2026-12-25 23:41（UTC+8）\n链：BTC\n地址标签：Bitfinex 冷钱包 (Bitfinex-coldwallet)（3JZq4a…F97j）\n金额：740.7751 BTC（≈ $36.64M）\n去向/来源：未知地址（1Kr6QS…9i1g）\n为什么重要：本周净流入（7d +6,075）\n链上查看：https://mempool.space/tx/7f323fb079406969399c582c57d2a8a6c4b2db245c8f405e15f8e708188c34a5\nArkham：https://arkm.com/explorer/address/3JZq4atUahhuA9rLhXLMhhTo133J9rF97j\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-25T15:41:46.000Z",
+    "timestampUtc8": "2026-12-25 23:41",
+    "relatedAddresses": [
+      {
+        "address": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+        "label_cn": "Bitfinex 冷钱包 (Bitfinex-coldwallet)"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 740.77506
+  },
+  {
+    "id": "BTC:fd7b5803adb8672b6efa2e634bb7f8086839de35edee98cfc40da91b3affa035:3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "addressKey": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "label_cn": "Bitfinex 冷钱包 (Bitfinex-coldwallet)",
+    "category": "交易所冷钱包",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 2500.000003,
+    "asset": "BTC",
+    "usdValue": 123645000,
+    "counterparty": "未知地址（1Kr6QS…9i1g）",
+    "counterpartyAddr": "1Kr6QSydW9bFQG1mXiPNNu6WpJGmUa9i1g",
+    "why_watch": "本周净流入（7d +6,075）",
+    "txid": "fd7b5803adb8672b6efa2e634bb7f8086839de35edee98cfc40da91b3affa035",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/fd7b5803adb8672b6efa2e634bb7f8086839de35edee98cfc40da91b3affa035",
+    "arkmLink": "https://arkm.com/explorer/address/3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+    "headline": "Bitfinex 冷钱包 (Bitfinex-coldwallet) 转出 2,500 BTC",
+    "message": "【🟡 中】Bitfinex 冷钱包 (Bitfinex-coldwallet) 转出 2,500 BTC\n时间：2026-12-25 23:19（UTC+8）\n链：BTC\n地址标签：Bitfinex 冷钱包 (Bitfinex-coldwallet)（3JZq4a…F97j）\n金额：2,500 BTC（≈ $123.65M）\n去向/来源：未知地址（1Kr6QS…9i1g）\n为什么重要：本周净流入（7d +6,075）\n链上查看：https://mempool.space/tx/fd7b5803adb8672b6efa2e634bb7f8086839de35edee98cfc40da91b3affa035\nArkham：https://arkm.com/explorer/address/3JZq4atUahhuA9rLhXLMhhTo133J9rF97j\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-25T15:19:33.000Z",
+    "timestampUtc8": "2026-12-25 23:19",
+    "relatedAddresses": [
+      {
+        "address": "3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
+        "label_cn": "Bitfinex 冷钱包 (Bitfinex-coldwallet)"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 2500.000003
+  },
+  {
     "id": "BTC:0ddd055855b6629f25de8abdb892fa04cc48ee56f7516a61f250ddaf5c848108:3JZq4atUahhuA9rLhXLMhhTo133J9rF97j",
     "level": "🟡 中",
     "severity": "medium",
