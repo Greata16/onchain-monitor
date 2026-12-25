@@ -1,32 +1,6 @@
 {
-  "height": 979413,
+  "height": 979416,
   "batches": [
-    {
-      "scannedBlocks": [
-        {
-          "height": 979408,
-          "hash": "000000000000000000002e9f609ac0dfd5a107ac3f6a988a310ed5ff3ec19508",
-          "p2pkTxs": 0,
-          "p2pkBtc": 0
-        },
-        {
-          "height": 979409,
-          "hash": "0000000000000000000115ead8295f8f36dded19b8af4145adc561faf64eb39c",
-          "p2pkTxs": 0,
-          "p2pkBtc": 0
-        },
-        {
-          "height": 979410,
-          "hash": "000000000000000000017ae9e4c9ce4f69d4a7ede1c884b00624ab835973cda7",
-          "p2pkTxs": 0,
-          "p2pkBtc": 0
-        }
-      ],
-      "latestTipHeight": 981527,
-      "p2pkHits": [],
-      "minerNewAddresses": [],
-      "note": "仅标注“2009–2010年区块奖励 / P2PK输入”，绝不直接判定为中本聪。"
-    },
     {
       "scannedBlocks": [
         {
@@ -49,6 +23,32 @@
         }
       ],
       "latestTipHeight": 981561,
+      "p2pkHits": [],
+      "minerNewAddresses": [],
+      "note": "仅标注“2009–2010年区块奖励 / P2PK输入”，绝不直接判定为中本聪。"
+    },
+    {
+      "scannedBlocks": [
+        {
+          "height": 979414,
+          "hash": "000000000000000000012d1d44bd40bc7fc014a9081d52ca075d536aeec86f13",
+          "p2pkTxs": 0,
+          "p2pkBtc": 0
+        },
+        {
+          "height": 979415,
+          "hash": "0000000000000000000077471bf7cd2f4c9e1f33035c5b7238c29bc6261f4906",
+          "p2pkTxs": 0,
+          "p2pkBtc": 0
+        },
+        {
+          "height": 979416,
+          "hash": "0000000000000000000090b7e27463ddb3ac5a69bfb59ec4e0ccd75f904d613c",
+          "p2pkTxs": 0,
+          "p2pkBtc": 0
+        }
+      ],
+      "latestTipHeight": 981593,
       "p2pkHits": [],
       "minerNewAddresses": [],
       "note": "仅标注“2009–2010年区块奖励 / P2PK输入”，绝不直接判定为中本聪。"
