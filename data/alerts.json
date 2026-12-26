@@ -1,5 +1,39 @@
 [
   {
+    "id": "BTC:d24468f85bbf141acf2a506a59191d278dcccf9eb5a71dc937a08769f3df6506:34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+    "addressKey": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+    "label_cn": "币安旧冷钱包（最大已暴露公钥冷钱包，已迁移）",
+    "category": "交易所冷钱包",
+    "isInferred": false,
+    "direction": "in",
+    "amount": 0.00002006,
+    "asset": "BTC",
+    "usdValue": 1,
+    "counterparty": "未知地址（bc1quw…j09c）",
+    "counterpartyAddr": "bc1quw75pe7jx07492efd3e0yyzafkxz8m6nmrj09c",
+    "why_watch": "Galaxy经Odaily报道：币安从此地址等转入新SegWit地址；余额应接近0，若再有入金/动用属异常",
+    "txid": "d24468f85bbf141acf2a506a59191d278dcccf9eb5a71dc937a08769f3df6506",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/d24468f85bbf141acf2a506a59191d278dcccf9eb5a71dc937a08769f3df6506",
+    "arkmLink": "https://arkm.com/explorer/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+    "headline": "币安旧冷钱包 34xp4v… 收到入金 0 BTC",
+    "message": "【🟡 中】币安旧冷钱包 34xp4v… 收到入金 0 BTC\n时间：2026-12-26 08:05（UTC+8）\n链：BTC\n地址标签：币安旧冷钱包（最大已暴露公钥冷钱包，已迁移）（34xp4v…wseo）\n金额：0 BTC（≈ $0.99）\n去向/来源：未知地址（bc1quw…j09c）\n为什么重要：Galaxy经Odaily报道：币安从此地址等转入新SegWit地址；余额应接近0，若再有入金/动用属异常\n链上查看：https://mempool.space/tx/d24468f85bbf141acf2a506a59191d278dcccf9eb5a71dc937a08769f3df6506\nArkham：https://arkm.com/explorer/address/34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo\n（备注：标签来自 https://www.odaily.news/zh-CN/post/5214284，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-26T00:05:54.000Z",
+    "timestampUtc8": "2026-12-26 08:05",
+    "relatedAddresses": [
+      {
+        "address": "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+        "label_cn": "币安旧冷钱包（最大已暴露公钥冷钱包，已迁移）"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 0.00002006
+  },
+  {
     "id": "BTC:window:3JZq4atUahhuA9rLhXLMhhTo133J9rF97j:1798229026713",
     "chain": "BTC",
     "asset": "BTC",
