@@ -1,5 +1,73 @@
 [
   {
+    "id": "BTC:a0ed4cf933311dd6f71d6d7383f02f11c2309ce4e8f9ad611cfccbb4729af375:bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+    "addressKey": "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+    "label_cn": "Crypto.com 冷钱包",
+    "category": "交易所冷钱包",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 432.71010854,
+    "asset": "BTC",
+    "usdValue": 20807298,
+    "counterparty": "未知地址（bc1q7c…pemf）",
+    "counterpartyAddr": "bc1q7cyrfmck2ffu2ud3rn5l5a8yv6f0chkp0zpemf",
+    "why_watch": "约2.47万BTC",
+    "txid": "a0ed4cf933311dd6f71d6d7383f02f11c2309ce4e8f9ad611cfccbb4729af375",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/a0ed4cf933311dd6f71d6d7383f02f11c2309ce4e8f9ad611cfccbb4729af375",
+    "arkmLink": "https://arkm.com/explorer/address/bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+    "headline": "Crypto.com 冷钱包 转出 432.71 BTC",
+    "message": "【🟡 中】Crypto.com 冷钱包 转出 432.71 BTC\n时间：2026-12-29 22:28（UTC+8）\n链：BTC\n地址标签：Crypto.com 冷钱包（bc1qr4…k7a9）\n金额：432.7101 BTC（≈ $20.81M）\n去向/来源：未知地址（bc1q7c…pemf）\n为什么重要：约2.47万BTC\n链上查看：https://mempool.space/tx/a0ed4cf933311dd6f71d6d7383f02f11c2309ce4e8f9ad611cfccbb4729af375\nArkham：https://arkm.com/explorer/address/bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-29T14:28:59.000Z",
+    "timestampUtc8": "2026-12-29 22:28",
+    "relatedAddresses": [
+      {
+        "address": "bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
+        "label_cn": "Crypto.com 冷钱包"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 432.71010854
+  },
+  {
+    "id": "BTC:0d5afef792b0b003c8f199592bb3eb7911e57a08a15c6d1854d237e588bb367c:bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "level": "🟡 中",
+    "severity": "medium",
+    "chain": "BTC",
+    "address": "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "addressKey": "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "label_cn": "Ceffu 冷钱包（机构托管，原币安托管）",
+    "category": "稳定币/托管",
+    "isInferred": false,
+    "direction": "out",
+    "amount": 640.00000564,
+    "asset": "BTC",
+    "usdValue": 30775040,
+    "counterparty": "未知地址（bc1qsy…xj6f）",
+    "counterpartyAddr": "bc1qsyq87utuvzexlku0sgcycgn4r4ppzgmf47xj6f",
+    "why_watch": "机构托管资金动向",
+    "txid": "403d6cf9466af2f818dd2c28c98fe02035e5d2dcab04b8644ad5a206f006d02d",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/403d6cf9466af2f818dd2c28c98fe02035e5d2dcab04b8644ad5a206f006d02d",
+    "arkmLink": "https://arkm.com/explorer/address/bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+    "headline": "Ceffu 冷钱包（机构托管，原币安托管） 30分钟内共 2 笔转出合计 640 BTC",
+    "message": "【🟡 中】Ceffu 冷钱包（机构托管，原币安托管） 30分钟内共 2 笔转出合计 640 BTC\n金额：640 BTC（≈ $30.78M）\n最大单笔：340 BTC\n链上查看：https://mempool.space/tx/403d6cf9466af2f818dd2c28c98fe02035e5d2dcab04b8644ad5a206f006d02d\n时间：2026-12-29 18:57（UTC+8）\n链：BTC\n地址标签：Ceffu 冷钱包（机构托管，原币安托管）（bc1q32…ghs6）\n为什么重要：机构托管资金动向\n链上查看：https://mempool.space/tx/0d5afef792b0b003c8f199592bb3eb7911e57a08a15c6d1854d237e588bb367c\nArkham：https://arkm.com/explorer/address/bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6\n（备注：标签来自 https://bitinfocharts.com/top-100-richest-bitcoin-addresses-2.html，第三方公共标签/公开报道）",
+    "timestamp": "2026-12-29T10:57:35.000Z",
+    "timestampUtc8": "2026-12-29 18:57",
+    "relatedAddresses": [
+      {
+        "address": "bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
+        "label_cn": "Ceffu 冷钱包（机构托管，原币安托管）"
+      }
+    ],
+    "mergedCount": 2,
+    "largestAmount": 340.00000282
+  },
+  {
     "id": "BTC:1fc154a033e01c69dd7cc5a15915014ad3667abe7469ff85802dd61d224e1fd4:bc1q32lyrhp9zpww22phqjwwmelta0c8a5q990ghs6",
     "level": "🟡 中",
     "severity": "medium",
