@@ -1,5 +1,39 @@
 [
   {
+    "id": "BTC:13f4bff15b17747405d0e19cc1f79f103ccdc6fb3f2309ffd70eb78e505eca8f:bc1qthemhrvrfjprg8jgnph2pxvxl2phkznf3t77ph",
+    "level": "🔴 高",
+    "severity": "high",
+    "chain": "BTC",
+    "address": "bc1qthemhrvrfjprg8jgnph2pxvxl2phkznf3t77ph",
+    "addressKey": "bc1qthemhrvrfjprg8jgnph2pxvxl2phkznf3t77ph",
+    "label_cn": "币安新冷钱包3（推断，约44,000 BTC）",
+    "category": "Binance新冷钱包",
+    "isInferred": true,
+    "direction": "in",
+    "amount": 0.00002665,
+    "asset": "BTC",
+    "usdValue": 1,
+    "counterparty": "未知地址（19KEfm…iwsf）",
+    "counterpartyAddr": "19KEfmJM3XzbfTAvRd8Q4uAsVGDHw3iwsf",
+    "why_watch": "12/6 币安冷钱包迁移的新地址之一（8个地址合计≈340,526 BTC，与X/Odaily报道的340,525.76吻合；入账交易输入来自币安旧冷钱包34xp4v…等）；任何转出=迁移后首次动用",
+    "txid": "13f4bff15b17747405d0e19cc1f79f103ccdc6fb3f2309ffd70eb78e505eca8f",
+    "confirmed": true,
+    "explorerLink": "https://mempool.space/tx/13f4bff15b17747405d0e19cc1f79f103ccdc6fb3f2309ffd70eb78e505eca8f",
+    "arkmLink": "https://arkm.com/explorer/address/bc1qthemhrvrfjprg8jgnph2pxvxl2phkznf3t77ph",
+    "headline": "币安新冷钱包3（推断，约44,000 BTC） 收到非币安来源入金 0 BTC",
+    "message": "【🔴 高】币安新冷钱包3（推断，约44,000 BTC） 收到非币安来源入金 0 BTC\n时间：2027-01-02 03:53（UTC+8）\n链：BTC\n地址标签：币安新冷钱包3（推断，约44,000 BTC）（bc1qth…77ph）\n金额：0 BTC（≈ $1.30）\n去向/来源：未知地址（19KEfm…iwsf）\n为什么重要：12/6 币安冷钱包迁移的新地址之一（8个地址合计≈340,526 BTC，与X/Odaily报道的340,525.76吻合；入账交易输入来自币安旧冷钱包34xp4v…等）；任何转出=迁移后首次动用\n链上查看：https://mempool.space/tx/13f4bff15b17747405d0e19cc1f79f103ccdc6fb3f2309ffd70eb78e505eca8f\nArkham：https://arkm.com/explorer/address/bc1qthemhrvrfjprg8jgnph2pxvxl2phkznf3t77ph\n（备注：标签来自 https://x.com/i/status/2129833195478868278，推断（无官方逐地址声明））",
+    "timestamp": "2027-01-01T19:53:41.000Z",
+    "timestampUtc8": "2027-01-02 03:53",
+    "relatedAddresses": [
+      {
+        "address": "bc1qthemhrvrfjprg8jgnph2pxvxl2phkznf3t77ph",
+        "label_cn": "币安新冷钱包3（推断，约44,000 BTC）"
+      }
+    ],
+    "mergedCount": 1,
+    "largestAmount": 0.00002665
+  },
+  {
     "id": "BTC:7b1b48c8734a040c4fdf4b68f0e2d5a83cd270d3860ce3fd9fe06410c266de53:bc1qr4dl5wa7kl8yu792dceg9z5knl2gkn220lk7a9",
     "level": "🟡 中",
     "severity": "medium",
